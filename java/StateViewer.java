@@ -1,5 +1,6 @@
 package rcrsmarl;
 
+import java.util.ArrayList;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -22,6 +23,17 @@ public class StateViewer extends StandardViewer {
             } else if (entity instanceof Road road) {
                 roads.put(id, road.isBlockadesDefined() ? road.getBlockades().size() : -1);
             }
+        }
+        if (step.getTime() == 1) {
+            var edges = new ArrayList<String>();
+            for (int id : roads.keySet()) {
+                var road = (Road) model.getEntity(new rescuecore2.worldmodel.EntityID(id));
+                for (var neighbour : road.getNeighbours()) {
+                    int other = neighbour.getValue();
+                    if (id < other && roads.containsKey(other)) edges.add(id + ":" + other);
+                }
+            }
+            if (!edges.isEmpty()) System.out.println("RCRS_GRAPH " + String.join(",", edges));
         }
         var accepted = new TreeSet<Integer>();
         for (var command : step.getCommands()) {

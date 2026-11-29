@@ -24,7 +24,7 @@ class RCRSEnv(ParallelEnv):
     metadata: ClassVar = {"name": "rcrs_phase1_v0", "render_modes": []}
     warmup = 3
 
-    def __init__(self, workspace: Path, steps: int = 5):
+    def __init__(self, workspace: Path, steps: int = 5, *, learning: bool = False):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
         self.workspace = workspace.resolve()
@@ -32,6 +32,7 @@ class RCRSEnv(ParallelEnv):
         if not (self.server / "jars/rcrs-marl.jar").is_file():
             raise ValueError("prepare the RCRS workspace before running the environment")
         self.steps = steps
+        self.learning = learning
         self.possible_agents = ["police_0", "police_1"]
         self.agents = []
         self._processes = []
@@ -66,8 +67,12 @@ class RCRSEnv(ParallelEnv):
         raise EpisodeFailure(f"timed out waiting for simulator: {self.episode}")
 
     @staticmethod
+    def _pairs_list(encoded):
+        return [tuple(map(int, pair.split(":"))) for pair in encoded.split(",")]
+
+    @staticmethod
     def _pairs(encoded):
-        return dict(tuple(map(int, pair.split(":"))) for pair in encoded.split(","))
+        return dict(RCRSEnv._pairs_list(encoded))
 
     def _read_state(self, tick):
         with self.stdout.open() as stream:
@@ -78,6 +83,9 @@ class RCRSEnv(ParallelEnv):
                 self._cursor = stream.tell()
                 if line.startswith("RCRS_DEADLINE "):
                     raise EpisodeFailure(line.strip())
+                if line.startswith("RCRS_GRAPH "):
+                    self.road_edges = tuple(self._pairs_list(line.strip().split()[1]))
+                    continue
                 if not line.startswith("RCRS_STATE "):
                     continue
                 _, step, police, roads, *accepted = line.split()
@@ -123,6 +131,7 @@ class RCRSEnv(ParallelEnv):
         self.episode.mkdir(parents=True)
         self.stdout = self.episode / "kernel.out"
         self._cursor = 0
+        self.road_edges = ()
         self._tick = self.warmup
         server = self.server
         adf = self.workspace / "adf"
@@ -170,6 +179,10 @@ class RCRSEnv(ParallelEnv):
             launcher = re.sub(r"(?m)^  port: 27931$", f"  port: {self.port}", launcher)
             launcher = re.sub(r"(?m)^( +count:) \d+$", r"\1 0", launcher)
             launcher = launcher.replace("police:\n        count: 0", "police:\n        count: 2", 1)
+            if self.learning:
+                launcher += (
+                    "\nadf_core_python:\n  launcher:\n    loader: rcrs_marl.agent.ExternalLoader\n"
+                )
             launch_config = self.episode / "launcher.yaml"
             launch_config.write_text(launcher)
             self._launch(
@@ -203,7 +216,7 @@ class RCRSEnv(ParallelEnv):
             self.road_ids = tuple(sorted(roads))
             if not self._spaces:
                 self._spaces = {
-                    "action": spaces.Discrete(len(self.road_ids)),
+                    "action": spaces.Discrete(len(self.road_ids) + self.learning),
                     "observation": spaces.Box(
                         low=-1,
                         high=np.iinfo(np.int32).max,
@@ -211,7 +224,7 @@ class RCRSEnv(ParallelEnv):
                         dtype=np.int64,
                     ),
                 }
-            if self.action_space(None).n != len(self.road_ids):
+            if self.action_space(None).n != len(self.road_ids) + self.learning:
                 raise EpisodeFailure("road space changed between episodes")
             self.agents = self.possible_agents.copy()
             return self._snapshot(police, roads), {agent: {} for agent in self.agents}
@@ -228,7 +241,9 @@ class RCRSEnv(ParallelEnv):
         self._tick += 1
         try:
             targets = {
-                ident: self.road_ids[actions[agent]]
+                ident: (
+                    None if actions[agent] == len(self.road_ids) else self.road_ids[actions[agent]]
+                )
                 for agent, ident in zip(current, self._ids, strict=True)
             }
             pending = self.episode / "actions.tmp"

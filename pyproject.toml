@@ -2,7 +2,7 @@
 name = "rcrs-marl"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["pettingzoo==1.26.1"]
+dependencies = ["pettingzoo==1.26.1", "torch", "tensorboard"]
 
 [tool.ruff]
 line-length = 100
