@@ -25,7 +25,14 @@ class RCRSEnv(ParallelEnv):
     warmup = 3
 
     def __init__(
-        self, workspace: Path, steps: int = 5, *, learning: bool = False, port: int | None = None
+        self,
+        workspace: Path,
+        steps: int = 5,
+        *,
+        learning: bool = False,
+        port: int | None = None,
+        map_dir: Path | None = None,
+        action_timeout: int = 3,
     ):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
@@ -33,6 +40,12 @@ class RCRSEnv(ParallelEnv):
         self.server = self.workspace / "server"
         if not (self.server / "jars/rcrs-marl.jar").is_file():
             raise ValueError("prepare the RCRS workspace before running the environment")
+        self.map_dir = map_dir.resolve() if map_dir is not None else self.server / "maps/phase1"
+        if not all((self.map_dir / name).is_file() for name in ("map.gml", "scenario.xml")):
+            raise ValueError(f"expected map.gml and scenario.xml in {self.map_dir}")
+        if action_timeout < 1:
+            raise ValueError("action_timeout must be positive")
+        self.action_timeout = action_timeout
         self.steps = steps
         self.learning = learning
         self.fixed_port = port
@@ -146,7 +159,8 @@ class RCRSEnv(ParallelEnv):
                 [
                     "java",
                     "-Djava.awt.headless=true",
-                    f"-Drcrsmarl.firstActionSeconds={45 if self.fixed_port else 3}",
+                    f"-Drcrsmarl.actionSeconds={self.action_timeout}",
+                    f"-Drcrsmarl.firstActionSeconds={max(45, self.action_timeout) if self.fixed_port else self.action_timeout}",
                     f"-Dlog4j.configuration=file:{server}/log4j.properties",
                     f"-Dlog4j.log.dir={self.episode}",
                     "-cp",
@@ -156,7 +170,7 @@ class RCRSEnv(ParallelEnv):
                     str(server / "maps/test/config/phase1.cfg"),
                     "--nogui",
                     "--nomenu",
-                    f"--gis.map.dir={server}/maps/phase1",
+                    f"--gis.map.dir={self.map_dir}",
                     f"--kernel.port={self.port}",
                     f"--kernel.timesteps={self.warmup + self.steps}",
                     "--kernel.commandcollectors=rcrsmarl.DeadlineCollector",
@@ -253,7 +267,9 @@ class RCRSEnv(ParallelEnv):
             pending = self.episode / "actions.tmp"
             pending.write_text(json.dumps(targets))
             pending.replace(self.episode / f"actions-{self._tick}.json")
-            police, roads, accepted = self._wait(lambda: self._read_state(self._tick), 8)
+            police, roads, accepted = self._wait(
+                lambda: self._read_state(self._tick), self.action_timeout + 5
+            )
             if accepted != set(self._ids):
                 raise EpisodeFailure(f"step {self._tick} did not accept both police actions")
             truncated = self._tick == self.warmup + self.steps

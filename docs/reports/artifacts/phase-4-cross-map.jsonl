@@ -1,0 +1,9 @@
+{"policy": "mappo", "seed": 1023, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 845, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "333054397ea148199699b1440585725a"}
+{"policy": "random", "seed": 1023, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 845, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "e1203a0fbce746a4a08a910bfe038e19"}
+{"policy": "nearest", "seed": 1023, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 845, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "5336526b62314394b741363b9bd47638"}
+{"policy": "mappo", "seed": 1024, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 789, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "d90b3493d1294c669653400bdec32a98"}
+{"policy": "random", "seed": 1024, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 789, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "6a392ec5c71b4f2f99f27a788c1e26ee"}
+{"policy": "nearest", "seed": 1024, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 789, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "7672d1be25864aad833e2b5d2cd1f867"}
+{"policy": "mappo", "seed": 1025, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 798, "return": 0.8799999999999999, "cleared": 1, "open_edges": 0, "run": "5ff08dd7fa494629a6c59676b3039651"}
+{"policy": "random", "seed": 1025, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 798, "return": -0.11999999999999998, "cleared": 0, "open_edges": 0, "run": "2529cea0f3f9480f877308d6893ae0d0"}
+{"policy": "nearest", "seed": 1025, "steps": 12, "roads": 1182, "road_edges": 1312, "initial_blocked": 798, "return": 0.8799999999999999, "cleared": 1, "open_edges": 0, "run": "8fe827a096254cacab0e911b2ddf6253"}

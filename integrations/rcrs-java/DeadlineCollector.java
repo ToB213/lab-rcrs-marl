@@ -24,7 +24,8 @@ public class DeadlineCollector implements CommandCollector {
     public Collection<Command> getAgentCommands(Collection<AgentProxy> agents, int step)
         throws InterruptedException {
         // The first batched action may wait for a peer that is still resetting.
-        long timeout = step == 4 ? Long.getLong("rcrsmarl.firstActionSeconds", 3L) : 3L;
+        long standard = Long.getLong("rcrsmarl.actionSeconds", 3L);
+        long timeout = step == 4 ? Long.getLong("rcrsmarl.firstActionSeconds", standard) : standard;
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(timeout);
         while (true) {
             List<Command> commands = new ArrayList<>();

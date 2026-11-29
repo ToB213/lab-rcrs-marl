@@ -87,3 +87,18 @@ uv run --locked --python 3.13 python benchmarks/parallel_scaling.py \
 ```
 
 並列学習では同じ地図のワーカーを再利用し、各制御ステップで観測をまとめて推論します。途中で失敗した試行を更新から除外し、完走した試行でモデルを更新します。出力は単一環境学習と同じチェックポイント形式です。保存モデルの評価は通常のローカル評価コマンドを使います。性能計測はモデルを更新せず、初期化込みの速度、制御区間の速度、Dockerワーカー合計のCPU・メモリを記録します。
+
+### 地図間評価
+
+地図Aで学習した既存のチェックポイントを指定します。下記では、同じ固定版サーバーに付属するSakaeの地図を地図Bとし、リポジトリにある土木隊2体のシナリオを使います。
+
+```sh
+mkdir "$work_dir/sakae"
+cp "$work_dir/rcrs/maps/sakae/map/map.gml" "$work_dir/sakae/map.gml"
+cp configs/scenarios/sakae-two-police.xml "$work_dir/sakae/scenario.xml"
+uv run --locked --python 3.13 python benchmarks/cross_map.py \
+  "$work_dir/runtime" "$work_dir/sakae" /path/to/map-a-model.pt "$work_dir/cross-map" \
+  --seed 1023 1024 1025 --steps 12 --action-timeout 20
+```
+
+`map_dir` は `map.gml` と `scenario.xml` のあるディレクトリです。地図を切り替えるときは地図ごとに新しい環境を作ります。評価はMAPPO・マスク付きランダム・最寄り道路Greedyを同じ地図とシードで走らせ、指標と入力のSHA-256を保存します。初めて試す地図は `--random-only` で動作確認できます。
