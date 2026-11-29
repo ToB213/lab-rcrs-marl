@@ -1,0 +1,46 @@
+package phase0;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import kernel.AgentProxy;
+import kernel.CommandCollector;
+import rescuecore2.config.Config;
+import rescuecore2.messages.Command;
+import rescuecore2.standard.entities.PoliceForce;
+import rescuecore2.standard.messages.*;
+
+public class DeadlineCollector implements CommandCollector {
+    @Override
+    public void initialise(Config config) {}
+
+    private boolean action(Command command) {
+        return command instanceof AKMove || command instanceof AKRest
+            || command instanceof AKClear || command instanceof AKClearArea;
+    }
+
+    @Override
+    public Collection<Command> getAgentCommands(Collection<AgentProxy> agents, int step)
+        throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+        while (true) {
+            List<Command> commands = new ArrayList<>();
+            List<String> missing = new ArrayList<>();
+            for (var agent : agents) {
+                var current = agent.getAgentCommands(step);
+                commands.addAll(current);
+                if (step > 3 && agent.getControlledEntity() instanceof PoliceForce
+                    && current.stream().noneMatch(this::action)) {
+                    missing.add(agent.getControlledEntity().getID().toString());
+                }
+            }
+            if (missing.isEmpty()) return commands;
+            if (System.nanoTime() >= deadline) {
+                System.out.printf("DEADLINE step=%d missing=%s%n", step, missing);
+                return commands;
+            }
+            Thread.sleep(10);
+        }
+    }
+}

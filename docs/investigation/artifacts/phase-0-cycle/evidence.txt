@@ -1,0 +1,31 @@
+episode 0: 8/8 live and archive samples agree
+LIVE step=1 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=2 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=3 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=4 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=5 road912=[2100749306, 2100749307] policePosition=274
+LIVE step=6 road912=[2100749306, 2100749307] policePosition=274
+LIVE step=7 road912=[2100749306, 2100749307] policePosition=274
+LIVE step=8 road912=[2100749306, 2100749307] policePosition=274
+TARGET agent=210552869 step=4 road=912 position=256 blockades=[EntityID(2100749306), EntityID(2100749307)]
+TARGET agent=1962675462 step=4 road=274 position=279 blockades=[EntityID(2100749311)]
+TARGET agent=210552869 step=5 road=274 position=256 blockades=None
+DELAY step=5 seconds=1.4
+TARGET agent=1962675462 step=5 road=274 position=279 blockades=[EntityID(2100749311)]
+DEBUG kernel : Filtered commands: [4874 : AgentID = 210552869, Time = 5, DestinationX = 51552, DestinationY = 100400, 4866 : AgentID = 482151809, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1102153632, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1548259968, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1557027963, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1962675462, Time = 5, Path = [279, 274], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 2100749274, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1]
+episode 1: 8/8 live and archive samples agree
+LIVE step=1 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=2 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=3 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=4 road912=[2100749306, 2100749307] policePosition=279
+DEADLINE step=5 missing=[1962675462]
+LIVE step=5 road912=[2100749306, 2100749307] policePosition=279
+LIVE step=6 road912=[2100749306, 2100749307] policePosition=274
+LIVE step=7 road912=[2100749306, 2100749307] policePosition=274
+LIVE step=8 road912=[2100749306, 2100749307] policePosition=274
+TARGET agent=210552869 step=4 road=274 position=256 blockades=None
+TARGET agent=1962675462 step=4 road=274 position=279 blockades=[EntityID(2100749311)]
+TARGET agent=210552869 step=5 road=274 position=256 blockades=None
+DELAY step=5 seconds=1.4
+TARGET agent=1962675462 step=5 road=274 position=279 blockades=[EntityID(2100749311)]
+DEBUG kernel : Filtered commands: [4874 : AgentID = 210552869, Time = 5, DestinationX = 51552, DestinationY = 100400, 4866 : AgentID = 482151809, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1102153632, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1548259968, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 1557027963, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1, 4866 : AgentID = 2100749274, Time = 5, Path = [974, 975, 976, 255], DestinationX = -1, DestinationY = -1]

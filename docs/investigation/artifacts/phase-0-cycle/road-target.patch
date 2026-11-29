@@ -1,0 +1,40 @@
+--- a/src/rcrs-sample-agent/module/complex/sample_road_detector.py
++++ b/src/rcrs-sample-agent/module/complex/sample_road_detector.py
+@@ -1,3 +1,7 @@
++import json
++import os
++import time
++from pathlib import Path
+ from typing import Optional, cast
+ 
+ from rcrscore.entities import Building, EntityID, GasStation, Refuge, Road
+@@ -117,6 +121,29 @@
+     return self
+ 
+   def calculate(self) -> RoadDetector:
++    targets = json.loads(Path("targets.json").read_text())
++    ident = self._agent_info.get_entity_id()
++    if str(ident) in targets:
++      step = self._agent_info.get_time()
++      if str(ident) == "1962675462" and step == 5:
++        print("DELAY step=5 seconds=1.4", flush=True)
++        time.sleep(float(os.environ.get("PHASE0_DELAY", "1.4")))
++      if str(ident) == "210552869" and step == 5:
++        deadline = time.monotonic() + 2
++        while targets[str(ident)] == 912 and time.monotonic() < deadline:
++          time.sleep(0.01)
++          targets = json.loads(Path("targets.json").read_text())
++      target = EntityID(targets[str(ident)])
++      road = self._world_info.get_entity(target)
++      if not isinstance(road, Road):
++        raise ValueError(f"invalid target road {target}")
++      print(
++        f"TARGET agent={ident} step={self._agent_info.get_time()} "
++        f"road={target} position={self._agent_info.get_position_entity_id()} "
++        f"blockades={road.get_blockades()}", flush=True
++      )
++      self._result = target
++      return self
+     if self._result is None:
+       position_entity_id = self._agent_info.get_position_entity_id()
+       if position_entity_id is None:

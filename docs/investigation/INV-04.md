@@ -21,3 +21,7 @@
 ADFの拡張点は `src/adf_core_python/implement/tactics/default_tactics_police_force.py:65–90,171–185` のRoadDetectorと啓開モジュール。 `CommandPolice` の受信後に `CommandFire` で型判定する箇所（154–164行）があるため、センター指令経由は別途検証する。
 
 指定道路を毎回読み続ける検証であり、タスクを途中で切り替える条件や完了・行動不能時の状態遷移は未検証。
+
+## 完了判定時の追記
+
+動的な入力、期限付き行動収集、正常終了、ライブ全体状態の照合は[完了判定](../reports/2026-11-29-phase-0-decision.md)に記録した。本文の未検証箇所は記載時点の状況。

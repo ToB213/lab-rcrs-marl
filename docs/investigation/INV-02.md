@@ -9,3 +9,7 @@ rcrs-server@565d6d4bf72e4acaed2a3bbacceb9ba29b26e635 の modules/kernel/src/kern
 `maps/test/config/kernel.cfg:29–34` では `kernel.TimedCommandCollector` と1000 msを指定している。`modules/kernel/src/kernel/TimedCommandCollector.java:24–38` は期限まで待機した後、指定時刻のコマンドを各エージェントから集める。全員の応答を待つ同期はこの設定では保証されない。実行検証では、期限内の応答と欠落した応答を別々に観測する。
 
 INV-04の2回の実行で、時刻5の両土木隊のコマンドが同じ収集周期でカーネルに受理された。INV-05の全体ログでは同時刻の適用後に道路障害物と位置が更新され、エージェントは次の知覚でそれを観測した。同期の設計では観測n・行動n・適用後状態nと、次の知覚n+1を区別する。全エージェントの入力確定を待って進行する仕組みは引き続き調査対象。
+
+## 完了判定時の追記
+
+動的な入力、期限付き行動収集、正常終了、ライブ全体状態の照合は[完了判定](../reports/2026-11-29-phase-0-decision.md)に記録した。本文の未検証箇所は記載時点の状況。
