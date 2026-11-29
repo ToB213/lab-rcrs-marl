@@ -1,0 +1,9 @@
+reference/repositories/
+reference/paper/
+reference/data/
+
+.venv/
+.direnv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
