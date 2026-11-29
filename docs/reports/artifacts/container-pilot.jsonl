@@ -1,0 +1,7 @@
+{"isolated_ports": [27931, 27932], "host_port_bindings": 0, "survivor_steps": 12, "progressed_during_restart": true, "replacement_first_timestep": 4}
+{"kind": "local", "trial": 1, "reset_seconds": 13.612591417040676, "step_seconds": 8.882917874958366, "steps_per_second": 2.7018149146304573, "sampled_peak_mib": 1938.984375}
+{"kind": "container", "trial": 1, "reset_seconds": 10.012913540937006, "step_seconds": 4.150427791988477, "steps_per_second": 5.782536452345207, "sampled_peak_mib": 2214.9120000000003}
+{"kind": "local", "trial": 2, "reset_seconds": 6.108310333220288, "step_seconds": 3.3381462499964982, "steps_per_second": 7.18961908874579, "sampled_peak_mib": 2642.265625}
+{"kind": "container", "trial": 2, "reset_seconds": 12.708888415945694, "step_seconds": 4.654973624972627, "steps_per_second": 5.155775721530781, "sampled_peak_mib": 2003.368}
+{"kind": "local", "trial": 3, "reset_seconds": 6.043000207981095, "step_seconds": 3.5327624168712646, "steps_per_second": 6.793550532972218, "sampled_peak_mib": 2901.0}
+{"kind": "container", "trial": 3, "reset_seconds": 12.40771033312194, "step_seconds": 4.502308249939233, "steps_per_second": 5.330599032246165, "sampled_peak_mib": 1742.5}

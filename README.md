@@ -47,3 +47,16 @@ uv run --locked --python 3.13 python -m rcrs_marl.experiment evaluate \
 学習はCPUで実行し、チェックポイント、JSONL指標、TensorBoardログを出力します。評価はモデルを読み込み、同じ地図・シミュレーションseedで貪欲方策とマスク付きランダム方策を比較します。
 
 チーム報酬は、初回啓開1件につき1、両端が既知で新たに開いた道路間の接続1件につき0.25、経過1ステップにつき−0.01です。接続の開通は両端道路の障害物数が0であることを使った近似です。重みは `--clearance`・`--connectivity`・`--time-cost` で変更でき、評価にはチェックポイントの重みを使います。
+
+## コンテナによる2環境の検証
+
+Dockerが利用できる開発機で、環境単位のポート分離を試せます。上記の手順で固定版サーバーとローカルの作業領域を用意した後、同じ入力からローカル用のイメージを作ります。
+
+```sh
+python scripts/build_container.py "$work_dir/rcrs" \
+  reference/repositories/rcrs-sample-agent --tag rcrs-marl-worker:local
+uv run --locked --python 3.13 python benchmarks/container_pilot.py \
+  "$work_dir/runtime" "$work_dir/container-logs" --image rcrs-marl-worker:local
+```
+
+ホストは `ContainerEnv` の `reset`・`step`・`close` を使います。行動と観測は起動したコンテナの標準入出力で交換し、エピソードごとのログと行動ファイルは別々のディレクトリに保存します。ポート27931・27932はコンテナ内に閉じます。このイメージは参照地図とADFサンプルに由来するファイルを含むため、検証用にローカルで作成します。

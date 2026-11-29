@@ -24,7 +24,9 @@ class RCRSEnv(ParallelEnv):
     metadata: ClassVar = {"name": "rcrs_phase1_v0", "render_modes": []}
     warmup = 3
 
-    def __init__(self, workspace: Path, steps: int = 5, *, learning: bool = False):
+    def __init__(
+        self, workspace: Path, steps: int = 5, *, learning: bool = False, port: int | None = None
+    ):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
         self.workspace = workspace.resolve()
@@ -33,6 +35,7 @@ class RCRSEnv(ParallelEnv):
             raise ValueError("prepare the RCRS workspace before running the environment")
         self.steps = steps
         self.learning = learning
+        self.fixed_port = port
         self.possible_agents = ["police_0", "police_1"]
         self.agents = []
         self._processes = []
@@ -135,7 +138,7 @@ class RCRSEnv(ParallelEnv):
         self._tick = self.warmup
         server = self.server
         adf = self.workspace / "adf"
-        self.port = self._available_port_pair()
+        self.port = self.fixed_port or self._available_port_pair()
         # RCRS uses the scenario seed for entity IDs and initial conditions.
         self.seed = 1023 if seed is None else int(seed)
         try:
