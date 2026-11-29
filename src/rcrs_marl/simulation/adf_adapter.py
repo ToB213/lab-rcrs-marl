@@ -14,7 +14,7 @@ from rcrscore.entities import EntityID, Road
 
 def requested_road(step, agent_id):
     action_file = Path(os.environ["RCRS_MAILBOX"]) / f"actions-{step}.json"
-    deadline = time.monotonic() + 5
+    deadline = time.monotonic() + (45 if step == 4 else 5)
     while True:
         try:
             return json.loads(action_file.read_text())[str(agent_id)]

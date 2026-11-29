@@ -146,6 +146,7 @@ class RCRSEnv(ParallelEnv):
                 [
                     "java",
                     "-Djava.awt.headless=true",
+                    f"-Drcrsmarl.firstActionSeconds={45 if self.fixed_port else 3}",
                     f"-Dlog4j.configuration=file:{server}/log4j.properties",
                     f"-Dlog4j.log.dir={self.episode}",
                     "-cp",

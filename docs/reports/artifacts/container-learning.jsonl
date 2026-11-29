@@ -1,0 +1,5 @@
+{"parity_steps": 3, "road_ids": 58, "road_edges": 61}
+{"round": "first", "reset_seconds": 15.322202667128295, "complete": [0, 1], "failed": [], "actor_loss": -0.0007743656751699746, "critic_loss": 0.5289317965507507, "entropy": 3.996683120727539}
+{"round": "persistent", "reset_seconds": 10.036277291830629, "complete": [0, 1], "failed": [], "actor_loss": 5.474388672155328e-05, "critic_loss": 0.6450382471084595, "entropy": 4.000415802001953}
+{"round": "fault", "reset_seconds": 9.212759375106543, "complete": [1], "failed": [0], "actor_loss": -0.0008804738754406571, "critic_loss": 0.17483484745025635, "entropy": 3.987548828125}
+{"round": "recovery", "reset_seconds": 11.530915125040337, "complete": [0, 1], "failed": [], "actor_loss": -3.917217327398248e-05, "critic_loss": 0.17453522980213165, "entropy": 3.9875690937042236}

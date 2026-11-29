@@ -60,3 +60,16 @@ uv run --locked --python 3.13 python benchmarks/container_pilot.py \
 ```
 
 ホストは `ContainerEnv` の `reset`・`step`・`close` を使います。行動と観測は起動したコンテナの標準入出力で交換し、エピソードごとのログと行動ファイルは別々のディレクトリに保存します。ポート27931・27932はコンテナ内に閉じます。このイメージは参照地図とADFサンプルに由来するファイルを含むため、検証用にローカルで作成します。
+
+### コンテナを維持した2環境のMAPPO検証
+
+現行ソースからワーカーイメージを再構築します。学習プロセスはホストに置き、ワーカーはエピソード間で維持します。
+
+```sh
+python scripts/build_container.py "$work_dir/rcrs" \
+  reference/repositories/rcrs-sample-agent --tag rcrs-marl-worker:learning
+uv run --locked --python 3.13 python benchmarks/container_learning.py \
+  "$work_dir/runtime" "$work_dir/container-learning-logs"
+```
+
+この実機検証はローカル版との一致確認、2環境のバッチ推論とMAPPO更新、強制停止した試行の除外と復旧を行います。同じ標準地図の2環境を対象にしています。通常の単一環境学習には上の学習・評価コマンドを使用します。

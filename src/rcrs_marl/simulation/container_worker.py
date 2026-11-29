@@ -8,7 +8,7 @@ from rcrs_marl.environment import EpisodeFailure, RCRSEnv
 
 
 def main():
-    env = RCRSEnv(Path("/runtime"), steps=int(sys.argv[1]), port=27931)
+    env = RCRSEnv(Path("/runtime"), steps=int(sys.argv[1]), port=27931, learning=sys.argv[2] == "1")
     try:
         for line in sys.stdin:
             request = json.loads(line)
@@ -27,6 +27,8 @@ def main():
                     "result": result,
                     "agents": env.agents,
                     "roads": env.road_ids,
+                    "edges": env.road_edges,
+                    "episode": env.episode.name,
                     "port": env.port,
                 }
             except (EpisodeFailure, ValueError, OSError) as error:
