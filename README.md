@@ -102,3 +102,15 @@ uv run --locked --python 3.13 python benchmarks/cross_map.py \
 ```
 
 `map_dir` は `map.gml` と `scenario.xml` のあるディレクトリです。地図を切り替えるときは地図ごとに新しい環境を作ります。評価はMAPPO・マスク付きランダム・最寄り道路Greedyを同じ地図とシードで走らせ、指標と入力のSHA-256を保存します。初めて試す地図は `--random-only` で動作確認できます。
+
+### 距離特徴量の比較
+
+標準地図で距離あり・なしのMAPPOを同じ条件で学習し、標準地図とSakaeで最寄り道路Greedyと比較します。直線距離に戻したADFサンプルを含む作業領域を、現行ソースで準備してください。
+
+```sh
+uv run --locked --python 3.13 python benchmarks/distance_ablation.py \
+  "$work_dir/runtime" "$work_dir/sakae" "$work_dir/distance-ablation" \
+  --train-seed 42 123 --eval-seed 1024 1025 --episodes 4 --steps 12
+```
+
+両MAPPOのActorは同じ幅です。距離なしでは追加列に0を入れ、距離ありでは現在位置から候補道路の中心までの直線距離を `log1p(距離[m] / 100)` で渡します。学習後にチェックポイントを再読み込みし、評価中は更新しません。最初の啓開がない試行は、最初の啓開時刻を `null` として記録します。

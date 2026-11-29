@@ -75,9 +75,10 @@ def nearest(road_ids, positions, masks, centers):
 def evaluate(env, model, weights, seed, policy, centers):
     torch.manual_seed(seed)
     env.reset(seed=seed)
-    task = RoadTask(env, weights)
+    task = RoadTask(env, weights, distance_mode=model.distance_mode, centers=centers)
     total = 0.0
     cleared = opened = count = 0
+    first_clear = None
     initial_blocked = int(np.count_nonzero(env.state()[2:] > 0))
     while env.agents:
         before = env.state()
@@ -94,7 +95,10 @@ def evaluate(env, model, weights, seed, policy, centers):
         cleared += roads
         opened += edges
         count += 1
+        if roads and first_clear is None:
+            first_clear = count
     return {
+        "first_clear_step": first_clear,
         "policy": policy,
         "seed": seed,
         "steps": count,
@@ -121,7 +125,7 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(1)
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
-    model = MAPPO().eval()
+    model = MAPPO(distance_mode=checkpoint.get("distance_mode")).eval()
     model.load_state_dict(checkpoint["model"])
     weights = RewardWeights(**checkpoint["rewards"])
     centers = centroids(args.map_dir / "map.gml")

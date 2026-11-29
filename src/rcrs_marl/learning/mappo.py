@@ -10,9 +10,11 @@ from rcrs_marl.learning.road_task import RoadTask
 
 
 class MAPPO(nn.Module):
-    def __init__(self):
+    def __init__(self, *, distance_mode=None):
         super().__init__()
-        self.actor = nn.Sequential(nn.Linear(7, 32), nn.Tanh(), nn.Linear(32, 1))
+        self.distance_mode = distance_mode
+        width = 7 + (distance_mode is not None)
+        self.actor = nn.Sequential(nn.Linear(width, 32), nn.Tanh(), nn.Linear(32, 1))
         self.state_encoder = nn.Sequential(nn.Linear(4, 32), nn.Tanh())
         self.critic = nn.Sequential(nn.Linear(32, 32), nn.Tanh(), nn.Linear(32, 1))
 
@@ -37,9 +39,9 @@ class Transition:
 
 
 @torch.no_grad()
-def rollout(env, model, weights, seed, policy):
+def rollout(env, model, weights, seed, policy, *, centers=None):
     env.reset(seed=seed)
-    task = RoadTask(env, weights)
+    task = RoadTask(env, weights, distance_mode=model.distance_mode, centers=centers)
     transitions = []
     total = 0.0
     cleared = edges = 0

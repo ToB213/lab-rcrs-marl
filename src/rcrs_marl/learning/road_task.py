@@ -14,9 +14,14 @@ class RewardWeights:
 
 
 class RoadTask:
-    def __init__(self, env, weights):
+    def __init__(self, env, weights, *, distance_mode=None, centers=None):
         self.env = env
         self.weights = weights
+        self.distance_mode = distance_mode
+        self.centers = centers
+        if distance_mode == "straight":
+            self.road_centers = np.array([centers[road] for road in env.road_ids])
+
         self.cleared = set()
         self.previous = [None, None]
         index = {road: n for n, road in enumerate(env.road_ids)}
@@ -39,13 +44,24 @@ class RoadTask:
         ).astype(np.float32)
         candidates, masks = [], []
         for role, previous in enumerate(self.previous):
-            features = np.zeros((len(roads) + 2, 7), dtype=np.float32)
+            features = np.zeros(
+                (len(roads) + 2, 7 + (self.distance_mode is not None)), dtype=np.float32
+            )
             features[:-2, :4] = base[:, [0, 1, 2 + role, 3 - role]]
             features[:-2, 4] = np.arange(len(roads)) == previous
             if previous is not None:
                 features[-2, :4] = features[previous, :4]
             features[-2, 5] = 1
             features[-1, 6] = 1
+            if self.distance_mode == "straight":
+                origin = self.centers.get(positions[role])
+                features[:-2, 7] = (
+                    -1.0
+                    if origin is None
+                    else np.log1p(np.linalg.norm(self.road_centers - origin, axis=1) / 100)
+                )
+                if previous is not None:
+                    features[-2, 7] = features[previous, 7]
             candidates.append(features)
             masks.append(np.r_[available, previous is not None and available[previous], True])
         return (
