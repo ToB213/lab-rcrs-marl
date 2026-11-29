@@ -10,7 +10,9 @@ from torch.utils.tensorboard import SummaryWriter
 
 from rcrs_marl.environment import EpisodeFailure, RCRSEnv
 from rcrs_marl.learning.mappo import MAPPO, rollout, update
+from rcrs_marl.learning.parallel import collect_batch
 from rcrs_marl.learning.road_task import RewardWeights
+from rcrs_marl.simulation.container import ContainerEnv
 
 
 def main():
@@ -25,7 +27,13 @@ def main():
     parser.add_argument("--clearance", type=float, default=1.0)
     parser.add_argument("--connectivity", type=float, default=0.25)
     parser.add_argument("--time-cost", type=float, default=0.01)
+    parser.add_argument("--container-image", help="use persistent Docker workers for training")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
+    if args.workers < 1 or (args.workers > 1 and not args.container_image):
+        parser.error("parallel training requires --container-image and positive --workers")
+    if args.container_image and args.mode != "train":
+        parser.error("--container-image is supported for training")
     if args.episodes < 1 or args.steps < 1:
         parser.error("episodes and steps must be positive")
     if args.mode == "evaluate" and not args.checkpoint:
@@ -33,7 +41,21 @@ def main():
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
     args.output.mkdir(parents=True, exist_ok=False)
-    env = RCRSEnv(args.workspace, steps=args.steps, learning=True)
+    workers = (
+        [
+            ContainerEnv(
+                args.container_image,
+                args.output / "workers" / str(i),
+                steps=args.steps,
+                learning=True,
+                persistent=True,
+            )
+            for i in range(min(args.workers, args.episodes))
+        ]
+        if args.container_image
+        else [RCRSEnv(args.workspace, steps=args.steps, learning=True)]
+    )
+    env = workers[0]
     model = MAPPO()
     weights = RewardWeights(args.clearance, args.connectivity, args.time_cost)
     if args.checkpoint:
@@ -53,27 +75,46 @@ def main():
                 group = []
                 complete = 0
                 with SummaryWriter(str(args.output / "tensorboard")) as writer:
-                    for attempt in range(args.episodes + 3):
-                        try:
-                            transitions, bootstrap, result = rollout(
-                                env, model, weights, 1023, "train"
-                            )
-                        except EpisodeFailure as failure:
-                            emit({"discarded_attempt": attempt + 1, "reason": str(failure)})
-                            continue
-                        complete += 1
-                        group.append((transitions, bootstrap))
-                        emit({"episode": complete, **result})
-                        for key, value in result.items():
-                            writer.add_scalar(f"train/{key}", value, complete)
-                        if len(group) == 2 or complete == args.episodes:
-                            metrics = update(model, optimizer, group)
-                            emit({"update_at_episode": complete, **metrics})
-                            for key, value in metrics.items():
+                    if args.container_image:
+                        discarded = 0
+                        while complete < args.episodes and discarded <= 3:
+                            batch = workers[: args.episodes - complete]
+                            episodes, failed = collect_batch(batch, model, weights, 1023)
+                            discarded += len(failed)
+                            for slot, reason in failed.items():
+                                emit({"discarded_slot": slot, "reason": reason})
+                            for slot, (rows, _) in episodes.items():
+                                complete += 1
+                                score = sum(row.reward for row in rows)
+                                emit({"episode": complete, "slot": slot, "return": score})
+                                writer.add_scalar("train/return", score, complete)
+                            if episodes:
+                                metrics = update(model, optimizer, list(episodes.values()))
+                                emit({"update_at_episode": complete, **metrics})
+                                for key, value in metrics.items():
+                                    writer.add_scalar(f"train/{key}", value, complete)
+                    else:
+                        for attempt in range(args.episodes + 3):
+                            try:
+                                transitions, bootstrap, result = rollout(
+                                    env, model, weights, 1023, "train"
+                                )
+                            except EpisodeFailure as failure:
+                                emit({"discarded_attempt": attempt + 1, "reason": str(failure)})
+                                continue
+                            complete += 1
+                            group.append((transitions, bootstrap))
+                            emit({"episode": complete, **result})
+                            for key, value in result.items():
                                 writer.add_scalar(f"train/{key}", value, complete)
-                            group.clear()
-                        if complete == args.episodes:
-                            break
+                            if len(group) == 2 or complete == args.episodes:
+                                metrics = update(model, optimizer, group)
+                                emit({"update_at_episode": complete, **metrics})
+                                for key, value in metrics.items():
+                                    writer.add_scalar(f"train/{key}", value, complete)
+                                group.clear()
+                            if complete == args.episodes:
+                                break
                 if complete != args.episodes:
                     raise RuntimeError("not enough complete episodes to finish training")
                 torch.save(
@@ -104,7 +145,8 @@ def main():
                         }
                     )
         finally:
-            env.close()
+            for worker in workers:
+                worker.close()
 
 
 if __name__ == "__main__":

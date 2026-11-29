@@ -1,0 +1,9 @@
+{"episode": 1, "slot": 0, "return": 0.95}
+{"episode": 2, "slot": 1, "return": 0.95}
+{"update_at_episode": 2, "actor_loss": -0.0009465009206905961, "critic_loss": 0.3215450048446655, "entropy": 3.9911506175994873}
+{"episode": 3, "slot": 0, "return": 0.95}
+{"update_at_episode": 3, "actor_loss": -0.0005159676074981689, "critic_loss": 0.17548641562461853, "entropy": 3.9875290393829346}
+{"policy": "greedy", "episode": 1, "return": 0.95, "cleared": 1, "open_edges": 0}
+{"policy": "greedy", "episodes": 1, "mean_return": 0.95, "mean_cleared": 1.0, "mean_open_edges": 0.0}
+{"policy": "random", "episode": 1, "return": 0.95, "cleared": 1, "open_edges": 0}
+{"policy": "random", "episodes": 1, "mean_return": 0.95, "mean_cleared": 1.0, "mean_open_edges": 0.0}

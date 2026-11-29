@@ -73,3 +73,17 @@ uv run --locked --python 3.13 python benchmarks/container_learning.py \
 ```
 
 この実機検証はローカル版との一致確認、2環境のバッチ推論とMAPPO更新、強制停止した試行の除外と復旧を行います。同じ標準地図の2環境を対象にしています。通常の単一環境学習には上の学習・評価コマンドを使用します。
+
+### Phase 3の並列学習と性能計測
+
+```sh
+python scripts/build_container.py "$work_dir/rcrs" \
+  reference/repositories/rcrs-sample-agent --tag rcrs-marl-worker:phase3
+uv run --locked --python 3.13 python -m rcrs_marl.experiment train \
+  "$work_dir/runtime" "$work_dir/train-parallel" \
+  --container-image rcrs-marl-worker:phase3 --workers 2 --episodes 8 --steps 12
+uv run --locked --python 3.13 python benchmarks/parallel_scaling.py \
+  "$work_dir/scaling" --image rcrs-marl-worker:phase3 --episodes 8 --steps 12
+```
+
+並列学習では同じ地図のワーカーを再利用し、各制御ステップで観測をまとめて推論します。途中で失敗した試行を更新から除外し、完走した試行でモデルを更新します。出力は単一環境学習と同じチェックポイント形式です。保存モデルの評価は通常のローカル評価コマンドを使います。性能計測はモデルを更新せず、初期化込みの速度、制御区間の速度、Dockerワーカー合計のCPU・メモリを記録します。

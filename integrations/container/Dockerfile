@@ -15,4 +15,6 @@ RUN python scripts/prepare_phase1.py /upstream/server /upstream/sample /runtime 
     && python -c 'import tomllib; names = {"pettingzoo", "gymnasium", "numpy", "cloudpickle", "typing-extensions", "farama-notifications"}; packages = tomllib.load(open("uv.lock", "rb"))["package"]; print("\n".join(p["name"] + "==" + p["version"] for p in packages if p["name"] in names))' > /tmp/worker-requirements.txt \
     && uv pip install --python /runtime/adf/.venv/bin/python --no-deps -r /tmp/worker-requirements.txt
 ENV PYTHONPATH=/project/src
+ENV JAVA_TOOL_OPTIONS="-Xmx512m -XX:ActiveProcessorCount=2"
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ENTRYPOINT ["/runtime/adf/.venv/bin/python", "-m", "rcrs_marl.simulation.container_worker"]
