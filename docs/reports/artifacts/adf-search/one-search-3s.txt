@@ -1,0 +1,8 @@
+INFO kernel : Timestep 1 complete
+INFO kernel : Timestep 2 complete
+INFO kernel : Timestep 3 complete
+INFO kernel : Timestep 4 complete
+INFO kernel : Timestep 5 complete
+INFO kernel : Kernel has shut down
+Accepted both actions at controlled step 4: 571485875,609445223
+Accepted both actions at controlled step 5: 571485875,609445223
