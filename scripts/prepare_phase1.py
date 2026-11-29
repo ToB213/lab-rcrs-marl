@@ -21,7 +21,12 @@ def prepare(server: Path, sample: Path, workspace: Path):
     shutil.copyfile(server / "log4j.properties", runtime / "log4j.properties")
     sample_copy = workspace / "adf"
     shutil.copytree(sample, sample_copy, ignore=shutil.ignore_patterns(".venv", ".*", "*.log*"))
-    shutil.copytree(ROOT / "src/rcrs_marl", sample_copy / "rcrs_marl")
+    # The spawned ADF process only needs its adapter, not the training stack.
+    adapter = sample_copy / "rcrs_marl"
+    (adapter / "simulation").mkdir(parents=True, exist_ok=True)
+    source = ROOT / "src/rcrs_marl"
+    shutil.copyfile(source / "agent.py", adapter / "agent.py")
+    shutil.copyfile(source / "simulation/adf_adapter.py", adapter / "simulation/adf_adapter.py")
     module = sample_copy / "config/module.yaml"
     text = module.read_text()
     old = "src.rcrs-sample-agent.module.complex.sample_road_detector.SampleRoadDetector"
@@ -66,7 +71,7 @@ def prepare(server: Path, sample: Path, workspace: Path):
             classpath,
             "-d",
             str(classes),
-            *map(str, sorted((ROOT / "java").glob("*.java"))),
+            *map(str, sorted((ROOT / "integrations/rcrs-java").glob("*.java"))),
         ],
         check=True,
     )

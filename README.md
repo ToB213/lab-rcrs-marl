@@ -2,6 +2,8 @@
 
 RoboCup Rescue Simulationで土木隊の意思決定を学習するための基盤です。Phase 1では、標準テスト地図を使った土木隊2体の環境を実行できます。仕様全体は [docs/SPEC.md](docs/SPEC.md) を参照してください。
 
+ディレクトリの役割と配布対象の考え方は [構成と責務](docs/ARCHITECTURE.md) を参照してください。
+
 ## 環境の準備
 
 `nix develop` を実行します。以下のコマンドはリポジトリのルートから実行してください。Java側とADF側は専用作業領域に構築します。
