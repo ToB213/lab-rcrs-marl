@@ -8,6 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def use_straight_line_search(sample: Path):
+    """Use geometric distance when ranking the generated sample's buildings."""
+    matches = list((sample / "src").glob("*/module/complex/sample_search.py"))
+    if len(matches) != 1:
+        raise ValueError("expected one generated SampleSearch module")
+    search = matches[0]
+    code = search.read_text()
+    old = "self._path_planning.get_distance(position, building_id)"
+    if code.count(old) != 1:
+        raise ValueError("expected the pinned sample's building-distance calculation")
+    search.write_text(code.replace(old, "self._world_info.get_distance(position, building_id)"))
+
+
 def prepare(server: Path, sample: Path, workspace: Path):
     if workspace.exists():
         raise FileExistsError(f"choose a new workspace: {workspace}")
@@ -21,6 +34,7 @@ def prepare(server: Path, sample: Path, workspace: Path):
     shutil.copyfile(server / "log4j.properties", runtime / "log4j.properties")
     sample_copy = workspace / "adf"
     shutil.copytree(sample, sample_copy, ignore=shutil.ignore_patterns(".venv", ".*", "*.log*"))
+    use_straight_line_search(sample_copy)
     # The spawned ADF process only needs its adapter, not the training stack.
     adapter = sample_copy / "rcrs_marl"
     (adapter / "simulation").mkdir(parents=True, exist_ok=True)

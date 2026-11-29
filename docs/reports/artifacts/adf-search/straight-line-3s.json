@@ -1,0 +1,21 @@
+{
+  "action_timeout_seconds": 3,
+  "warmup_calculation_seconds": [
+    0.0030558109283447266,
+    0.0021278858184814453,
+    0.0038530826568603516,
+    0.004536151885986328,
+    0.006381988525390625,
+    0.002198934555053711
+  ],
+  "policy": "random",
+  "seed": 1023,
+  "steps": 12,
+  "roads": 1182,
+  "road_edges": 1312,
+  "initial_blocked": 845,
+  "return": -0.11999999999999998,
+  "cleared": 0,
+  "open_edges": 0,
+  "run": "08430e2605d847979230bfb572c83dcd"
+}
