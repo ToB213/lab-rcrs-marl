@@ -1,0 +1,12 @@
+{"episode": 1, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"episode": 2, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"update_at_episode": 2, "actor_loss": -0.0005797743797302246, "critic_loss": 0.9425766468048096, "entropy": 3.9895575046539307}
+{"episode": 3, "return": 0.8799999999999999, "cleared": 1, "open_edges": 0}
+{"episode": 4, "return": 2.1300000000000012, "cleared": 2, "open_edges": 1}
+{"update_at_episode": 4, "actor_loss": -0.00045276680612005293, "critic_loss": 0.39180049300193787, "entropy": 3.982206344604492}
+{"episode": 5, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"episode": 6, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"update_at_episode": 6, "actor_loss": -0.0002022932021645829, "critic_loss": 0.8725214600563049, "entropy": 3.9844982624053955}
+{"episode": 7, "return": 4.630000000000001, "cleared": 4, "open_edges": 3}
+{"episode": 8, "return": 2.880000000000001, "cleared": 3, "open_edges": 0}
+{"update_at_episode": 8, "actor_loss": -4.598994928528555e-05, "critic_loss": 3.330998659133911, "entropy": 3.9711427688598633}

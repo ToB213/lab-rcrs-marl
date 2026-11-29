@@ -1,0 +1,10 @@
+{"policy": "greedy", "episode": 1, "return": 4.380000000000001, "cleared": 4, "open_edges": 2}
+{"policy": "greedy", "episode": 2, "return": 4.380000000000001, "cleared": 4, "open_edges": 2}
+{"policy": "greedy", "episode": 3, "return": 4.380000000000001, "cleared": 4, "open_edges": 2}
+{"policy": "greedy", "episode": 4, "return": 4.380000000000001, "cleared": 4, "open_edges": 2}
+{"policy": "greedy", "episodes": 4, "mean_return": 4.380000000000001, "mean_cleared": 4.0, "mean_open_edges": 2.0}
+{"policy": "random", "episode": 1, "return": 0.8799999999999999, "cleared": 1, "open_edges": 0}
+{"policy": "random", "episode": 2, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"policy": "random", "episode": 3, "return": 2.1300000000000012, "cleared": 2, "open_edges": 1}
+{"policy": "random", "episode": 4, "return": 1.88, "cleared": 2, "open_edges": 0}
+{"policy": "random", "episodes": 4, "mean_return": 1.6925000000000003, "mean_cleared": 1.75, "mean_open_edges": 0.25}
