@@ -7,6 +7,7 @@ import socket
 import subprocess
 import time
 from pathlib import Path
+from random import SystemRandom
 from typing import ClassVar
 from uuid import uuid4
 
@@ -101,6 +102,20 @@ class RCRSEnv(ParallelEnv):
             raise RuntimeError("reset has not produced a state")
         return self._state.copy()
 
+    @staticmethod
+    def _available_port_pair():
+        # RCRS listens on both the configured port and its successor. The local
+        # client ephemeral ports should not be used for either listener.
+        for port in SystemRandom().sample(range(30000, 45000, 2), 64):
+            with socket.socket() as binary, socket.socket() as text:
+                try:
+                    binary.bind(("", port))
+                    text.bind(("", port + 1))
+                except OSError:
+                    continue
+                return port
+        raise EpisodeFailure("could not find two consecutive free listener ports")
+
     def reset(self, seed=None, options=None):
         self.close()
         self._state = None
@@ -111,9 +126,7 @@ class RCRSEnv(ParallelEnv):
         self._tick = self.warmup
         server = self.server
         adf = self.workspace / "adf"
-        with socket.socket() as listener:
-            listener.bind(("127.0.0.1", 0))
-            self.port = listener.getsockname()[1]
+        self.port = self._available_port_pair()
         # RCRS uses the scenario seed for entity IDs and initial conditions.
         self.seed = 1023 if seed is None else int(seed)
         try:
@@ -143,8 +156,11 @@ class RCRSEnv(ParallelEnv):
             )
 
             def listening():
+                log = self.episode / "kernel.log"
+                if log.exists() and "Couldn't start kernel" in log.read_text():
+                    raise EpisodeFailure(f"kernel startup failed: {log}")
                 try:
-                    with socket.create_connection(("127.0.0.1", self.port), timeout=0.1):
+                    with socket.create_connection(("127.0.0.1", self.port + 1), timeout=0.1):
                         return True
                 except OSError:
                     return None

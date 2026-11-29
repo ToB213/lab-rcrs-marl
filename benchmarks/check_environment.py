@@ -28,9 +28,10 @@ def main():
         else:
             raise AssertionError("missing responses were accepted")
         assert not env.agents and all(process.poll() is not None for process in owned)
-        with socket.socket() as probe:
-            probe.settimeout(1)
-            assert probe.connect_ex(("127.0.0.1", port)) != 0
+        for listener_port in (port, port + 1):
+            with socket.socket() as probe:
+                probe.settimeout(1)
+                assert probe.connect_ex(("127.0.0.1", listener_port)) != 0
         env.reset(seed=1023)
         env.step(dict.fromkeys(env.agents, 0))
         print("Deadline fault, process cleanup, port release, and reset recovery passed.")
