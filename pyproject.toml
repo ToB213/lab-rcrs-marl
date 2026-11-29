@@ -1,0 +1,12 @@
+[project]
+name = "rcrs-marl"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["pettingzoo==1.26.1"]
+
+[tool.ruff]
+line-length = 100
+
+[build-system]
+requires = ["uv_build>=0.10,<0.14"]
+build-backend = "uv_build"
