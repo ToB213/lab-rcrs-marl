@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pair-1-mandatory",
+    "group": "mandatory",
+    "seed": 1023,
+    "civilian": 187008,
+    "police": [
+      193502,
+      187133
+    ],
+    "fire": 193503,
+    "ambulance": 193503,
+    "refuge": 187155,
+    "transport_length_m": 97.5,
+    "detour_roads": 0,
+    "transport_roads": 3
+  },
+  {
+    "id": "pair-1-detour",
+    "group": "detour",
+    "seed": 1023,
+    "civilian": 187008,
+    "police": [
+      193502,
+      187133
+    ],
+    "fire": 193503,
+    "ambulance": 193503,
+    "refuge": 193508,
+    "transport_length_m": 255.0,
+    "detour_roads": 5,
+    "transport_roads": 9
+  },
+  {
+    "id": "pair-2-mandatory",
+    "group": "mandatory",
+    "seed": 1024,
+    "civilian": 193337,
+    "police": [
+      193353,
+      189298
+    ],
+    "fire": 193248,
+    "ambulance": 193248,
+    "refuge": 193233,
+    "transport_length_m": 206.0,
+    "detour_roads": 1,
+    "transport_roads": 5
+  },
+  {
+    "id": "pair-2-detour",
+    "group": "detour",
+    "seed": 1024,
+    "civilian": 193337,
+    "police": [
+      193353,
+      189298
+    ],
+    "fire": 193248,
+    "ambulance": 193248,
+    "refuge": 192260,
+    "transport_length_m": 204.4,
+    "detour_roads": 4,
+    "transport_roads": 8
+  },
+  {
+    "id": "pair-3-mandatory",
+    "group": "mandatory",
+    "seed": 1024,
+    "civilian": 201036,
+    "police": [
+      201052,
+      199159
+    ],
+    "fire": 199158,
+    "ambulance": 199158,
+    "refuge": 201346,
+    "transport_length_m": 348.4,
+    "detour_roads": 4,
+    "transport_roads": 9
+  },
+  {
+    "id": "pair-3-detour",
+    "group": "detour",
+    "seed": 1024,
+    "civilian": 201036,
+    "police": [
+      201052,
+      199159
+    ],
+    "fire": 199158,
+    "ambulance": 199158,
+    "refuge": 195947,
+    "transport_length_m": 348.6,
+    "detour_roads": 5,
+    "transport_roads": 10
+  },
+  {
+    "id": "pair-4-mandatory",
+    "group": "mandatory",
+    "seed": 1025,
+    "civilian": 199720,
+    "police": [
+      199754,
+      199075
+    ],
+    "fire": 199078,
+    "ambulance": 199078,
+    "refuge": 199994,
+    "transport_length_m": 229.0,
+    "detour_roads": 2,
+    "transport_roads": 7
+  },
+  {
+    "id": "pair-4-detour",
+    "group": "detour",
+    "seed": 1025,
+    "civilian": 199720,
+    "police": [
+      199754,
+      199075
+    ],
+    "fire": 199078,
+    "ambulance": 199078,
+    "refuge": 195084,
+    "transport_length_m": 232.6,
+    "detour_roads": 4,
+    "transport_roads": 8
+  }
+]
