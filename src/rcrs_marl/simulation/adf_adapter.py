@@ -8,7 +8,9 @@ from pathlib import Path
 
 from adf_core_python.core.agent.action.common.action_move import ActionMove
 from adf_core_python.core.agent.action.common.action_rest import ActionRest
+from adf_core_python.core.agent.action.police.action_clear import ActionClear
 from adf_core_python.core.component.module.complex.road_detector import RoadDetector
+from adf_core_python.implement.action.default_extend_action_clear import DefaultExtendActionClear
 from adf_core_python.implement.default_loader import DefaultLoader
 from adf_core_python.implement.tactics.default_tactics_ambulance_team import (
     DefaultTacticsAmbulanceTeam,
@@ -45,6 +47,20 @@ class ExternalRoadDetector(RoadDetector):
 
     def get_target_entity_id(self):
         return self._external_target
+
+
+class VertexSafeClear(DefaultExtendActionClear):
+    def _get_area_clear_action(self, police_entity, road):
+        try:
+            return super()._get_area_clear_action(police_entity, road)
+        except ZeroDivisionError:
+            # A vertex under the agent has no direction for a vector clear.
+            point = police_entity.get_x(), police_entity.get_y()
+            for blockade in self.world_info.get_blockades(road):
+                apexes = blockade.get_apexes() or []
+                if point in zip(apexes[:-2:2], apexes[1:-1:2], strict=True):
+                    return ActionClear(blockade)
+            raise
 
 
 class ExternalPoliceTactics(DefaultTacticsPoliceForce):

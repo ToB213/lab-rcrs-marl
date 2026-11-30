@@ -46,7 +46,14 @@ def prepare(server: Path, sample: Path, workspace: Path):
     old = "src.rcrs-sample-agent.module.complex.sample_road_detector.SampleRoadDetector"
     if text.count(old) != 1:
         raise ValueError("expected the generated sample's PoliceForce road detector")
-    module.write_text(text.replace(old, "rcrs_marl.agent.ExternalRoadDetector"))
+    text = text.replace(old, "rcrs_marl.agent.ExternalRoadDetector")
+    section, separator, tail = text.partition("DefaultTacticsPoliceForce:\n")
+    police, next_section, rest = tail.partition("\n\n")
+    clear = "adf_core_python.implement.action.default_extend_action_clear.DefaultExtendActionClear"
+    if not separator or police.count(clear) != 1:
+        raise ValueError("expected the generated sample's PoliceForce clear action")
+    police = police.replace(clear, "rcrs_marl.agent.VertexSafeClear")
+    module.write_text(section + separator + police + next_section + rest)
     subprocess.run(
         ["uv", "sync", "--locked", "--no-dev", "--python", "3.13"], cwd=sample_copy, check=True
     )

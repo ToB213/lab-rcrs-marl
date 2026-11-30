@@ -92,6 +92,7 @@ def choose_fixed(env, policy, centers, assignments, index, before, open_tasks):
 def run(env, policy, seed, graph, centers):
     target = env.ambulance_target
     env.reset(seed=seed)
+    tracked = tuple(road for road in PRIORITY if road in env.road_ids)
     start, casualty = rescue_state(env, env.warmup)
     assert casualty == target and start != target
     positions = env.state()[:2]
@@ -100,12 +101,16 @@ def run(env, policy, seed, graph, centers):
     if policy in ("split", "independent", "help"):
         assert all(initial[target] > 0 for target in PRIORITY)
     initial_open = initial.get(start, 0) == 0 and reachable(graph, start, target, initial)
-    order = min(
-        (PRIORITY, PRIORITY[::-1]),
-        key=lambda pair: sum(
-            math.dist(centers[position], centers[road])
-            for position, road in zip(positions, pair, strict=True)
-        ),
+    order = (
+        min(
+            (PRIORITY, PRIORITY[::-1]),
+            key=lambda pair: sum(
+                math.dist(centers[position], centers[road])
+                for position, road in zip(positions, pair, strict=True)
+            ),
+        )
+        if len(tracked) == len(PRIORITY)
+        else (None, None)
     )
     assignments = dict(zip(env.agents, order, strict=True))
     trace = []
@@ -116,15 +121,28 @@ def run(env, policy, seed, graph, centers):
     costs, _ = police_activity(env, env.warmup)
     while env.agents:
         before = env.state()
-        open_tasks = [road for road in PRIORITY if before[2 + index[road]] > 0]
+        open_tasks = [road for road in tracked if before[2 + index[road]] > 0]
         priorities = []
-        if policy in ("route-independent", "route-assigned"):
+        if policy in ("route-independent", "route-assigned", "route-split"):
             current_roads = dict(zip(env.road_ids, before[2:].tolist(), strict=True))
             if arrived is None:
                 priorities = route_blockers(graph, centers, current_roads, costs, position, target)
             targets = assign_route(
-                env.agents, before[:2], priorities, centers, coordinated=policy == "route-assigned"
+                env.agents,
+                before[:2],
+                priorities,
+                centers,
+                coordinated=policy != "route-independent",
             )
+            if policy == "route-split" and len(priorities) == 1:
+                road = priorities[0]
+                closest = min(
+                    range(len(env.agents)),
+                    key=lambda i: math.dist(centers[before[i]], centers[road]),
+                )
+                targets = {
+                    agent: road if i == closest else None for i, agent in enumerate(env.agents)
+                }
         else:
             targets = choose_fixed(env, policy, centers, assignments, index, before, open_tasks)
         actions = {
@@ -156,12 +174,13 @@ def run(env, policy, seed, graph, centers):
                 "origin_repair_cost": costs[start],
                 "ambulance_road_blockades": roads.get(position),
                 "ambulance_road_repair_cost": costs.get(position),
+                "route_repair_costs": {road: costs[road] for road in priorities},
                 "police_positions": state[:2].tolist(),
                 "accepted_commands": commands,
-                "critical_repair_costs": {road: costs[road] for road in PRIORITY},
+                "critical_repair_costs": {road: costs[road] for road in tracked},
                 "ambulance_position": position,
                 "civilian_position": casualty,
-                "critical_blockades": {road: roads[road] for road in PRIORITY},
+                "critical_blockades": {road: roads[road] for road in tracked},
                 "duplicate": targets["police_0"] is not None
                 and targets["police_0"] == targets["police_1"],
                 "cleared": sum(count > 0 and roads[road] == 0 for road, count in initial.items()),

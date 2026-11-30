@@ -1,0 +1,4 @@
+[
+  {"id":"sakae-near","split":"eval","seed":1023,"ambulance":187211,"civilian":187008,"police":[187127,187133]},
+  {"id":"sakae-far","split":"eval","seed":1023,"ambulance":193503,"civilian":187008,"police":[193502,187133]}
+]
