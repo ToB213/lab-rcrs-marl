@@ -1,0 +1,240 @@
+[
+  {
+    "configured_origin": 187211,
+    "fire_at_warmup_end": 187155,
+    "ambulance_at_warmup_end": 187127,
+    "policy": "route",
+    "run": "b80c52f0f5a9496a9256d084d9a42999",
+    "initial_origin_cost": 49,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 532,
+    "final": {
+      "timestep": 163,
+      "fire": 187155,
+      "ambulance": 187211,
+      "ambulance_id": 993655577,
+      "civilian": 187008,
+      "buried": 30,
+      "hp": 5889
+    },
+    "fire_arrival": null,
+    "extrication": null,
+    "pickup": null,
+    "first_global_refuge_path": [
+      null,
+      null
+    ],
+    "first_global_refuge_path_since_pickup": null,
+    "ambulance_first_refuge_route": null,
+    "unload": null
+  },
+  {
+    "configured_origin": 187211,
+    "fire_at_warmup_end": 187155,
+    "ambulance_at_warmup_end": 187127,
+    "policy": "nearest",
+    "run": "7cdb2bd18ec84242be961cd33ad1478d",
+    "initial_origin_cost": 49,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 295,
+    "final": {
+      "timestep": 163,
+      "fire": 187155,
+      "ambulance": 187127,
+      "ambulance_id": 993655577,
+      "civilian": 187008,
+      "buried": 30,
+      "hp": 5889
+    },
+    "fire_arrival": null,
+    "extrication": null,
+    "pickup": null,
+    "first_global_refuge_path": [
+      null,
+      null
+    ],
+    "first_global_refuge_path_since_pickup": null,
+    "ambulance_first_refuge_route": null,
+    "unload": null
+  },
+  {
+    "configured_origin": 187211,
+    "fire_at_warmup_end": 187155,
+    "ambulance_at_warmup_end": 187127,
+    "policy": "lookahead",
+    "run": "5175813450c74aefadc72267d331d7b4",
+    "initial_origin_cost": 49,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 532,
+    "final": {
+      "timestep": 163,
+      "fire": 187155,
+      "ambulance": 187211,
+      "ambulance_id": 993655577,
+      "civilian": 187008,
+      "buried": 30,
+      "hp": 5889
+    },
+    "fire_arrival": null,
+    "extrication": null,
+    "pickup": null,
+    "first_global_refuge_path": [
+      null,
+      null
+    ],
+    "first_global_refuge_path_since_pickup": null,
+    "ambulance_first_refuge_route": null,
+    "unload": null
+  },
+  {
+    "configured_origin": 193503,
+    "fire_at_warmup_end": 193502,
+    "ambulance_at_warmup_end": 192977,
+    "policy": "route",
+    "run": "0966dc01982e4383a42e970363705332",
+    "initial_origin_cost": 37,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 0,
+    "final": {
+      "timestep": 163,
+      "fire": 187008,
+      "ambulance": 187155,
+      "ambulance_id": 993655577,
+      "civilian": 187155,
+      "buried": 0,
+      "hp": 6423
+    },
+    "fire_arrival": 82,
+    "extrication": 112,
+    "pickup": 135,
+    "first_global_refuge_path": [
+      149,
+      [
+        187008,
+        187133,
+        187127,
+        187211,
+        187155
+      ]
+    ],
+    "first_global_refuge_path_since_pickup": 149,
+    "ambulance_first_refuge_route": {
+      "timestep": 150,
+      "source": 187008,
+      "agent": 993655577,
+      "excluded_roads": [
+        187099,
+        187132,
+        187212,
+        187213,
+        187546,
+        187585,
+        190801
+      ],
+      "path": [
+        187008,
+        187133,
+        187127,
+        187211,
+        187155
+      ]
+    },
+    "unload": 152
+  },
+  {
+    "configured_origin": 193503,
+    "fire_at_warmup_end": 193502,
+    "ambulance_at_warmup_end": 192977,
+    "policy": "nearest",
+    "run": "6f0f48825a1b46cfbe88f4d5643267be",
+    "initial_origin_cost": 37,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 0,
+    "final": {
+      "timestep": 163,
+      "fire": 187008,
+      "ambulance": 192977,
+      "ambulance_id": 993655577,
+      "civilian": 187008,
+      "buried": 0,
+      "hp": 5889
+    },
+    "fire_arrival": 120,
+    "extrication": 150,
+    "pickup": null,
+    "first_global_refuge_path": [
+      124,
+      [
+        187008,
+        187133,
+        187127,
+        187211,
+        187155
+      ]
+    ],
+    "first_global_refuge_path_since_pickup": null,
+    "ambulance_first_refuge_route": null,
+    "unload": null
+  },
+  {
+    "configured_origin": 193503,
+    "fire_at_warmup_end": 193502,
+    "ambulance_at_warmup_end": 192977,
+    "policy": "lookahead",
+    "run": "6e89e0bb0f5245ea8e38ad443e50d8e1",
+    "initial_origin_cost": 37,
+    "initial_blocked_roads": 845,
+    "initial_buriedness": 30,
+    "road_187127_final_cost": 0,
+    "final": {
+      "timestep": 163,
+      "fire": 187008,
+      "ambulance": 187155,
+      "ambulance_id": 993655577,
+      "civilian": 187155,
+      "buried": 0,
+      "hp": 6560
+    },
+    "fire_arrival": 88,
+    "extrication": 118,
+    "pickup": 146,
+    "first_global_refuge_path": [
+      83,
+      [
+        187008,
+        187133,
+        187127,
+        187211,
+        187155
+      ]
+    ],
+    "first_global_refuge_path_since_pickup": 146,
+    "ambulance_first_refuge_route": {
+      "timestep": 147,
+      "source": 187008,
+      "agent": 993655577,
+      "excluded_roads": [
+        187099,
+        187132,
+        187212,
+        187213,
+        187546,
+        187585,
+        190801
+      ],
+      "path": [
+        187008,
+        187133,
+        187127,
+        187211,
+        187155
+      ]
+    },
+    "unload": 149
+  }
+]

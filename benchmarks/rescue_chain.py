@@ -101,6 +101,8 @@ def main():
     for key in ("workspace", "manifest", "output"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--steps", type=int, default=160)
+    parser.add_argument("--map", default="test")
+    parser.add_argument("--action-timeout", type=int, default=3)
     parser.add_argument(
         "--policies",
         nargs="+",
@@ -111,7 +113,7 @@ def main():
     args = parser.parse_args()
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
-    map_file = args.workspace / "server/maps/test/map/map.gml"
+    map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
     shutil.copyfile(map_file, args.output / "map.gml")
     graph, centers = adjacency(map_file), centroids(map_file)
     root = ET.Element(f"{{{NS}}}scenario")
@@ -133,6 +135,7 @@ def main():
                 steps=args.steps,
                 learning=True,
                 map_dir=args.output,
+                action_timeout=args.action_timeout,
                 ambulance_target=case["civilian"],
                 transport_refuge=case["refuge"],
                 shared_road_state=args.shared_road_state,
