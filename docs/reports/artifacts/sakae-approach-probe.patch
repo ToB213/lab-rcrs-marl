@@ -1,0 +1,40 @@
+--- adf_adapter.py
++++ adf_adapter.py
+@@ -72,0 +73,37 @@
++        if step == 123:
++            targets = {
++                571485875: (684354, 740868, 993657017),
++                609445223: (687918, 806826, 993657011),
++            }
++            x, y, target = targets[agent_info.get_entity_id().get_value()]
++            police = agent_info.get_myself()
++            if (police.get_x(), police.get_y()) != (x, y):
++                raise RuntimeError("unexpected police coordinates in ID clear probe")
++            blockade = args[0].get_entity(EntityID(target))
++            if blockade is None:
++                raise RuntimeError("expected blockade missing in ID clear probe")
++            return ActionClear(blockade)
++        if step >= 124 and os.environ.get("RCRS_PROBE_APPROACH") == "1":
++            police = agent_info.get_myself()
++            world = args[0]
++            targets = {
++                571485875: (993657027, 993656338),
++                609445223: (993656335,),
++            }
++            x, y = police.get_x(), police.get_y()
++            road = world.get_entity(EntityID(187127))
++            for target in targets[agent_info.get_entity_id().get_value()]:
++                if EntityID(target) not in (road.get_blockades() or []):
++                    continue
++                blockade = world.get_entity(EntityID(target))
++                if blockade is None:
++                    raise RuntimeError("expected known blockade in approach probe")
++                apexes = blockade.get_apexes()
++                tx, ty = min(zip(apexes[::2], apexes[1::2], strict=True),
++                             key=lambda point: (point[0]-x)**2 + (point[1]-y)**2)
++                if (tx-x)**2 + (ty-y)**2 < 10000**2:
++                    print(f"RCRS_APPROACH_PROBE {step} {agent_info.get_entity_id().get_value()} clear {target} {x} {y}", flush=True)
++                    return ActionClear(blockade)
++                print(f"RCRS_APPROACH_PROBE {step} {agent_info.get_entity_id().get_value()} move {target} {x} {y} {tx} {ty}", flush=True)
++                return ActionMove([EntityID(187127)], tx, ty)
++            return ActionRest()

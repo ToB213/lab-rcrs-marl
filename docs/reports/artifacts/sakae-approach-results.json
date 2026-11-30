@@ -1,0 +1,488 @@
+[
+  {
+    "condition": 0,
+    "run": "f328195bfbb446fb8c33c97ea3f81dd5",
+    "arrival_timestep": 132,
+    "trace": [
+      {
+        "timestep": 122,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 122, DestinationX = 683104, DestinationY = 750789"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 609445223, Time = 122, DestinationX = 685770, DestinationY = 816592"
+          }
+        ],
+        "repair_cost": 41,
+        "route": {
+          "timestep": 122,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 123,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 571485875, Time = 123, Target = 993657017"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 609445223, Time = 123, Target = 993657011"
+          }
+        ],
+        "repair_cost": 33,
+        "route": {
+          "timestep": 123,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 124,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 571485875, Time = 124, Path = [187127], DestinationX = 697113, DestinationY = 726259"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 609445223, Time = 124, Path = [187127], DestinationX = 687145, DestinationY = 824630"
+          }
+        ],
+        "repair_cost": 33,
+        "route": {
+          "timestep": 124,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 125,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 125, DestinationX = 703560, DestinationY = 719266"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 609445223, Time = 125, DestinationX = 696073, DestinationY = 827826"
+          }
+        ],
+        "repair_cost": 29,
+        "route": {
+          "timestep": 125,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 126,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 126, DestinationX = 691465, DestinationY = 718148"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 609445223, Time = 126, DestinationX = 684669, DestinationY = 834256"
+          }
+        ],
+        "repair_cost": 13,
+        "route": {
+          "timestep": 126,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 127,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 127, DestinationX = 697698, DestinationY = 716660"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 609445223, Time = 127, Path = [187127], DestinationX = 685755, DestinationY = 834475"
+          }
+        ],
+        "repair_cost": 7,
+        "route": {
+          "timestep": 127,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 128,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 128, DestinationX = 697961, DestinationY = 716687"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 609445223, Time = 128, DestinationX = 685880, DestinationY = 844091"
+          }
+        ],
+        "repair_cost": 5,
+        "route": {
+          "timestep": 128,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 129,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 571485875, Time = 129, Path = [187127], DestinationX = 697960, DestinationY = 716687"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 609445223, Time = 129, Path = [187127], DestinationX = 697960, DestinationY = 716687"
+          }
+        ],
+        "repair_cost": 5,
+        "route": {
+          "timestep": 129,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 130,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 130, DestinationX = 699015, DestinationY = 707853"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 609445223, Time = 130, Path = [187127], DestinationX = 697059, DestinationY = 716580"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 130,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 131,
+        "ambulance_position": 187127,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 571485875, Time = 131"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 609445223, Time = 131"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 131,
+          "source": 187211,
+          "excluded_roads": [
+            187132,
+            187212
+          ],
+          "path": [
+            187211,
+            187127,
+            187133,
+            187008
+          ]
+        }
+      },
+      {
+        "timestep": 132,
+        "ambulance_position": 187008,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 571485875, Time = 132"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 609445223, Time = 132"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 132,
+          "source": 187127,
+          "excluded_roads": [
+            187132,
+            187212
+          ],
+          "path": [
+            187127,
+            187133,
+            187008
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "condition": 1,
+    "run": "5c667f1208e342c0a0f91896c155dbaa",
+    "arrival_timestep": 128,
+    "trace": [
+      {
+        "timestep": 122,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 571485875, Time = 122, DestinationX = 683104, DestinationY = 750789"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClearArea",
+            "details": "4874 : AgentID = 609445223, Time = 122, DestinationX = 685770, DestinationY = 816592"
+          }
+        ],
+        "repair_cost": 41,
+        "route": {
+          "timestep": 122,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 123,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 571485875, Time = 123, Target = 993657017"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 609445223, Time = 123, Target = 993657011"
+          }
+        ],
+        "repair_cost": 33,
+        "route": {
+          "timestep": 123,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 124,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 571485875, Time = 124, Path = [187127], DestinationX = 696170, DestinationY = 725316"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKMove",
+            "details": "4866 : AgentID = 609445223, Time = 124, Path = [187127], DestinationX = 687145, DestinationY = 824630"
+          }
+        ],
+        "repair_cost": 33,
+        "route": {
+          "timestep": 124,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 125,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 571485875, Time = 125, Target = 993657027"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 609445223, Time = 125, Target = 993656335"
+          }
+        ],
+        "repair_cost": 14,
+        "route": {
+          "timestep": 125,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 126,
+        "ambulance_position": 187211,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKClear",
+            "details": "4873 : AgentID = 571485875, Time = 126, Target = 993656338"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 609445223, Time = 126"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 126,
+          "source": 187211,
+          "excluded_roads": [
+            187127
+          ],
+          "path": []
+        }
+      },
+      {
+        "timestep": 127,
+        "ambulance_position": 187127,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 571485875, Time = 127"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 609445223, Time = 127"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 127,
+          "source": 187211,
+          "excluded_roads": [
+            187132,
+            187212
+          ],
+          "path": [
+            187211,
+            187127,
+            187133,
+            187008
+          ]
+        }
+      },
+      {
+        "timestep": 128,
+        "ambulance_position": 187008,
+        "accepted_commands": [
+          {
+            "agent": 571485875,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 571485875, Time = 128"
+          },
+          {
+            "agent": 609445223,
+            "kind": "AKRest",
+            "details": "4865 : AgentID = 609445223, Time = 128"
+          }
+        ],
+        "repair_cost": 0,
+        "route": {
+          "timestep": 128,
+          "source": 187127,
+          "excluded_roads": [
+            187132,
+            187212
+          ],
+          "path": [
+            187127,
+            187133,
+            187008
+          ]
+        }
+      }
+    ]
+  }
+]
