@@ -63,6 +63,18 @@ class FixedTargetAmbulance(DefaultTacticsAmbulanceTeam):
         target = EntityID(int(os.environ["RCRS_AMBULANCE_TARGET"]))
         if source is None or source == target or agent_info.get_time() <= 3:
             return ActionRest()
+        blocked = set() if os.environ.get("RCRS_TRACE_AMBULANCE") == "1" else None
+
+        def trace(path):
+            if blocked is not None:
+                record = {
+                    "timestep": agent_info.get_time(),
+                    "source": source.get_value(),
+                    "excluded_roads": sorted(blocked),
+                    "path": [area.get_value() for area in path],
+                }
+                print(f"RCRS_AMBULANCE_ROUTE {json.dumps(record)}", flush=True)
+
         frontier = deque([source])
         parent = {source: None}
         while frontier:
@@ -72,7 +84,9 @@ class FixedTargetAmbulance(DefaultTacticsAmbulanceTeam):
                 while current is not None:
                     path.append(current)
                     current = parent[current]
-                return ActionMove(list(reversed(path)))
+                path.reverse()
+                trace(path)
+                return ActionMove(path)
             area = world_info.get_entity(current)
             if not isinstance(area, Area):
                 continue
@@ -83,9 +97,12 @@ class FixedTargetAmbulance(DefaultTacticsAmbulanceTeam):
                 if not isinstance(entity, Area):
                     continue
                 if isinstance(entity, Road) and entity.get_blockades():
+                    if blocked is not None:
+                        blocked.add(neighbor.get_value())
                     continue
                 parent[neighbor] = current
                 frontier.append(neighbor)
+        trace([])
         return ActionRest()
 
 
