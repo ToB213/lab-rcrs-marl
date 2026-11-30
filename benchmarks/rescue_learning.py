@@ -56,7 +56,7 @@ def features(roads, state, position, target, costs, priorities, centers, previou
 
 
 @torch.no_grad()
-def episode(env, row, model, graph, centers, *, training, trace=None):
+def episode(env, row, model, graph, centers, *, training, trace=None, select_action=None):
     env.reset(seed=row["seed"])
     roads = env.road_ids
     previous = [None, None]
@@ -83,6 +83,8 @@ def episode(env, row, model, graph, centers, *, training, trace=None):
         critic = candidates.mean(dim=0)
         dist = model.policy(candidates, mask)
         action = dist.sample() if training else dist.logits.argmax(-1)
+        if not training and select_action is not None:
+            action = select_action(dist.logits, mask)
         previous[:] = [roads[i] if i < len(roads) else None for i in action.tolist()]
         _, _, _, _, info = env.step(dict(zip(env.agents, action.tolist(), strict=True)))
         tick = info["police_0"]["timestep"]
