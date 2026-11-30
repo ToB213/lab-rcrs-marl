@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import math
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -25,13 +27,36 @@ def distinct_roads(logits, mask):
     return torch.stack((best // scores.shape[1], best % scores.shape[1]))
 
 
+def penalize_duplicate_roads(logits, mask, *, penalty):
+    """Score all legal pairs and discount assigning both teams to one road."""
+    scores = logits[0, :, None] + logits[1, None, :]
+    valid = mask[0, :, None] & mask[1, None, :]
+    road_indices = torch.arange(scores.shape[0] - 1, device=scores.device)
+    scores[road_indices, road_indices] -= penalty
+    best = scores.masked_fill(~valid, -torch.inf).flatten().argmax()
+    return torch.stack((best // scores.shape[1], best % scores.shape[1]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("workspace", "manifest", "output", "checkpoint"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--steps", type=int, default=60)
-    parser.add_argument("--selection", choices=("independent", "distinct"), default="independent")
+    parser.add_argument(
+        "--selection", choices=("independent", "distinct", "penalized"), default="independent"
+    )
+    parser.add_argument("--duplicate-penalty", type=float)
     args = parser.parse_args()
+    select_action = None
+    if args.selection == "penalized":
+        penalty = args.duplicate_penalty
+        if penalty is None or not math.isfinite(penalty) or penalty < 0:
+            parser.error("penalized selection requires a finite, nonnegative --duplicate-penalty")
+        select_action = partial(penalize_duplicate_roads, penalty=penalty)
+    elif args.duplicate_penalty is not None:
+        parser.error("--duplicate-penalty requires penalized selection")
+    elif args.selection == "distinct":
+        select_action = distinct_roads
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     model = RescueMAPPO().eval()
@@ -53,13 +78,14 @@ def main():
                     centers,
                     training=False,
                     trace=records.append,
-                    select_action=distinct_roads if args.selection == "distinct" else None,
+                    select_action=select_action,
                 )
                 log.write(
                     json.dumps(
                         {
                             **result,
                             "selection": args.selection,
+                            "duplicate_penalty": args.duplicate_penalty,
                             "run": env.episode.name,
                             "trace": records,
                         }
