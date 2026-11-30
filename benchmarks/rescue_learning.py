@@ -56,7 +56,7 @@ def features(roads, state, position, target, costs, priorities, centers, previou
 
 
 @torch.no_grad()
-def episode(env, row, model, graph, centers, *, training):
+def episode(env, row, model, graph, centers, *, training, trace=None):
     env.reset(seed=row["seed"])
     roads = env.road_ids
     previous = [None, None]
@@ -76,10 +76,10 @@ def episode(env, row, model, graph, centers, *, training):
         candidates, mask = features(
             roads, state, position, target, costs, priorities, centers, previous
         )
-        return candidates, mask, position == target
+        return candidates, mask, priorities
 
     while env.agents:
-        candidates, mask, _ = observation()
+        candidates, mask, priorities = observation()
         critic = candidates.mean(dim=0)
         dist = model.policy(candidates, mask)
         action = dist.sample() if training else dist.logits.argmax(-1)
@@ -102,6 +102,20 @@ def episode(env, row, model, graph, centers, *, training):
                 arrived,
             )
         )
+        if trace is not None:
+            costs, commands = police_activity(env, tick)
+            trace(
+                {
+                    "timestep": tick,
+                    "route_priorities": priorities,
+                    "candidate_roads": priorities[:3],
+                    "targets": dict(zip(("police_0", "police_1"), previous, strict=True)),
+                    "police_positions": env.state()[:2].tolist(),
+                    "repair_costs": costs,
+                    "accepted_commands": commands,
+                    "ambulance_position": position,
+                }
+            )
         if arrived:
             first = tick
             env.close()
