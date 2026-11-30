@@ -1,0 +1,407 @@
+[
+  {
+    "seed": 42,
+    "training": [
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 6.521473083877936,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 10,
+        "steps": 7,
+        "return": 0.9299999999999999
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 5.293773666024208,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": 22,
+        "steps": 19,
+        "return": 0.8099999999999999
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 4.140488959150389,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 8,
+        "steps": 5,
+        "return": 0.95
+      },
+      {
+        "stage": "update",
+        "round": 1,
+        "actor_loss": -0.0017769942060112953,
+        "critic_loss": 0.6370977163314819,
+        "entropy": 1.0455726385116577
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 4.35918008396402,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 10,
+        "steps": 7,
+        "return": 0.9299999999999999
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 5.28556958399713,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": 24,
+        "steps": 21,
+        "return": 0.7899999999999999
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 4.136807041009888,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 7,
+        "steps": 4,
+        "return": 0.96
+      },
+      {
+        "stage": "update",
+        "round": 2,
+        "actor_loss": -0.0012536048889160156,
+        "critic_loss": 0.5347026586532593,
+        "entropy": 1.0655229091644287
+      }
+    ],
+    "evaluation": [
+      {
+        "round": 0,
+        "sha256": "eba1e897f72cdba2a78fbf8aa9681c2c9d6f001b836f26b9907dd9ff75eda5e9",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "66025093576c456899acdeda11044dde",
+            "arrival_control_step": 35,
+            "capped_steps": 35
+          },
+          {
+            "case": "eval-south",
+            "run": "8a8d1a3eab3d4825b002041dbd33271e",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "sha256": "263b91c0fcd1a39a96960c0631998d869e88353d3b52f9d1e70cae93ebe9edde",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "236c1640ab1b4668ae42f17da638c7ae",
+            "arrival_control_step": 36,
+            "capped_steps": 36
+          },
+          {
+            "case": "eval-south",
+            "run": "5cf0aaed2dbc49209342e74be245a893",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "sha256": "84a02bb9395996adfad8f66bd040677c146d95c5ac5834869c49ea76eae3867f",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "369d47458b4d4c3291cadc3d6ee201a5",
+            "arrival_control_step": 33,
+            "capped_steps": 33
+          },
+          {
+            "case": "eval-south",
+            "run": "10b7d4940cf64d1ab9be846ddb91f6fd",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 43,
+    "training": [
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 4.958815542049706,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 14,
+        "steps": 11,
+        "return": 0.89
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 7.598252166993916,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": 33,
+        "steps": 30,
+        "return": 0.7
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 4.134106457931921,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 7,
+        "steps": 4,
+        "return": 0.96
+      },
+      {
+        "stage": "update",
+        "round": 1,
+        "actor_loss": -0.0008835666812956333,
+        "critic_loss": 0.5151578783988953,
+        "entropy": 1.048932433128357
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 4.585927416104823,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 17,
+        "steps": 14,
+        "return": 0.86
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 7.74473987496458,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": null,
+        "steps": 60,
+        "return": -0.6000000000000003
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 3.9471686671022326,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 8,
+        "steps": 5,
+        "return": 0.95
+      },
+      {
+        "stage": "update",
+        "round": 2,
+        "actor_loss": -0.000275101832812652,
+        "critic_loss": 0.18420101702213287,
+        "entropy": 0.916131317615509
+      }
+    ],
+    "evaluation": [
+      {
+        "round": 0,
+        "sha256": "22ebfecb7557daf9eccb0d7cc48aade40b0fa2c7cf54d98800b805f5293f2c9f",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "c19ff41fb5f84142ae3dcb0fb0b0674c",
+            "arrival_control_step": 47,
+            "capped_steps": 47
+          },
+          {
+            "case": "eval-south",
+            "run": "531a9afea60e4b159a439730cf310f64",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "sha256": "ae93cb0a04c2a663f1cab8bef11f19dce3ee4bf19abc6de047d14814454c3b8e",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "f2dc81ae2f334bd982fa2b5e94c4ca57",
+            "arrival_control_step": 47,
+            "capped_steps": 47
+          },
+          {
+            "case": "eval-south",
+            "run": "5fec6a29b7d042b795fbe99881fdf990",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "sha256": "826aa802ad73dbd7c3f2665950a61ac9815f50f414df410cc1af4a4f20a27f7a",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "e361d57a74524e36ab51b107a5fd6c8c",
+            "arrival_control_step": 47,
+            "capped_steps": 47
+          },
+          {
+            "case": "eval-south",
+            "run": "80036741eec74de3b95c3919e3e79856",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 44,
+    "training": [
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 4.66503187501803,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 14,
+        "steps": 11,
+        "return": 0.89
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 5.5575120421126485,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": 30,
+        "steps": 27,
+        "return": 0.73
+      },
+      {
+        "stage": "train",
+        "round": 1,
+        "seconds": 3.798734375042841,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 7,
+        "steps": 4,
+        "return": 0.96
+      },
+      {
+        "stage": "update",
+        "round": 1,
+        "actor_loss": -0.0015182729111984372,
+        "critic_loss": 0.20694902539253235,
+        "entropy": 1.0818369388580322
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 4.420789333991706,
+        "case": "train-west",
+        "split": "train",
+        "arrival_step": 12,
+        "steps": 9,
+        "return": 0.91
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 4.74452545796521,
+        "case": "train-west-exit",
+        "split": "train",
+        "arrival_step": 22,
+        "steps": 19,
+        "return": 0.8099999999999999
+      },
+      {
+        "stage": "train",
+        "round": 2,
+        "seconds": 3.97325775003992,
+        "case": "train-south",
+        "split": "train",
+        "arrival_step": 6,
+        "steps": 3,
+        "return": 0.97
+      },
+      {
+        "stage": "update",
+        "round": 2,
+        "actor_loss": 0.00029979596729390323,
+        "critic_loss": 0.22025495767593384,
+        "entropy": 1.1398017406463623
+      }
+    ],
+    "evaluation": [
+      {
+        "round": 0,
+        "sha256": "17842285f702bba3f5e3a92aee7131ed11bb1e4090a4a7c49043066e4c5267ae",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "90ce650a4d334c67836864d5e4043ed0",
+            "arrival_control_step": 31,
+            "capped_steps": 31
+          },
+          {
+            "case": "eval-south",
+            "run": "f5e9d72485174a97bc82981c2ffeb299",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "sha256": "4534daa98cc300d3753013565b0aca18173dcd92bf547dd85efe2ea740ff089f",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "67c7aa6912014e9eac6ca8ed57ee9b22",
+            "arrival_control_step": 36,
+            "capped_steps": 36
+          },
+          {
+            "case": "eval-south",
+            "run": "2b869b32557e4c2b80e0836636fa6535",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "sha256": "41b336c3a0ece1c248cb084bd9e8f8985bdc98c7fcaade4aa85b6459cc5cee25",
+        "cases": [
+          {
+            "case": "eval-west",
+            "run": "971b9e4329eb4a28a076deec941dc4e6",
+            "arrival_control_step": 32,
+            "capped_steps": 32
+          },
+          {
+            "case": "eval-south",
+            "run": "68382d3ecde04f4887b8ecdd99f99be9",
+            "arrival_control_step": 37,
+            "capped_steps": 37
+          }
+        ]
+      }
+    ]
+  }
+]

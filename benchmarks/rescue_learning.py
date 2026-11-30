@@ -141,18 +141,31 @@ def main():
         parser.add_argument(key, type=Path)
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--steps", type=int, default=30)
+    parser.add_argument(
+        "--seed", type=int, default=42, help="PyTorch initialization and sampling seed"
+    )
+    parser.add_argument(
+        "--save-rounds", action="store_true", help="save round zero and every update"
+    )
+    parser.add_argument(
+        "--skip-smoke", action="store_true", help="defer evaluation to rescue_replay"
+    )
     args = parser.parse_args()
     if args.rounds < 1:
         parser.error("rounds must be positive")
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
-    torch.manual_seed(42)
+    torch.manual_seed(args.seed)
     cases = list(scenarios(args.workspace, args.manifest, args.output, args.steps))
     map_file = args.workspace / "server/maps/test/map/map.gml"
     graph, centers = adjacency(map_file), centroids(map_file)
     model = RescueMAPPO()
     initial = {key: value.clone() for key, value in model.state_dict().items()}
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)
+
+    def save(path):
+        torch.save({"model": model.state_dict(), "architecture": "rescue-mappo-v1"}, path)
+
     arrivals = 0
     with (args.output / "metrics.jsonl").open("w") as log:
 
@@ -162,6 +175,8 @@ def main():
             log.flush()
 
         try:
+            if args.save_rounds:
+                save(args.output / "round-0.pt")
             for n in range(args.rounds):
                 batch = []
                 for row, env in cases:
@@ -180,6 +195,8 @@ def main():
                         }
                     )
                 emit({"stage": "update", "round": n + 1, **update(model, optimizer, batch)})
+                if args.save_rounds:
+                    save(args.output / f"round-{n + 1}.pt")
             if not arrivals:
                 raise RuntimeError("the pilot did not experience an arrival reward")
             for scope in ("actor.", "critic."):
@@ -189,7 +206,9 @@ def main():
                     if k.startswith(scope)
                 )
             path = args.output / "rescue-model.pt"
-            torch.save({"model": model.state_dict(), "architecture": "rescue-mappo-v1"}, path)
+            save(path)
+            if args.skip_smoke:
+                return
             checkpoint = torch.load(path, map_location="cpu", weights_only=True)
             restored = RescueMAPPO().eval()
             restored.load_state_dict(checkpoint["model"])
