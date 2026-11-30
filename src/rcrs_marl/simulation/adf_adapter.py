@@ -6,6 +6,9 @@ import time
 from collections import deque
 from pathlib import Path
 
+from adf_core_python.core.agent.action.ambulance.action_load import ActionLoad
+from adf_core_python.core.agent.action.ambulance.action_rescue import ActionRescue
+from adf_core_python.core.agent.action.ambulance.action_unload import ActionUnload
 from adf_core_python.core.agent.action.common.action_move import ActionMove
 from adf_core_python.core.agent.action.common.action_rest import ActionRest
 from adf_core_python.core.agent.action.police.action_clear import ActionClear
@@ -15,8 +18,9 @@ from adf_core_python.implement.default_loader import DefaultLoader
 from adf_core_python.implement.tactics.default_tactics_ambulance_team import (
     DefaultTacticsAmbulanceTeam,
 )
+from adf_core_python.implement.tactics.default_tactics_fire_brigade import DefaultTacticsFireBrigade
 from adf_core_python.implement.tactics.default_tactics_police_force import DefaultTacticsPoliceForce
-from rcrscore.entities import EntityID, Road
+from rcrscore.entities import Civilian, EntityID, Road
 from rcrscore.entities.area import Area
 
 
@@ -79,51 +83,106 @@ class FixedTargetAmbulance(DefaultTacticsAmbulanceTeam):
         target = EntityID(int(os.environ["RCRS_AMBULANCE_TARGET"]))
         if source is None or source == target or agent_info.get_time() <= 3:
             return ActionRest()
-        blocked = set() if os.environ.get("RCRS_TRACE_AMBULANCE") == "1" else None
+        return fixed_route(agent_info, world_info, source, target)
 
-        def trace(path):
-            if blocked is not None:
-                record = {
-                    "timestep": agent_info.get_time(),
-                    "source": source.get_value(),
-                    "excluded_roads": sorted(blocked),
-                    "path": [area.get_value() for area in path],
-                }
-                print(f"RCRS_AMBULANCE_ROUTE {json.dumps(record)}", flush=True)
 
-        frontier = deque([source])
-        parent = {source: None}
-        while frontier:
-            current = frontier.popleft()
-            if current == target:
-                path = []
-                while current is not None:
-                    path.append(current)
-                    current = parent[current]
-                path.reverse()
-                trace(path)
-                return ActionMove(path)
-            area = world_info.get_entity(current)
-            if not isinstance(area, Area):
-                continue
-            for neighbor in sorted(area.get_neighbors(), key=lambda ident: ident.get_value()):
-                if neighbor in parent:
-                    continue
-                entity = world_info.get_entity(neighbor)
-                if not isinstance(entity, Area):
-                    continue
-                if isinstance(entity, Road) and entity.get_blockades():
-                    if blocked is not None:
-                        blocked.add(neighbor.get_value())
-                    continue
-                parent[neighbor] = current
-                frontier.append(neighbor)
-        trace([])
+def fixed_route(agent_info, world_info, source, target):
+    if source is None:
         return ActionRest()
+    blocked = set() if os.environ.get("RCRS_TRACE_AMBULANCE") == "1" else None
+
+    def trace(path):
+        if blocked is not None:
+            record = {
+                "timestep": agent_info.get_time(),
+                "source": source.get_value(),
+                "excluded_roads": sorted(blocked),
+                "path": [area.get_value() for area in path],
+            }
+            print(f"RCRS_AMBULANCE_ROUTE {json.dumps(record)}", flush=True)
+
+    frontier = deque([source])
+    parent = {source: None}
+    while frontier:
+        current = frontier.popleft()
+        if current == target:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+            path.reverse()
+            trace(path)
+            return ActionMove(path)
+        area = world_info.get_entity(current)
+        if not isinstance(area, Area):
+            continue
+        for neighbor in sorted(area.get_neighbors(), key=lambda ident: ident.get_value()):
+            if neighbor in parent:
+                continue
+            entity = world_info.get_entity(neighbor)
+            if not isinstance(entity, Area):
+                continue
+            if isinstance(entity, Road) and entity.get_blockades():
+                if blocked is not None:
+                    blocked.add(neighbor.get_value())
+                continue
+            parent[neighbor] = current
+            frontier.append(neighbor)
+    trace([])
+    return ActionRest()
+
+
+def rescue_civilian(world_info):
+    civilians = world_info.get_entities_of_types([Civilian])
+    return next(iter(civilians), None)
+
+
+class FixedRescueFireBrigade(DefaultTacticsFireBrigade):
+    def think(self, agent_info, world_info, *args):
+        if agent_info.get_time() <= 3:
+            return ActionRest()
+        civilian = rescue_civilian(world_info)
+        if civilian is not None and civilian.get_buriedness() == 0:
+            return ActionRest()
+        source = agent_info.get_position_entity_id()
+        target = EntityID(int(os.environ["RCRS_AMBULANCE_TARGET"]))
+        if source == target:
+            return ActionRest() if civilian is None else ActionRescue(civilian.get_entity_id())
+        return fixed_route(agent_info, world_info, source, target)
+
+
+class FixedTransportAmbulance(DefaultTacticsAmbulanceTeam):
+    def think(self, agent_info, world_info, *args):
+        if agent_info.get_time() <= 3:
+            return ActionRest()
+        civilian = rescue_civilian(world_info)
+        source = agent_info.get_position_entity_id()
+        refuge = EntityID(int(os.environ["RCRS_TRANSPORT_REFUGE"]))
+        if civilian is not None and civilian.get_position() == agent_info.get_entity_id():
+            if source == refuge:
+                return ActionUnload()
+            return fixed_route(agent_info, world_info, source, refuge)
+        if civilian is not None and civilian.get_position() == refuge:
+            return ActionRest()
+        target = EntityID(int(os.environ["RCRS_AMBULANCE_TARGET"]))
+        if source == target:
+            return (
+                ActionRest()
+                if civilian is None or civilian.get_buriedness() != 0
+                else ActionLoad(civilian.get_entity_id())
+            )
+        return fixed_route(agent_info, world_info, source, target)
 
 
 class ExternalLoader(DefaultLoader):
+    def get_tactics_fire_brigade(self):
+        if "RCRS_TRANSPORT_REFUGE" in os.environ:
+            return FixedRescueFireBrigade()
+        return super().get_tactics_fire_brigade()
+
     def get_tactics_ambulance_team(self):
+        if "RCRS_TRANSPORT_REFUGE" in os.environ:
+            return FixedTransportAmbulance()
         if "RCRS_AMBULANCE_TARGET" in os.environ:
             return FixedTargetAmbulance()
         return super().get_tactics_ambulance_team()

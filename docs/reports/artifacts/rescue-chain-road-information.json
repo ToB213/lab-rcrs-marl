@@ -1,0 +1,76 @@
+[
+  {
+    "method": "audit",
+    "run": "b523ebfdf4964a6690139b8a45c18dbd",
+    "route_at_88": {
+      "timestep": 88,
+      "source": 959,
+      "excluded_roads": [
+        279,
+        970
+      ],
+      "path": []
+    },
+    "road_blockade_counts_at_87": {
+      "899": 0,
+      "971": 0,
+      "970": 0,
+      "896": 0,
+      "279": 1
+    },
+    "unload_timestep": null,
+    "unload_command": null
+  },
+  {
+    "method": "road-probe",
+    "run": "c58e8bc8d6fa44198d3699ed824f4de0",
+    "route_at_88": {
+      "timestep": 88,
+      "source": 959,
+      "excluded_roads": [
+        279,
+        896,
+        968
+      ],
+      "path": []
+    },
+    "road_blockade_counts_at_87": {
+      "899": 0,
+      "971": 0,
+      "970": 0,
+      "896": 0,
+      "279": 1
+    },
+    "unload_timestep": null,
+    "unload_command": null
+  },
+  {
+    "method": "road-probe-two",
+    "run": "ded7d56da2b647b6ba23eb7281c0ec25",
+    "route_at_88": {
+      "timestep": 88,
+      "source": 959,
+      "excluded_roads": [
+        279,
+        968
+      ],
+      "path": [
+        959,
+        899,
+        971,
+        970,
+        896,
+        960
+      ]
+    },
+    "road_blockade_counts_at_87": {
+      "899": 0,
+      "971": 0,
+      "970": 0,
+      "896": 0,
+      "279": 1
+    },
+    "unload_timestep": 90,
+    "unload_command": "DEBUG kernel : Filtered commands: [4865 : AgentID = 732423966, Time = 90, 4865 : AgentID = 847395484, Time = 90, 4865 : AgentID = 1351693994, Time = 90, 4865 : AgentID = 1707879744, Time = 90, 4868 : AgentID = 2080994803, Time = 90]"
+  }
+]

@@ -151,3 +151,14 @@ uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
 ```
 
 パイロットでは、救急隊の現在地から固定目標への経路上にある閉塞のうち、手前から最大3道路と待機を候補にします。初到達で共通報酬を加点して試行を終了します。保存したモデルは学習に使わなかったケースで再読み込みを確認します。
+
+### 啓開・埋没救助・避難所搬送の比較
+
+現行の準備スクリプトで作ったランタイムを使います。土木隊2隊の割当を比較し、固定方策の消防隊と救急隊が市民を救出・搬送するまでを記録します。
+
+```sh
+uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
+  "$work_dir/runtime" configs/scenarios/rescue-chain-development.json "$work_dir/rescue-chain"
+```
+
+3方式の時刻別状態を `chain.jsonl` に出力します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。

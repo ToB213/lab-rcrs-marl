@@ -1,0 +1,8 @@
+{
+  "seed": 1028,
+  "police": [279, 899],
+  "fire": 266,
+  "ambulance": 266,
+  "civilian": 959,
+  "refuge": 960
+}

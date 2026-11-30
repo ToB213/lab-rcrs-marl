@@ -34,6 +34,7 @@ class RCRSEnv(ParallelEnv):
         map_dir: Path | None = None,
         action_timeout: int = 3,
         ambulance_target: int | None = None,
+        transport_refuge: int | None = None,
     ):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
@@ -52,6 +53,9 @@ class RCRSEnv(ParallelEnv):
         if ambulance_target is not None and not learning:
             raise ValueError("fixed ambulance target requires learning mode")
         self.ambulance_target = ambulance_target
+        if transport_refuge is not None and ambulance_target is None:
+            raise ValueError("transport refuge requires a fixed ambulance target")
+        self.transport_refuge = transport_refuge
         self.fixed_port = port
         self.possible_agents = ["police_0", "police_1"]
         self.agents = []
@@ -212,6 +216,9 @@ class RCRSEnv(ParallelEnv):
                     "ambulance:\n        count: 0", "ambulance:\n        count: 1", 1
                 )
                 agent_env["RCRS_AMBULANCE_TARGET"] = str(self.ambulance_target)
+            if self.transport_refuge is not None:
+                launcher = launcher.replace("fire:\n        count: 0", "fire:\n        count: 1", 1)
+                agent_env["RCRS_TRANSPORT_REFUGE"] = str(self.transport_refuge)
             if self.learning:
                 launcher += (
                     "\nadf_core_python:\n  launcher:\n    loader: rcrs_marl.agent.ExternalLoader\n"

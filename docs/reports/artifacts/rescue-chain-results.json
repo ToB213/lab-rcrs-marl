@@ -1,0 +1,754 @@
+[
+  {
+    "layout": "final",
+    "policy": "route",
+    "run": "ccebd7774f814c46a496f941b44a6538",
+    "milestones": {
+      "fire_arrival": 36,
+      "extricated": 96,
+      "loaded": 97,
+      "unloaded_at_refuge": 104
+    },
+    "start_road_cost_at_fire_arrival": 37,
+    "final_start_road_cost": 37,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 266,
+          "ambulance": 266,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": 266,
+            "police_1": 279
+          },
+          "priorities": [
+            266,
+            279,
+            971,
+            899
+          ],
+          "origin_cost": 422
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 36,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 8957,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 37
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4866,
+          "1707879744": 4865,
+          "2080994803": 4866
+        },
+        "repair": {
+          "266": 37,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 13
+        }
+      },
+      {
+        "state": {
+          "timestep": 96,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 0,
+          "hp": 6274,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 37
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4872,
+          "1707879744": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 37,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 13
+        }
+      },
+      {
+        "state": {
+          "timestep": 97,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 2080994803,
+          "buried": 0,
+          "hp": 6218,
+          "targets": {
+            "police_0": 896,
+            "police_1": 896
+          },
+          "priorities": [
+            896
+          ],
+          "origin_cost": 37
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "1707879744": 4865,
+          "2080994803": 4867
+        },
+        "repair": {
+          "266": 37,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 13
+        }
+      },
+      {
+        "state": {
+          "timestep": 104,
+          "fire": 959,
+          "ambulance": 960,
+          "ambulance_id": 2080994803,
+          "civilian": 960,
+          "buried": 0,
+          "hp": 5810,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 37
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "1707879744": 4865,
+          "2080994803": 4868
+        },
+        "repair": {
+          "266": 37,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 959,
+          "ambulance": 960,
+          "ambulance_id": 2080994803,
+          "civilian": 960,
+          "buried": 0,
+          "hp": 5810
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "1707879744": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 37,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      }
+    ]
+  },
+  {
+    "layout": "final",
+    "policy": "wait",
+    "run": "bd76a088f60445bea27555cfa0ab4b6f",
+    "milestones": {
+      "fire_arrival": null,
+      "extricated": null,
+      "loaded": null,
+      "unloaded_at_refuge": null
+    },
+    "start_road_cost_at_fire_arrival": null,
+    "final_start_road_cost": 422,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 266,
+          "ambulance": 266,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 422
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 266,
+          "ambulance": 266,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 1088
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      }
+    ]
+  },
+  {
+    "layout": "final",
+    "policy": "nearest",
+    "run": "c5bb2be7a1ec4b04b56568c826e72f56",
+    "milestones": {
+      "fire_arrival": null,
+      "extricated": null,
+      "loaded": null,
+      "unloaded_at_refuge": null
+    },
+    "start_road_cost_at_fire_arrival": null,
+    "final_start_road_cost": 409,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 266,
+          "ambulance": 266,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": 899,
+            "police_1": 279
+          },
+          "priorities": [
+            266,
+            279,
+            971,
+            899
+          ],
+          "origin_cost": 422
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 266,
+          "ambulance": 266,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 1088
+        },
+        "commands": {
+          "732423966": 4866,
+          "847395484": 4866,
+          "2080994803": 4866
+        },
+        "repair": {
+          "266": 409,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      }
+    ]
+  },
+  {
+    "layout": "inner",
+    "policy": "route",
+    "run": "cd255639debf4cc6a765e290bf76460d",
+    "milestones": {
+      "fire_arrival": 10,
+      "extricated": 70,
+      "loaded": 73,
+      "unloaded_at_refuge": null
+    },
+    "start_road_cost_at_fire_arrival": 63,
+    "final_start_road_cost": 0,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 971,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": 899,
+            "police_1": 971
+          },
+          "priorities": [
+            971,
+            899
+          ],
+          "origin_cost": 162
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 10,
+          "fire": 959,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9764,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 63
+        },
+        "commands": {
+          "847395484": 4866,
+          "1707879744": 4866,
+          "2080994803": 4866
+        },
+        "repair": {
+          "266": 422,
+          "279": 11,
+          "971": 63,
+          "899": 0,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 70,
+          "fire": 959,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 0,
+          "hp": 7595,
+          "targets": {
+            "police_0": 971,
+            "police_1": 971
+          },
+          "priorities": [
+            971
+          ],
+          "origin_cost": 63
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4872,
+          "1707879744": 4865,
+          "2080994803": 4866
+        },
+        "repair": {
+          "266": 422,
+          "279": 11,
+          "971": 63,
+          "899": 0,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 73,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 2080994803,
+          "buried": 0,
+          "hp": 7456,
+          "targets": {
+            "police_0": 970,
+            "police_1": 971
+          },
+          "priorities": [
+            971,
+            970,
+            896
+          ],
+          "origin_cost": 36
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "1707879744": 4865,
+          "2080994803": 4867
+        },
+        "repair": {
+          "266": 422,
+          "279": 11,
+          "971": 36,
+          "899": 0,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 2080994803,
+          "buried": 0,
+          "hp": 1088
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "1707879744": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 402,
+          "279": 6,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      }
+    ]
+  },
+  {
+    "layout": "inner",
+    "policy": "wait",
+    "run": "c5206e04b8a5441785f09661df7899fd",
+    "milestones": {
+      "fire_arrival": null,
+      "extricated": null,
+      "loaded": null,
+      "unloaded_at_refuge": null
+    },
+    "start_road_cost_at_fire_arrival": null,
+    "final_start_road_cost": 162,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 971,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": null,
+            "police_1": null
+          },
+          "priorities": [],
+          "origin_cost": 162
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 971,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 1088
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      }
+    ]
+  },
+  {
+    "layout": "inner",
+    "policy": "nearest",
+    "run": "38a9b6ec425544a2876b478bfe41d745",
+    "milestones": {
+      "fire_arrival": 10,
+      "extricated": 70,
+      "loaded": 71,
+      "unloaded_at_refuge": null
+    },
+    "start_road_cost_at_fire_arrival": 80,
+    "final_start_road_cost": 0,
+    "evidence": [
+      {
+        "state": {
+          "timestep": 3,
+          "fire": 971,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9950,
+          "targets": {
+            "police_0": 899,
+            "police_1": 279
+          },
+          "priorities": [
+            971,
+            899
+          ],
+          "origin_cost": 162
+        },
+        "commands": {
+          "732423966": 4865,
+          "847395484": 4865,
+          "1707879744": 4865
+        },
+        "repair": {
+          "266": 422,
+          "279": 23,
+          "971": 162,
+          "899": 19,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 10,
+          "fire": 959,
+          "ambulance": 971,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 60,
+          "hp": 9764,
+          "targets": {
+            "police_0": 971,
+            "police_1": 274
+          },
+          "priorities": [],
+          "origin_cost": 80
+        },
+        "commands": {
+          "847395484": 4866,
+          "2080994803": 4866
+        },
+        "repair": {
+          "266": 409,
+          "279": 0,
+          "971": 80,
+          "899": 0,
+          "970": 8,
+          "896": 27
+        }
+      },
+      {
+        "state": {
+          "timestep": 70,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 959,
+          "buried": 0,
+          "hp": 7595,
+          "targets": {
+            "police_0": 902,
+            "police_1": 274
+          },
+          "priorities": [],
+          "origin_cost": 0
+        },
+        "commands": {
+          "847395484": 4872,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 409,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      },
+      {
+        "state": {
+          "timestep": 71,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 2080994803,
+          "buried": 0,
+          "hp": 7549,
+          "targets": {
+            "police_0": 903,
+            "police_1": 274
+          },
+          "priorities": [],
+          "origin_cost": 0
+        },
+        "commands": {
+          "847395484": 4865,
+          "1351693994": 4865,
+          "2080994803": 4867
+        },
+        "repair": {
+          "266": 409,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      },
+      {
+        "state": {
+          "timestep": 163,
+          "fire": 959,
+          "ambulance": 959,
+          "ambulance_id": 2080994803,
+          "civilian": 2080994803,
+          "buried": 0,
+          "hp": 1088
+        },
+        "commands": {
+          "732423966": 4866,
+          "847395484": 4865,
+          "1351693994": 4865,
+          "2080994803": 4865
+        },
+        "repair": {
+          "266": 409,
+          "279": 0,
+          "971": 0,
+          "899": 0,
+          "970": 0,
+          "896": 0
+        }
+      }
+    ]
+  }
+]

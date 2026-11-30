@@ -1,0 +1,13 @@
+--- adf_adapter.py
++++ adf_adapter.py
+@@ -163,0 +164,10 @@
++            if agent_info.get_time() >= 88:
++                tick = agent_info.get_time() - 1
++                output = Path(os.environ["RCRS_MAILBOX"]) / "kernel.out"
++                prefix = f"RCRS_STATE {tick} "
++                state = next(line for line in output.read_text().splitlines() if line.startswith(prefix))
++                roads = dict(item.split(":") for item in state.split()[3].split(","))
++                for road_id in (970, 896):
++                    if roads[str(road_id)] == "0":
++                        road = world_info.get_entity(EntityID(road_id))
++                        road.set_blockades([])

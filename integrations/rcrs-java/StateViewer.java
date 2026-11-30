@@ -9,6 +9,7 @@ import rescuecore2.standard.components.StandardViewer;
 import rescuecore2.standard.entities.PoliceForce;
 import rescuecore2.standard.entities.AmbulanceTeam;
 import rescuecore2.standard.entities.Civilian;
+import rescuecore2.standard.entities.FireBrigade;
 import rescuecore2.standard.entities.Blockade;
 import rescuecore2.standard.entities.Road;
 import rescuecore2.standard.messages.*;
@@ -21,13 +22,18 @@ public class StateViewer extends StandardViewer {
         var roads = new TreeMap<Integer, Integer>();
         var ambulance = new TreeMap<Integer, Integer>();
         var civilian = new TreeMap<Integer, Integer>();
+        FireBrigade fire = null;
+        Civilian rescueTarget = null;
         for (var entity : model.getAllEntities()) {
             int id = entity.getID().getValue();
             if (entity instanceof PoliceForce agent) {
                 police.put(id, agent.isPositionDefined() ? agent.getPosition().getValue() : -1);
             } else if (entity instanceof AmbulanceTeam team) {
                 ambulance.put(id, team.isPositionDefined() ? team.getPosition().getValue() : -1);
+            } else if (entity instanceof FireBrigade team) {
+                fire = team;
             } else if (entity instanceof Civilian casualty) {
+                rescueTarget = casualty;
                 civilian.put(id, casualty.isPositionDefined() ? casualty.getPosition().getValue() : -1);
             } else if (entity instanceof Road road) {
                 roads.put(id, road.isBlockadesDefined() ? road.getBlockades().size() : -1);
@@ -78,6 +84,11 @@ public class StateViewer extends StandardViewer {
                 }
             }
             System.out.printf("RCRS_RESCUE %d %s %s%n", step.getTime(), encode(ambulance), encode(civilian));
+        }
+        if (fire != null && rescueTarget != null && ambulance.size() == 1 && civilian.size() == 1) {
+            System.out.printf("RCRS_CHAIN %d %d %d %d %d %d %d%n", step.getTime(),
+                fire.getPosition().getValue(), ambulance.firstKey(), ambulance.firstEntry().getValue(),
+                rescueTarget.getPosition().getValue(), rescueTarget.getBuriedness(), rescueTarget.getHP());
         }
         System.out.printf("RCRS_STATE %d %s %s %s%n", step.getTime(),
             encode(police), encode(roads),
