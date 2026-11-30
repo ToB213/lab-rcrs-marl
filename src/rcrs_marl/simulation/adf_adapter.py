@@ -3,13 +3,19 @@
 import json
 import os
 import time
+from collections import deque
 from pathlib import Path
 
+from adf_core_python.core.agent.action.common.action_move import ActionMove
 from adf_core_python.core.agent.action.common.action_rest import ActionRest
 from adf_core_python.core.component.module.complex.road_detector import RoadDetector
 from adf_core_python.implement.default_loader import DefaultLoader
+from adf_core_python.implement.tactics.default_tactics_ambulance_team import (
+    DefaultTacticsAmbulanceTeam,
+)
 from adf_core_python.implement.tactics.default_tactics_police_force import DefaultTacticsPoliceForce
 from rcrscore.entities import EntityID, Road
+from rcrscore.entities.area import Area
 
 
 def requested_road(step, agent_id):
@@ -44,11 +50,50 @@ class ExternalRoadDetector(RoadDetector):
 class ExternalPoliceTactics(DefaultTacticsPoliceForce):
     def think(self, agent_info, *args):
         step = agent_info.get_time()
+        if step <= 3 and "RCRS_AMBULANCE_TARGET" in os.environ:
+            return ActionRest()
         if step > 3 and requested_road(step, agent_info.get_entity_id()) is None:
             return ActionRest()
         return super().think(agent_info, *args)
 
 
+class FixedTargetAmbulance(DefaultTacticsAmbulanceTeam):
+    def think(self, agent_info, world_info, *args):
+        source = agent_info.get_position_entity_id()
+        target = EntityID(int(os.environ["RCRS_AMBULANCE_TARGET"]))
+        if source is None or source == target or agent_info.get_time() <= 3:
+            return ActionRest()
+        frontier = deque([source])
+        parent = {source: None}
+        while frontier:
+            current = frontier.popleft()
+            if current == target:
+                path = []
+                while current is not None:
+                    path.append(current)
+                    current = parent[current]
+                return ActionMove(list(reversed(path)))
+            area = world_info.get_entity(current)
+            if not isinstance(area, Area):
+                continue
+            for neighbor in sorted(area.get_neighbors(), key=lambda ident: ident.get_value()):
+                if neighbor in parent:
+                    continue
+                entity = world_info.get_entity(neighbor)
+                if not isinstance(entity, Area):
+                    continue
+                if isinstance(entity, Road) and entity.get_blockades():
+                    continue
+                parent[neighbor] = current
+                frontier.append(neighbor)
+        return ActionRest()
+
+
 class ExternalLoader(DefaultLoader):
+    def get_tactics_ambulance_team(self):
+        if "RCRS_AMBULANCE_TARGET" in os.environ:
+            return FixedTargetAmbulance()
+        return super().get_tactics_ambulance_team()
+
     def get_tactics_police_force(self):
         return ExternalPoliceTactics()

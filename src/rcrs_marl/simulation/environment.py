@@ -33,6 +33,7 @@ class RCRSEnv(ParallelEnv):
         port: int | None = None,
         map_dir: Path | None = None,
         action_timeout: int = 3,
+        ambulance_target: int | None = None,
     ):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
@@ -48,6 +49,9 @@ class RCRSEnv(ParallelEnv):
         self.action_timeout = action_timeout
         self.steps = steps
         self.learning = learning
+        if ambulance_target is not None and not learning:
+            raise ValueError("fixed ambulance target requires learning mode")
+        self.ambulance_target = ambulance_target
         self.fixed_port = port
         self.possible_agents = ["police_0", "police_1"]
         self.agents = []
@@ -175,6 +179,11 @@ class RCRSEnv(ParallelEnv):
                     f"--kernel.timesteps={self.warmup + self.steps}",
                     "--kernel.commandcollectors=rcrsmarl.DeadlineCollector",
                     "--kernel.startup.connect-time=30000",
+                    *(
+                        ["--kernel.agents.auto=rcrsmarl.FixedCivilian*n"]
+                        if self.ambulance_target is not None
+                        else []
+                    ),
                     f"--random.seed={self.seed}",
                     f"--kernel.logname={self.episode}/rescue.log.7z",
                 ],
@@ -197,6 +206,12 @@ class RCRSEnv(ParallelEnv):
             launcher = re.sub(r"(?m)^  port: 27931$", f"  port: {self.port}", launcher)
             launcher = re.sub(r"(?m)^( +count:) \d+$", r"\1 0", launcher)
             launcher = launcher.replace("police:\n        count: 0", "police:\n        count: 2", 1)
+            agent_env = {**os.environ, "RCRS_MAILBOX": str(self.episode)}
+            if self.ambulance_target is not None:
+                launcher = launcher.replace(
+                    "ambulance:\n        count: 0", "ambulance:\n        count: 1", 1
+                )
+                agent_env["RCRS_AMBULANCE_TARGET"] = str(self.ambulance_target)
             if self.learning:
                 launcher += (
                     "\nadf_core_python:\n  launcher:\n    loader: rcrs_marl.agent.ExternalLoader\n"
@@ -217,7 +232,7 @@ class RCRSEnv(ParallelEnv):
                 ],
                 adf,
                 self.episode / "adf.out",
-                {**os.environ, "RCRS_MAILBOX": str(self.episode)},
+                agent_env,
             )
             police, roads, _ = self._wait(lambda: self._read_state(self.warmup), 35)
             if len(police) != 2 or not roads:

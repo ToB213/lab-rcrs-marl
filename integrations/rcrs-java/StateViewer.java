@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import rescuecore2.messages.control.KVTimestep;
 import rescuecore2.standard.components.StandardViewer;
 import rescuecore2.standard.entities.PoliceForce;
+import rescuecore2.standard.entities.AmbulanceTeam;
+import rescuecore2.standard.entities.Civilian;
 import rescuecore2.standard.entities.Road;
 import rescuecore2.standard.messages.*;
 
@@ -16,10 +18,16 @@ public class StateViewer extends StandardViewer {
         super.handleTimestep(step);
         var police = new TreeMap<Integer, Integer>();
         var roads = new TreeMap<Integer, Integer>();
+        var ambulance = new TreeMap<Integer, Integer>();
+        var civilian = new TreeMap<Integer, Integer>();
         for (var entity : model.getAllEntities()) {
             int id = entity.getID().getValue();
             if (entity instanceof PoliceForce agent) {
                 police.put(id, agent.isPositionDefined() ? agent.getPosition().getValue() : -1);
+            } else if (entity instanceof AmbulanceTeam team) {
+                ambulance.put(id, team.isPositionDefined() ? team.getPosition().getValue() : -1);
+            } else if (entity instanceof Civilian casualty) {
+                civilian.put(id, casualty.isPositionDefined() ? casualty.getPosition().getValue() : -1);
             } else if (entity instanceof Road road) {
                 roads.put(id, road.isBlockadesDefined() ? road.getBlockades().size() : -1);
             }
@@ -42,6 +50,9 @@ public class StateViewer extends StandardViewer {
                 int id = command.getAgentID().getValue();
                 if (police.containsKey(id)) accepted.add(id);
             }
+        }
+        if (!ambulance.isEmpty()) {
+            System.out.printf("RCRS_RESCUE %d %s %s%n", step.getTime(), encode(ambulance), encode(civilian));
         }
         System.out.printf("RCRS_STATE %d %s %s %s%n", step.getTime(),
             encode(police), encode(roads),

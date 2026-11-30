@@ -116,3 +116,18 @@ uv run --locked --python 3.13 python benchmarks/distance_ablation.py \
 ```
 
 両MAPPOのActorは同じ幅です。距離なしでは追加列に0を入れ、距離ありでは現在位置から候補道路の中心までの直線距離を `log1p(距離[m] / 100)` で渡します。学習後にチェックポイントを再読み込みし、評価中は更新しません。最初の啓開がない試行は、最初の啓開時刻を `null` として記録します。
+
+### 救急隊の到達を測る固定ケース
+
+更新後のソースで作業領域を準備し、標準テスト地図と固定シナリオを組み合わせます。
+
+```sh
+mkdir "$work_dir/rescue"
+cp "$work_dir/rcrs/maps/test/map/map.gml" "$work_dir/rescue/map.gml"
+cp configs/scenarios/test-rescue-coordination.xml "$work_dir/rescue/scenario.xml"
+uv run --locked --python 3.13 python benchmarks/rescue_coordination.py \
+  "$work_dir/runtime" "$work_dir/rescue" "$work_dir/rescue-coordination.jsonl" \
+  --seed 1023 --steps 40
+```
+
+経路優先度を共有する独立選択、担当を固定する分担、最寄り道路Greedyを比較します。道路網上の開通と、救急隊が市民と同じ区画に入った時刻を別々に記録します。
