@@ -131,3 +131,8 @@ uv run --locked --python 3.13 python benchmarks/rescue_coordination.py \
 ```
 
 経路優先度を共有する独立選択、固定分担、分担後の加勢、最寄り道路Greedyを比較します。道路網上の開通と、救急隊が市民と同じ区画に入った時刻を別々に記録します。指定道路に加え、カーネルが受理したコマンドと対象道路の残存修復コストを保存します。
+
+救急隊の現在地から経路を更新する条件は、同じ固定ケースコマンドに
+`--policies route-independent route-assigned nearest --steps 30` を追加して比較できます。
+初期配置を切り替える場合は `test-rescue-coordination-offset.xml` または
+`test-rescue-coordination-origin.xml` を地図ディレクトリの `scenario.xml` に使います。

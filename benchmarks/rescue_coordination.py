@@ -9,6 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from cross_map import GML, RCR, centroids
+from rescue_route import assign_route, route_blockers
 
 from rcrs_marl.environment import RCRSEnv
 
@@ -66,6 +67,28 @@ def police_activity(env, tick):
     )
 
 
+def choose_fixed(env, policy, centers, assignments, index, before, open_tasks):
+    targets = {}
+    for i, agent in enumerate(env.agents):
+        if policy == "nearest":
+            options = [road for road in env.road_ids if before[2 + index[road]] > 0]
+            x, y = centers[before[i]]
+            options.sort(
+                key=lambda road: (
+                    (centers[road][0] - x) ** 2 + (centers[road][1] - y) ** 2,
+                    road,
+                )
+            )
+        elif policy in ("split", "help"):
+            options = [road for road in open_tasks if road == assignments[agent]]
+            if policy == "help" and not options:
+                options = open_tasks
+        else:
+            options = open_tasks
+        targets[agent] = options[0] if options else None
+    return targets
+
+
 def run(env, policy, seed, graph, centers):
     env.reset(seed=seed)
     start, casualty = rescue_state(env, env.warmup)
@@ -73,7 +96,8 @@ def run(env, policy, seed, graph, centers):
     positions = env.state()[:2]
     index = {road: i for i, road in enumerate(env.road_ids)}
     initial = dict(zip(env.road_ids, env.state()[2:].tolist(), strict=True))
-    assert all(initial[target] > 0 for target in PRIORITY)
+    if policy in ("split", "independent", "help"):
+        assert all(initial[target] > 0 for target in PRIORITY)
     assert not reachable(graph, start, TARGET, initial)
     order = min(
         (PRIORITY, PRIORITY[::-1]),
@@ -84,28 +108,22 @@ def run(env, policy, seed, graph, centers):
     )
     assignments = dict(zip(env.agents, order, strict=True))
     trace = []
-    opened = arrived = None
+    opened = arrived = full_open = None
+    position = start
+    costs, _ = police_activity(env, env.warmup)
     while env.agents:
         before = env.state()
         open_tasks = [road for road in PRIORITY if before[2 + index[road]] > 0]
-        targets = {}
-        for i, agent in enumerate(env.agents):
-            if policy == "nearest":
-                options = [road for road in env.road_ids if before[2 + index[road]] > 0]
-                x, y = centers[before[i]]
-                options.sort(
-                    key=lambda road: (
-                        (centers[road][0] - x) ** 2 + (centers[road][1] - y) ** 2,
-                        road,
-                    )
-                )
-            elif policy in ("split", "help"):
-                options = [road for road in open_tasks if road == assignments[agent]]
-                if policy == "help" and not options:
-                    options = open_tasks
-            else:
-                options = open_tasks
-            targets[agent] = options[0] if options else None
+        priorities = []
+        if policy in ("route-independent", "route-assigned"):
+            current_roads = dict(zip(env.road_ids, before[2:].tolist(), strict=True))
+            if arrived is None:
+                priorities = route_blockers(graph, centers, current_roads, costs, position, TARGET)
+            targets = assign_route(
+                env.agents, before[:2], priorities, centers, coordinated=policy == "route-assigned"
+            )
+        else:
+            targets = choose_fixed(env, policy, centers, assignments, index, before, open_tasks)
         actions = {
             agent: index[target] if target is not None else len(index)
             for agent, target in targets.items()
@@ -118,6 +136,12 @@ def run(env, policy, seed, graph, centers):
         assert casualty == TARGET
         if opened is None and reachable(graph, start, TARGET, roads):
             opened = tick
+        if (
+            full_open is None
+            and roads.get(start, 0) == 0
+            and reachable(graph, start, TARGET, roads)
+        ):
+            full_open = tick
         if arrived is None and position == casualty:
             arrived = tick
         costs, commands = police_activity(env, tick)
@@ -125,6 +149,8 @@ def run(env, policy, seed, graph, centers):
             {
                 "timestep": tick,
                 "targets": targets,
+                "route_priorities": priorities,
+                "origin_repair_cost": costs[start],
                 "police_positions": state[:2].tolist(),
                 "accepted_commands": commands,
                 "critical_repair_costs": {road: costs[road] for road in PRIORITY},
@@ -141,6 +167,7 @@ def run(env, policy, seed, graph, centers):
         "seed": seed,
         "run": env.episode.name,
         "path_open_step": opened,
+        "full_path_open_step": full_open,
         "arrival_step": arrived,
         "duplicate_steps": sum(x["duplicate"] for x in trace),
         "cleared_roads": trace[-1]["cleared"],
@@ -154,6 +181,12 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--steps", type=int, default=40)
     parser.add_argument("--seed", type=int, default=1023)
+    parser.add_argument(
+        "--policies",
+        nargs="+",
+        choices=("split", "independent", "help", "nearest", "route-independent", "route-assigned"),
+        default=("split", "independent", "help", "nearest"),
+    )
     args = parser.parse_args()
     map_file = args.map_dir / "map.gml"
     graph = adjacency(map_file)
@@ -167,7 +200,7 @@ def main():
     )
     try:
         with args.output.open("x") as out:
-            for policy in ("split", "independent", "help", "nearest"):
+            for policy in args.policies:
                 result = run(env, policy, args.seed, graph, centers)
                 out.write(json.dumps(result) + "\n")
                 out.flush()
