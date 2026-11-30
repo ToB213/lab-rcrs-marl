@@ -1,0 +1,16 @@
+--- adf_adapter.py
++++ adf_adapter.py
+@@ -72,0 +73,13 @@
++        if step == 123:
++            targets = {
++                571485875: (684354, 740868, 993657017),
++                609445223: (687918, 806826, 993657011),
++            }
++            x, y, target = targets[agent_info.get_entity_id().get_value()]
++            police = agent_info.get_myself()
++            if (police.get_x(), police.get_y()) != (x, y):
++                raise RuntimeError("unexpected police coordinates in ID clear probe")
++            blockade = args[0].get_entity(EntityID(target))
++            if blockade is None:
++                raise RuntimeError("expected blockade missing in ID clear probe")
++            return ActionClear(blockade)
