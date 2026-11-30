@@ -1,0 +1,6 @@
+[
+  {"id":"holdout-west-1","split":"eval","seed":1121,"ambulance":278,"civilian":940,"police":[281,271]},
+  {"id":"holdout-west-2","split":"eval","seed":1122,"ambulance":296,"civilian":940,"police":[256,273]},
+  {"id":"holdout-south-1","split":"eval","seed":1123,"ambulance":269,"civilian":959,"police":[279,970]},
+  {"id":"holdout-south-2","split":"eval","seed":1124,"ambulance":274,"civilian":959,"police":[266,971]}
+]

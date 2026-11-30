@@ -154,6 +154,8 @@ def run(env, policy, seed, graph, centers):
                 "targets": targets,
                 "route_priorities": priorities,
                 "origin_repair_cost": costs[start],
+                "ambulance_road_blockades": roads.get(position),
+                "ambulance_road_repair_cost": costs.get(position),
                 "police_positions": state[:2].tolist(),
                 "accepted_commands": commands,
                 "critical_repair_costs": {road: costs[road] for road in PRIORITY},

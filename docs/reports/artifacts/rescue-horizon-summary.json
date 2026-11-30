@@ -1,0 +1,277 @@
+[
+  {
+    "case": "eval-west",
+    "policy": "nearest",
+    "first_arrival_control_step": 41,
+    "arrived_by": {
+      "30": false,
+      "60": true,
+      "120": true
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 22,
+      "move": 19
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 271,
+        "origin_repair_cost": 324,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 271,
+          "police_1": 271
+        }
+      },
+      "60": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 263,
+          "police_1": 263
+        }
+      },
+      "120": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 262,
+          "police_1": 262
+        }
+      }
+    }
+  },
+  {
+    "case": "eval-west",
+    "policy": "route-independent",
+    "first_arrival_control_step": 48,
+    "arrived_by": {
+      "30": false,
+      "60": true,
+      "120": true
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 47,
+      "move": 1
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 271,
+        "origin_repair_cost": 128,
+        "route_priorities": [
+          271,
+          256
+        ],
+        "targets": {
+          "police_0": 271,
+          "police_1": 271
+        }
+      },
+      "60": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      },
+      "120": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      }
+    }
+  },
+  {
+    "case": "eval-west",
+    "policy": "route-assigned",
+    "first_arrival_control_step": 37,
+    "arrived_by": {
+      "30": false,
+      "60": true,
+      "120": true
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 11,
+      "move": 26
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 271,
+        "origin_repair_cost": 165,
+        "route_priorities": [
+          271
+        ],
+        "targets": {
+          "police_0": 271,
+          "police_1": 271
+        }
+      },
+      "60": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 64,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      },
+      "120": {
+        "ambulance_position": 940,
+        "origin_repair_cost": 64,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      }
+    }
+  },
+  {
+    "case": "eval-south",
+    "policy": "nearest",
+    "first_arrival_control_step": null,
+    "arrived_by": {
+      "30": false,
+      "60": false,
+      "120": false
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 31,
+      "move": 89
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 266,
+        "origin_repair_cost": 409,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 274,
+          "police_1": 971
+        }
+      },
+      "60": {
+        "ambulance_position": 266,
+        "origin_repair_cost": 409,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 274,
+          "police_1": 969
+        }
+      },
+      "120": {
+        "ambulance_position": 266,
+        "origin_repair_cost": 409,
+        "route_priorities": [],
+        "targets": {
+          "police_0": 274,
+          "police_1": 273
+        }
+      }
+    }
+  },
+  {
+    "case": "eval-south",
+    "policy": "route-independent",
+    "first_arrival_control_step": 49,
+    "arrived_by": {
+      "30": false,
+      "60": true,
+      "120": true
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 47,
+      "move": 2
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 266,
+        "origin_repair_cost": 21,
+        "route_priorities": [
+          266,
+          971
+        ],
+        "targets": {
+          "police_0": 266,
+          "police_1": 266
+        }
+      },
+      "60": {
+        "ambulance_position": 959,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      },
+      "120": {
+        "ambulance_position": 959,
+        "origin_repair_cost": 0,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      }
+    }
+  },
+  {
+    "case": "eval-south",
+    "policy": "route-assigned",
+    "first_arrival_control_step": 33,
+    "arrived_by": {
+      "30": false,
+      "60": true,
+      "120": true
+    },
+    "ambulance_accepted_until_first_arrival_or_deadline": {
+      "other": 1,
+      "rest": 31,
+      "move": 2
+    },
+    "snapshots": {
+      "30": {
+        "ambulance_position": 266,
+        "origin_repair_cost": 60,
+        "route_priorities": [
+          266,
+          971
+        ],
+        "targets": {
+          "police_0": 266,
+          "police_1": 971
+        }
+      },
+      "60": {
+        "ambulance_position": 959,
+        "origin_repair_cost": 60,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      },
+      "120": {
+        "ambulance_position": 959,
+        "origin_repair_cost": 60,
+        "route_priorities": [],
+        "targets": {
+          "police_0": null,
+          "police_1": null
+        }
+      }
+    }
+  }
+]

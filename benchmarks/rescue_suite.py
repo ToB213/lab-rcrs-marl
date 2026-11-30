@@ -43,12 +43,16 @@ def main():
     for key in ("workspace", "manifest", "output"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--steps", type=int, default=30)
+    parser.add_argument("--split", choices=("train", "eval"))
+    parser.add_argument("--trace", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps/test/map/map.gml"
     graph, centers = adjacency(map_file), centroids(map_file)
     with (args.output / "baselines.jsonl").open("w") as log:
         for row, env in scenarios(args.workspace, args.manifest, args.output, args.steps):
+            if args.split and row["split"] != args.split:
+                continue
             try:
                 for policy in ("nearest", "route-independent", "route-assigned"):
                     result = run(env, policy, row["seed"], graph, centers)
@@ -57,7 +61,10 @@ def main():
                         "split": row["split"],
                         **{k: v for k, v in result.items() if k != "trace"},
                     }
-                    log.write(json.dumps(summary) + "\n")
+                    log.write(
+                        json.dumps({**summary, "trace": result["trace"]} if args.trace else summary)
+                        + "\n"
+                    )
                     log.flush()
                     print(json.dumps(summary), flush=True)
             finally:
