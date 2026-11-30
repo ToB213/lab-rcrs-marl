@@ -35,6 +35,7 @@ class RCRSEnv(ParallelEnv):
         action_timeout: int = 3,
         ambulance_target: int | None = None,
         transport_refuge: int | None = None,
+        shared_road_state: bool = False,
     ):
         if steps < 1:
             raise ValueError("an episode requires at least one controlled step")
@@ -56,6 +57,9 @@ class RCRSEnv(ParallelEnv):
         if transport_refuge is not None and ambulance_target is None:
             raise ValueError("transport refuge requires a fixed ambulance target")
         self.transport_refuge = transport_refuge
+        if shared_road_state and transport_refuge is None:
+            raise ValueError("shared road state requires rescue transport mode")
+        self.shared_road_state = shared_road_state
         self.fixed_port = port
         self.possible_agents = ["police_0", "police_1"]
         self.agents = []
@@ -219,6 +223,8 @@ class RCRSEnv(ParallelEnv):
             if self.transport_refuge is not None:
                 launcher = launcher.replace("fire:\n        count: 0", "fire:\n        count: 1", 1)
                 agent_env["RCRS_TRANSPORT_REFUGE"] = str(self.transport_refuge)
+                if self.shared_road_state:
+                    agent_env["RCRS_SHARED_ROAD_STATE"] = "1"
             if self.learning:
                 launcher += (
                     "\nadf_core_python:\n  launcher:\n    loader: rcrs_marl.agent.ExternalLoader\n"
@@ -286,6 +292,11 @@ class RCRSEnv(ParallelEnv):
                 )
                 for agent, ident in zip(current, self._ids, strict=True)
             }
+            if self.shared_road_state:
+                road_state = dict(zip(self.road_ids, self.state()[2:].tolist(), strict=True))
+                pending_roads = self.episode / "roads.tmp"
+                pending_roads.write_text(json.dumps(road_state))
+                pending_roads.replace(self.episode / f"roads-{self._tick}.json")
             pending = self.episode / "actions.tmp"
             pending.write_text(json.dumps(targets))
             pending.replace(self.episode / f"actions-{self._tick}.json")

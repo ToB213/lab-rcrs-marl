@@ -24,16 +24,20 @@ from rcrscore.entities import Civilian, EntityID, Road
 from rcrscore.entities.area import Area
 
 
-def requested_road(step, agent_id):
-    action_file = Path(os.environ["RCRS_MAILBOX"]) / f"actions-{step}.json"
+def read_mailbox(step, name):
+    path = Path(os.environ["RCRS_MAILBOX"]) / f"{name}-{step}.json"
     deadline = time.monotonic() + (45 if step == 4 else 5)
     while True:
         try:
-            return json.loads(action_file.read_text())[str(agent_id)]
+            return json.loads(path.read_text())
         except FileNotFoundError:
             if time.monotonic() >= deadline:
-                raise TimeoutError(f"missing external action for timestep {step}") from None
+                raise TimeoutError(f"missing {name} mailbox for timestep {step}") from None
             time.sleep(0.005)
+
+
+def requested_road(step, agent_id):
+    return read_mailbox(step, "actions")[str(agent_id)]
 
 
 class ExternalRoadDetector(RoadDetector):
@@ -90,12 +94,18 @@ def fixed_route(agent_info, world_info, source, target):
     if source is None:
         return ActionRest()
     blocked = set() if os.environ.get("RCRS_TRACE_AMBULANCE") == "1" else None
+    shared = (
+        read_mailbox(agent_info.get_time(), "roads")
+        if os.environ.get("RCRS_SHARED_ROAD_STATE") == "1"
+        else {}
+    )
 
     def trace(path):
         if blocked is not None:
             record = {
                 "timestep": agent_info.get_time(),
                 "source": source.get_value(),
+                "agent": agent_info.get_entity_id().get_value(),
                 "excluded_roads": sorted(blocked),
                 "path": [area.get_value() for area in path],
             }
@@ -122,10 +132,13 @@ def fixed_route(agent_info, world_info, source, target):
             entity = world_info.get_entity(neighbor)
             if not isinstance(entity, Area):
                 continue
-            if isinstance(entity, Road) and entity.get_blockades():
-                if blocked is not None:
-                    blocked.add(neighbor.get_value())
-                continue
+            if isinstance(entity, Road):
+                count = shared.get(str(neighbor.get_value()), -1)
+                closed = count > 0 if count >= 0 else bool(entity.get_blockades())
+                if closed:
+                    if blocked is not None:
+                        blocked.add(neighbor.get_value())
+                    continue
             parent[neighbor] = current
             frontier.append(neighbor)
     trace([])

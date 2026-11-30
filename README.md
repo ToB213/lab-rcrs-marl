@@ -161,4 +161,4 @@ uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
   "$work_dir/runtime" configs/scenarios/rescue-chain-development.json "$work_dir/rescue-chain"
 ```
 
-3方式の時刻別状態を `chain.jsonl` に出力します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。
+3方式の時刻別状態を `chain.jsonl` に出力します。`--shared-road-state` を指定すると、消防隊と救急隊の経路探索に直前の世界状態の道路情報を共通で渡します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。

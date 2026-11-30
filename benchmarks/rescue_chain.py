@@ -102,6 +102,7 @@ def main():
         choices=("wait", "route", "nearest"),
         default=("wait", "route", "nearest"),
     )
+    parser.add_argument("--shared-road-state", action="store_true")
     args = parser.parse_args()
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
@@ -129,6 +130,7 @@ def main():
                 map_dir=args.output,
                 ambulance_target=case["civilian"],
                 transport_refuge=case["refuge"],
+                shared_road_state=args.shared_road_state,
             )
             try:
                 result = episode(env, case, graph, centers, policy)
