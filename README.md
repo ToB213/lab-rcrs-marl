@@ -136,3 +136,16 @@ uv run --locked --python 3.13 python benchmarks/rescue_coordination.py \
 `--policies route-independent route-assigned nearest --steps 30` を追加して比較できます。
 初期配置を切り替える場合は `test-rescue-coordination-offset.xml` または
 `test-rescue-coordination-origin.xml` を地図ディレクトリの `scenario.xml` に使います。
+
+### 救急隊の実到達を使う学習パイロット
+
+作業領域と、初期配置・シード・学習／評価の区分を指定します。使用するのは標準テスト地図です。
+
+```sh
+uv run --locked --python 3.13 python benchmarks/rescue_suite.py \
+  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json "$work_dir/rescue-baselines"
+uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
+  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json "$work_dir/rescue-learning"
+```
+
+パイロットでは、救急隊の現在地から固定目標への経路上にある閉塞のうち、手前から最大3道路と待機を候補にします。初到達で共通報酬を加点して試行を終了します。保存したモデルは学習に使わなかったケースで再読み込みを確認します。

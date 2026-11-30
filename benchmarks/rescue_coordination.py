@@ -90,15 +90,16 @@ def choose_fixed(env, policy, centers, assignments, index, before, open_tasks):
 
 
 def run(env, policy, seed, graph, centers):
+    target = env.ambulance_target
     env.reset(seed=seed)
     start, casualty = rescue_state(env, env.warmup)
-    assert casualty == TARGET and start != TARGET
+    assert casualty == target and start != target
     positions = env.state()[:2]
     index = {road: i for i, road in enumerate(env.road_ids)}
     initial = dict(zip(env.road_ids, env.state()[2:].tolist(), strict=True))
     if policy in ("split", "independent", "help"):
         assert all(initial[target] > 0 for target in PRIORITY)
-    assert not reachable(graph, start, TARGET, initial)
+    initial_open = initial.get(start, 0) == 0 and reachable(graph, start, target, initial)
     order = min(
         (PRIORITY, PRIORITY[::-1]),
         key=lambda pair: sum(
@@ -108,7 +109,9 @@ def run(env, policy, seed, graph, centers):
     )
     assignments = dict(zip(env.agents, order, strict=True))
     trace = []
-    opened = arrived = full_open = None
+    opened = env.warmup if reachable(graph, start, target, initial) else None
+    arrived = None
+    full_open = env.warmup if initial_open else None
     position = start
     costs, _ = police_activity(env, env.warmup)
     while env.agents:
@@ -118,7 +121,7 @@ def run(env, policy, seed, graph, centers):
         if policy in ("route-independent", "route-assigned"):
             current_roads = dict(zip(env.road_ids, before[2:].tolist(), strict=True))
             if arrived is None:
-                priorities = route_blockers(graph, centers, current_roads, costs, position, TARGET)
+                priorities = route_blockers(graph, centers, current_roads, costs, position, target)
             targets = assign_route(
                 env.agents, before[:2], priorities, centers, coordinated=policy == "route-assigned"
             )
@@ -133,13 +136,13 @@ def run(env, policy, seed, graph, centers):
         state = env.state()
         roads = dict(zip(env.road_ids, state[2:].tolist(), strict=True))
         position, casualty = rescue_state(env, tick)
-        assert casualty == TARGET
-        if opened is None and reachable(graph, start, TARGET, roads):
+        assert casualty == target
+        if opened is None and reachable(graph, start, target, roads):
             opened = tick
         if (
             full_open is None
             and roads.get(start, 0) == 0
-            and reachable(graph, start, TARGET, roads)
+            and reachable(graph, start, target, roads)
         ):
             full_open = tick
         if arrived is None and position == casualty:
@@ -165,6 +168,7 @@ def run(env, policy, seed, graph, centers):
     return {
         "policy": policy,
         "seed": seed,
+        "initial_path_open": initial_open,
         "run": env.episode.name,
         "path_open_step": opened,
         "full_path_open_step": full_open,

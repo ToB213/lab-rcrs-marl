@@ -1,0 +1,10 @@
+{"stage": "train", "round": 1, "seconds": 7.060674958163872, "case": "train-west", "split": "train", "arrival_step": 10, "steps": 7, "return": 0.9299999999999999}
+{"stage": "train", "round": 1, "seconds": 7.452244916930795, "case": "train-west-exit", "split": "train", "arrival_step": 22, "steps": 19, "return": 0.8099999999999999}
+{"stage": "train", "round": 1, "seconds": 7.4699249169789255, "case": "train-south", "split": "train", "arrival_step": 8, "steps": 5, "return": 0.95}
+{"stage": "update", "round": 1, "actor_loss": -0.0017769942060112953, "critic_loss": 0.6370977163314819, "entropy": 1.0455726385116577}
+{"stage": "train", "round": 2, "seconds": 7.037761125015095, "case": "train-west", "split": "train", "arrival_step": 10, "steps": 7, "return": 0.9299999999999999}
+{"stage": "train", "round": 2, "seconds": 8.898657584097236, "case": "train-west-exit", "split": "train", "arrival_step": 24, "steps": 21, "return": 0.7899999999999999}
+{"stage": "train", "round": 2, "seconds": 6.274798500118777, "case": "train-south", "split": "train", "arrival_step": 7, "steps": 4, "return": 0.96}
+{"stage": "update", "round": 2, "actor_loss": -0.0012536048889160156, "critic_loss": 0.5347026586532593, "entropy": 1.0655229091644287}
+{"stage": "heldout_smoke", "case": "eval-west", "split": "eval", "arrival_step": null, "steps": 30, "return": -0.3000000000000001}
+{"stage": "heldout_smoke", "case": "eval-south", "split": "eval", "arrival_step": null, "steps": 30, "return": -0.3000000000000001}

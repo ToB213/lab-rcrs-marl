@@ -1,0 +1,7 @@
+[
+  {"id":"train-west","split":"train","seed":1023,"ambulance":281,"civilian":940,"police":[256,912]},
+  {"id":"train-west-exit","split":"train","seed":1024,"ambulance":281,"civilian":940,"police":[256,271]},
+  {"id":"train-south","split":"train","seed":1025,"ambulance":279,"civilian":959,"police":[971,899]},
+  {"id":"eval-west","split":"eval","seed":1027,"ambulance":271,"civilian":940,"police":[281,912]},
+  {"id":"eval-south","split":"eval","seed":1028,"ambulance":266,"civilian":959,"police":[279,899]}
+]
