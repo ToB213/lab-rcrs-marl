@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import re
 from collections import deque
 from pathlib import Path
@@ -50,6 +51,21 @@ def rescue_state(env, tick):
     raise RuntimeError(f"missing rescue state at {tick}")
 
 
+def police_activity(env, tick):
+    output = env.stdout.read_text()
+    costs = re.search(rf"^RCRS_REPAIR {tick} (\S+)$", output, re.MULTILINE)
+    if costs is None:
+        raise RuntimeError(f"missing road repair costs at {tick}")
+    records = re.findall(rf"^RCRS_POLICE_COMMAND {tick} (\d+) (\S+) (.*)$", output, re.MULTILINE)
+    return (
+        {int(key): int(value) for key, value in (item.split(":") for item in costs[1].split(","))},
+        [
+            {"agent": int(agent), "kind": kind, "details": details}
+            for agent, kind, details in records
+        ],
+    )
+
+
 def run(env, policy, seed, graph, centers):
     env.reset(seed=seed)
     start, casualty = rescue_state(env, env.warmup)
@@ -59,9 +75,14 @@ def run(env, policy, seed, graph, centers):
     initial = dict(zip(env.road_ids, env.state()[2:].tolist(), strict=True))
     assert all(initial[target] > 0 for target in PRIORITY)
     assert not reachable(graph, start, TARGET, initial)
-    assignments = dict(
-        zip(env.agents, sorted(PRIORITY, key=lambda x: x != positions[0]), strict=True)
+    order = min(
+        (PRIORITY, PRIORITY[::-1]),
+        key=lambda pair: sum(
+            math.dist(centers[position], centers[road])
+            for position, road in zip(positions, pair, strict=True)
+        ),
     )
+    assignments = dict(zip(env.agents, order, strict=True))
     trace = []
     opened = arrived = None
     while env.agents:
@@ -78,8 +99,10 @@ def run(env, policy, seed, graph, centers):
                         road,
                     )
                 )
-            elif policy == "split":
+            elif policy in ("split", "help"):
                 options = [road for road in open_tasks if road == assignments[agent]]
+                if policy == "help" and not options:
+                    options = open_tasks
             else:
                 options = open_tasks
             targets[agent] = options[0] if options else None
@@ -97,10 +120,14 @@ def run(env, policy, seed, graph, centers):
             opened = tick
         if arrived is None and position == casualty:
             arrived = tick
+        costs, commands = police_activity(env, tick)
         trace.append(
             {
                 "timestep": tick,
                 "targets": targets,
+                "police_positions": state[:2].tolist(),
+                "accepted_commands": commands,
+                "critical_repair_costs": {road: costs[road] for road in PRIORITY},
                 "ambulance_position": position,
                 "civilian_position": casualty,
                 "critical_blockades": {road: roads[road] for road in PRIORITY},
@@ -140,7 +167,7 @@ def main():
     )
     try:
         with args.output.open("x") as out:
-            for policy in ("split", "independent", "nearest"):
+            for policy in ("split", "independent", "help", "nearest"):
                 result = run(env, policy, args.seed, graph, centers)
                 out.write(json.dumps(result) + "\n")
                 out.flush()

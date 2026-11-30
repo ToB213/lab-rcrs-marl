@@ -9,6 +9,7 @@ import rescuecore2.standard.components.StandardViewer;
 import rescuecore2.standard.entities.PoliceForce;
 import rescuecore2.standard.entities.AmbulanceTeam;
 import rescuecore2.standard.entities.Civilian;
+import rescuecore2.standard.entities.Blockade;
 import rescuecore2.standard.entities.Road;
 import rescuecore2.standard.messages.*;
 
@@ -52,6 +53,30 @@ public class StateViewer extends StandardViewer {
             }
         }
         if (!ambulance.isEmpty()) {
+            var costs = new TreeMap<Integer, Integer>();
+            for (int id : roads.keySet()) {
+                var road = (Road) model.getEntity(new rescuecore2.worldmodel.EntityID(id));
+                int cost = road.isBlockadesDefined() ? 0 : -1;
+                if (cost == 0) {
+                    for (var blockadeID : road.getBlockades()) {
+                        var entity = model.getEntity(blockadeID);
+                        if (!(entity instanceof Blockade blockade) || !blockade.isRepairCostDefined()) {
+                            cost = -1;
+                            break;
+                        }
+                        cost += blockade.getRepairCost();
+                    }
+                }
+                costs.put(id, cost);
+            }
+            System.out.printf("RCRS_REPAIR %d %s%n", step.getTime(), encode(costs));
+            for (var command : step.getCommands()) {
+                int id = command.getAgentID().getValue();
+                if (police.containsKey(id)) {
+                    System.out.printf("RCRS_POLICE_COMMAND %d %d %s %s%n", step.getTime(), id,
+                        command.getClass().getSimpleName(), command);
+                }
+            }
             System.out.printf("RCRS_RESCUE %d %s %s%n", step.getTime(), encode(ambulance), encode(civilian));
         }
         System.out.printf("RCRS_STATE %d %s %s %s%n", step.getTime(),
