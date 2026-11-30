@@ -45,6 +45,11 @@ def episode(env, case, graph, centers, policy):
                 else (fire if buried else ambulance, case["civilian"])
             )
             priorities = route_blockers(graph, centers, roads, costs, source, target)
+            if policy == "lookahead" and civilian != ambulance_id and len(priorities) < 2:
+                transport = route_blockers(
+                    graph, centers, roads, costs, case["civilian"], case["refuge"]
+                )
+                priorities = list(dict.fromkeys([*priorities, *transport]))
         targets = assign_route(env.agents, observations[:2], priorities, centers, coordinated=True)
         if policy == "nearest" and civilian != case["refuge"]:
             targets = {
@@ -99,7 +104,7 @@ def main():
     parser.add_argument(
         "--policies",
         nargs="+",
-        choices=("wait", "route", "nearest"),
+        choices=("wait", "route", "nearest", "lookahead"),
         default=("wait", "route", "nearest"),
     )
     parser.add_argument("--shared-road-state", action="store_true")
