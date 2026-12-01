@@ -1,0 +1,480 @@
+{
+  "uniform": [
+    {
+      "case": "rescue-chain-inner-start",
+      "map": "test",
+      "seed": 1028,
+      "sha256": {
+        "map.gml": "8d0851611029c2d5049a3d606031c4aa5e833115d0a826d576289a93a6979331",
+        "scenario.xml": "37f6e2db877d9acca558ba4c1e5412e02dfcae53de6b7fe0c2ae6b270b0be919"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 60,
+        "hp": 9950,
+        "stages": {
+          "fire_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "ambulance_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "transport": {
+            "source": 959,
+            "target": 960,
+            "distance_m": 52.04,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 4,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 216,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "4a43346c6c484d8192f7f335afd18196",
+          "fire_departure": 10,
+          "fire_arrival": 10,
+          "ambulance_departure": 17,
+          "ambulance_arrival": 17,
+          "extrication": 70,
+          "pickup": 71,
+          "hp_at_pickup": 7409,
+          "hp_at_unload": 7266,
+          "transport_open_after_pickup": 71,
+          "unload": 74,
+          "live_unload": true,
+          "death": null,
+          "fire_ingress_open": 3,
+          "ambulance_ingress_open": 3,
+          "transport_open": 45,
+          "policy_seed": 42
+        }
+      ]
+    },
+    {
+      "case": "rescue-chain-inner-start",
+      "map": "test",
+      "seed": 1028,
+      "sha256": {
+        "map.gml": "8d0851611029c2d5049a3d606031c4aa5e833115d0a826d576289a93a6979331",
+        "scenario.xml": "37f6e2db877d9acca558ba4c1e5412e02dfcae53de6b7fe0c2ae6b270b0be919"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 60,
+        "hp": 9950,
+        "stages": {
+          "fire_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "ambulance_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "transport": {
+            "source": 959,
+            "target": 960,
+            "distance_m": 52.04,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 4,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 216,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "b076bbca8c934445b9ef2ba3162c8074",
+          "fire_departure": 6,
+          "fire_arrival": 6,
+          "ambulance_departure": 11,
+          "ambulance_arrival": 11,
+          "extrication": 66,
+          "pickup": 67,
+          "hp_at_pickup": 7595,
+          "hp_at_unload": 7456,
+          "transport_open_after_pickup": 67,
+          "unload": 70,
+          "live_unload": true,
+          "death": null,
+          "fire_ingress_open": 5,
+          "ambulance_ingress_open": 5,
+          "transport_open": 41,
+          "policy_seed": 43
+        }
+      ]
+    },
+    {
+      "case": "rescue-chain-inner-start",
+      "map": "test",
+      "seed": 1028,
+      "sha256": {
+        "map.gml": "8d0851611029c2d5049a3d606031c4aa5e833115d0a826d576289a93a6979331",
+        "scenario.xml": "37f6e2db877d9acca558ba4c1e5412e02dfcae53de6b7fe0c2ae6b270b0be919"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 60,
+        "hp": 9950,
+        "stages": {
+          "fire_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "ambulance_ingress": {
+            "source": 971,
+            "target": 959,
+            "distance_m": 18.81,
+            "mandatory_roads": 1,
+            "shortest_path_blocked_roads": 1,
+            "minimum_blocked_roads": 1,
+            "repair_cost_at_minimum_blockages": 19,
+            "origin_blockades": 4,
+            "origin_repair_cost": 162
+          },
+          "transport": {
+            "source": 959,
+            "target": 960,
+            "distance_m": 52.04,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 4,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 216,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "70fc8e2526a64afa86f1e3ba0aba2cd7",
+          "fire_departure": 6,
+          "fire_arrival": 6,
+          "ambulance_departure": 11,
+          "ambulance_arrival": 11,
+          "extrication": 66,
+          "pickup": 67,
+          "hp_at_pickup": 7595,
+          "hp_at_unload": 7456,
+          "transport_open_after_pickup": 67,
+          "unload": 70,
+          "live_unload": true,
+          "death": null,
+          "fire_ingress_open": 4,
+          "ambulance_ingress_open": 4,
+          "transport_open": 29,
+          "policy_seed": 44
+        }
+      ]
+    },
+    {
+      "case": "sakae-refuge-187521",
+      "map": "sakae",
+      "seed": 1023,
+      "sha256": {
+        "map.gml": "7b94b496c443ecc3d6de7669de9fd151c08e88e840424d8b3ec1cccbc569ea3a",
+        "scenario.xml": "82c85e7115ca0144345d1a06d7b846701042101f31f99cdf42552756ad725933"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 30,
+        "hp": 9990,
+        "stages": {
+          "fire_ingress": {
+            "source": 193502,
+            "target": 187008,
+            "distance_m": 224.05,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 5,
+            "minimum_blocked_roads": 2,
+            "repair_cost_at_minimum_blockages": 814,
+            "origin_blockades": 2,
+            "origin_repair_cost": 58
+          },
+          "ambulance_ingress": {
+            "source": 192977,
+            "target": 187008,
+            "distance_m": 275.91,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 7,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 909,
+            "origin_blockades": 4,
+            "origin_repair_cost": 980
+          },
+          "transport": {
+            "source": 187008,
+            "target": 187521,
+            "distance_m": 266.64,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 3,
+            "minimum_blocked_roads": 3,
+            "repair_cost_at_minimum_blockages": 832,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "01f18b9789ef4655acb6a7b386e5088a",
+          "fire_departure": null,
+          "fire_arrival": null,
+          "ambulance_departure": null,
+          "ambulance_arrival": null,
+          "extrication": null,
+          "pickup": null,
+          "hp_at_pickup": null,
+          "hp_at_unload": null,
+          "transport_open_after_pickup": null,
+          "unload": null,
+          "live_unload": false,
+          "death": 237,
+          "fire_ingress_open": null,
+          "ambulance_ingress_open": null,
+          "transport_open": null,
+          "policy_seed": 42
+        }
+      ]
+    },
+    {
+      "case": "sakae-refuge-187521",
+      "map": "sakae",
+      "seed": 1023,
+      "sha256": {
+        "map.gml": "7b94b496c443ecc3d6de7669de9fd151c08e88e840424d8b3ec1cccbc569ea3a",
+        "scenario.xml": "82c85e7115ca0144345d1a06d7b846701042101f31f99cdf42552756ad725933"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 30,
+        "hp": 9990,
+        "stages": {
+          "fire_ingress": {
+            "source": 193502,
+            "target": 187008,
+            "distance_m": 224.05,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 5,
+            "minimum_blocked_roads": 2,
+            "repair_cost_at_minimum_blockages": 814,
+            "origin_blockades": 2,
+            "origin_repair_cost": 58
+          },
+          "ambulance_ingress": {
+            "source": 192977,
+            "target": 187008,
+            "distance_m": 275.91,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 7,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 909,
+            "origin_blockades": 4,
+            "origin_repair_cost": 980
+          },
+          "transport": {
+            "source": 187008,
+            "target": 187521,
+            "distance_m": 266.64,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 3,
+            "minimum_blocked_roads": 3,
+            "repair_cost_at_minimum_blockages": 832,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "b26c6f180b334dcd8f1405bb650f33eb",
+          "fire_departure": null,
+          "fire_arrival": null,
+          "ambulance_departure": null,
+          "ambulance_arrival": null,
+          "extrication": null,
+          "pickup": null,
+          "hp_at_pickup": null,
+          "hp_at_unload": null,
+          "transport_open_after_pickup": null,
+          "unload": null,
+          "live_unload": false,
+          "death": 237,
+          "fire_ingress_open": null,
+          "ambulance_ingress_open": null,
+          "transport_open": null,
+          "policy_seed": 43
+        }
+      ]
+    },
+    {
+      "case": "sakae-refuge-187521",
+      "map": "sakae",
+      "seed": 1023,
+      "sha256": {
+        "map.gml": "7b94b496c443ecc3d6de7669de9fd151c08e88e840424d8b3ec1cccbc569ea3a",
+        "scenario.xml": "82c85e7115ca0144345d1a06d7b846701042101f31f99cdf42552756ad725933"
+      },
+      "initial": {
+        "tick": 3,
+        "buriedness": 30,
+        "hp": 9990,
+        "stages": {
+          "fire_ingress": {
+            "source": 193502,
+            "target": 187008,
+            "distance_m": 224.05,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 5,
+            "minimum_blocked_roads": 2,
+            "repair_cost_at_minimum_blockages": 814,
+            "origin_blockades": 2,
+            "origin_repair_cost": 58
+          },
+          "ambulance_ingress": {
+            "source": 192977,
+            "target": 187008,
+            "distance_m": 275.91,
+            "mandatory_roads": 2,
+            "shortest_path_blocked_roads": 7,
+            "minimum_blocked_roads": 4,
+            "repair_cost_at_minimum_blockages": 909,
+            "origin_blockades": 4,
+            "origin_repair_cost": 980
+          },
+          "transport": {
+            "source": 187008,
+            "target": 187521,
+            "distance_m": 266.64,
+            "mandatory_roads": 4,
+            "shortest_path_blocked_roads": 3,
+            "minimum_blocked_roads": 3,
+            "repair_cost_at_minimum_blockages": 832,
+            "origin_blockades": 0,
+            "origin_repair_cost": 0
+          }
+        }
+      },
+      "trials": [
+        {
+          "policy": "random-route",
+          "run": "86611953767a4b09966212279a09d645",
+          "fire_departure": null,
+          "fire_arrival": null,
+          "ambulance_departure": null,
+          "ambulance_arrival": null,
+          "extrication": null,
+          "pickup": null,
+          "hp_at_pickup": null,
+          "hp_at_unload": null,
+          "transport_open_after_pickup": null,
+          "unload": null,
+          "live_unload": false,
+          "death": 237,
+          "fire_ingress_open": null,
+          "ambulance_ingress_open": null,
+          "transport_open": null,
+          "policy_seed": 44
+        }
+      ]
+    }
+  ],
+  "sakae_mappo_sample": [
+    {
+      "map": "sakae",
+      "case_id": "sakae-refuge-187521",
+      "policy": "mappo-sample",
+      "split": "development",
+      "round": 1,
+      "seed": 1023,
+      "learning_seed": 43,
+      "steps": 300,
+      "unload_step": null,
+      "live_unload": false,
+      "final_hp": 0,
+      "status": "completed",
+      "run": "aaaabd2359914309a23e4b30f0b19345",
+      "experiment": "sakae-sample-init42",
+      "candidate_mode": "route-union",
+      "checkpoint_sha256": "38e4561b076a3e28d0f397b11f30c361e4be6a77747eb213d4f6f143da2a7ed8",
+      "fire_arrival": null,
+      "pickup": null,
+      "death": 237,
+      "active_decisions": 474,
+      "assignments_to_current_route": 265,
+      "wait_assignments": 173
+    },
+    {
+      "map": "sakae",
+      "case_id": "sakae-refuge-187521",
+      "policy": "mappo-sample",
+      "split": "development",
+      "round": 1,
+      "seed": 1023,
+      "learning_seed": 43,
+      "steps": 300,
+      "unload_step": null,
+      "live_unload": false,
+      "final_hp": 0,
+      "status": "completed",
+      "run": "8049e417794d498da794089841e38ac6",
+      "experiment": "sakae-sample-trained",
+      "candidate_mode": "route-union",
+      "checkpoint_sha256": "bcea979f0576fcbfc12716ca9e68fb1f9494f0c83d2741ad3bfc6ec5f6a2b4dc",
+      "fire_arrival": null,
+      "pickup": null,
+      "death": 237,
+      "active_decisions": 474,
+      "assignments_to_current_route": 265,
+      "wait_assignments": 173
+    }
+  ]
+}

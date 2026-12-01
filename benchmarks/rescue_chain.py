@@ -45,14 +45,20 @@ def route_candidates(decision):
     return [road for road in decision["candidates"] if road in route_roads]
 
 
-def random_route_selector(seed):
+def random_route_selector(seed, *, support_single_route=False, route_prefix_steps=0):
     rng = random.Random(seed)
 
     def select(decision):
         if decision["finished"] or decision["hp"] <= 0:
             return dict.fromkeys(decision["agents"])
         choices = [*route_candidates(decision), None]
-        return {agent: rng.choice(choices) for agent in decision["agents"]}
+        assignments = {agent: rng.choice(choices) for agent in decision["agents"]}
+        if decision["step"] < route_prefix_steps:
+            return rescue_targets(decision, "route")[0]
+        current = decision["ingress"]
+        if support_single_route and len(current) == 1 and current[0] in choices:
+            return dict.fromkeys(decision["agents"], current[0])
+        return assignments
 
     return select
 
@@ -85,6 +91,7 @@ def rescue_decision(env, case, graph, centers, world, costs, tick):
         "carrying": carrying,
         "buried": buried,
         "hp": hp,
+        "step": tick - env.warmup,
         "time_left": (env.steps - (tick - env.warmup)) / env.steps,
         "ingress": ingress,
         "transport": transport,
@@ -170,13 +177,21 @@ def main():
     parser.add_argument(
         "--policies",
         nargs="+",
-        choices=("wait", "route", "nearest", "lookahead", "random-route"),
+        choices=("wait", "route", "nearest", "lookahead", "random-route", "random-route-support"),
         default=("wait", "route", "nearest"),
     )
     parser.add_argument("--shared-road-state", action="store_true")
     parser.add_argument("--policy-seed", type=int, default=42)
+    parser.add_argument("--route-prefix-steps", type=int, default=0)
     parser.add_argument("--split", choices=("development", "train", "evaluation"))
     args = parser.parse_args()
+    random_modes = ("random-route", "random-route-support")
+    if args.route_prefix_steps and (
+        args.route_prefix_steps < 0
+        or args.route_prefix_steps >= args.steps
+        or not set(args.policies) <= set(random_modes)
+    ):
+        parser.error("route prefix must be shorter than the horizon and use a random-route policy")
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
@@ -194,6 +209,7 @@ def main():
         "policies": args.policies,
         "shared_road_state": args.shared_road_state,
         "policy_seed": args.policy_seed,
+        "route_prefix_steps": args.route_prefix_steps,
         "trace_routes": os.environ.get("RCRS_TRACE_AMBULANCE") == "1",
         **source_version(Path(__file__).resolve().parents[1]),
         "sha256": {name: file_sha256(args.output / name) for name in ("map.gml", "scenario.xml")},
@@ -224,10 +240,18 @@ def main():
                 policy=policy,
             ) as record:
                 selector = (
-                    random_route_selector(args.policy_seed) if policy == "random-route" else None
+                    random_route_selector(
+                        args.policy_seed,
+                        support_single_route=policy == "random-route-support",
+                        route_prefix_steps=args.route_prefix_steps,
+                    )
+                    if policy in random_modes
+                    else None
                 )
                 if selector is not None:
-                    record["policy_seed"] = args.policy_seed
+                    record.update(
+                        policy_seed=args.policy_seed, route_prefix_steps=args.route_prefix_steps
+                    )
                 result = episode(env, case, graph, centers, policy, selector=selector)
                 write_json_line(log, result)
                 record.update(summarize(result, case["refuge"], env.warmup))
