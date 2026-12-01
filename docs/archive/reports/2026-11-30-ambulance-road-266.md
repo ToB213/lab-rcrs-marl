@@ -23,7 +23,7 @@ Nix開発環境で既存の学習パイロットを `--steps 60`、既定の2ラ
 同じ開発2ケースで最寄りGreedyは1/2、経路優先の独立・割当は各2/2だった。今回の学習試行は各ケース1回の小規模確認なので、次は開発2ケースで土木隊の候補・選択・実際の啓開を経路優先と照合し、到達できなかった理由を絞る。
 
 ```sh
-nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
+nix develop -c uv run --locked --python 3.13 env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_learning.py \
   "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
   "$work_dir/rescue-learning-60" --steps 60
 ```

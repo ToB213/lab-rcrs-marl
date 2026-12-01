@@ -12,7 +12,7 @@
 |---|---|
 | RCRSの起動・同期・ADF連携 | `src/rcrs_marl/simulation/`、`integrations/rcrs-java/`、`scripts/prepare_phase1.py` |
 | 配置・地図・手書き方策 | `configs/scenarios/`、`benchmarks/rescue_chain.py`、`benchmarks/rescue_route.py` |
-| 学習・報酬・モデルの互換性 | `src/rcrs_marl/learning/`、`benchmarks/rescue_learning.py`、`benchmarks/rescue_replay.py` |
+| 学習・報酬・モデルの互換性 | `src/rcrs_marl/learning/`、`benchmarks/rescue_chain_learning.py` |
 | ADF固有の障害 | [ADFの調査記録](ADF_ISSUES.md) |
 
 - 依頼された範囲で完了条件を決め、調査、実装、必要な検証、ローカルコミットまで進める。短い検証のたびの報告は省き、途中共有は方向を変える発見や判断が必要な場合に絞る。

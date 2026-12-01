@@ -23,11 +23,11 @@
 ```sh
 for seed in 42 43 44; do
   out="$work_dir/rescue-seed-$seed"
-  nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
+  nix develop -c uv run --locked --python 3.13 env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_learning.py \
     "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json "$out" \
     --steps 60 --rounds 2 --seed "$seed" --save-rounds --skip-smoke
   for round in 0 1 2; do
-    nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_replay.py \
+    nix develop -c uv run --locked --python 3.13 env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_replay.py \
       "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
       "$out/eval-$round" "$out/round-$round.pt" \
       --selection penalized --duplicate-penalty 0.25

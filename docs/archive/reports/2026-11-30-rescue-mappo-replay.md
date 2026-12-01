@@ -30,7 +30,7 @@ MAPPOは両ケースで救急隊が出発道路を出ず、カーネルログ上
 [時刻別ログ](artifacts/rescue-mappo-replay-60.jsonl)にMAPPOの候補・選択・受理コマンドと、比較した道路の両方式の残存修復コストを収録。割当の選択とコマンドは[割当の時刻別ログ](artifacts/rescue-horizon-120.jsonl)を参照。使用したチェックポイントのSHA-256は `e87f04b8c3de035919e704173d6459bc89fecbbe0fb7825082f2b294f37788cb`。学習の再現手順は[道路266の調査報告](2026-11-30-ambulance-road-266.md)に記載した。
 
 ```sh
-nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_replay.py \
+nix develop -c uv run --locked --python 3.13 env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_replay.py \
   "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
   "$work_dir/rescue-replay" "$work_dir/rescue-learning-60/rescue-model.pt"
 ```

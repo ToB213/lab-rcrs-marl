@@ -22,7 +22,7 @@
 
 ```sh
 for selection in independent distinct; do
-  nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_replay.py \
+  nix develop -c uv run --locked --python 3.13 env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_replay.py \
     "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
     "$work_dir/rescue-joint-$selection" "$work_dir/rescue-learning-60/rescue-model.pt" \
     --selection "$selection"

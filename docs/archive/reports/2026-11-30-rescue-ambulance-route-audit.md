@@ -35,12 +35,12 @@ nix develop -c env PYTHONPATH="$PWD/benchmarks" uv run --locked --python 3.13 py
 
 for mode in independent distinct; do
   nix develop -c env RCRS_TRACE_AMBULANCE=1 uv run --locked --python 3.13 \
-    python benchmarks/rescue_replay.py "$work_dir/runtime" \
+    env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_replay.py "$work_dir/runtime" \
     docs/archive/scenarios/rescue-learning-cases.json "$work_dir/rescue-route-audit-$mode" \
     "$work_dir/rescue-learning-60/rescue-model.pt" --selection "$mode"
 done
 nix develop -c env RCRS_TRACE_AMBULANCE=1 uv run --locked --python 3.13 \
-  python benchmarks/rescue_replay.py "$work_dir/runtime" \
+  env PYTHONPATH=benchmarks python docs/archive/research/tools/rescue_replay.py "$work_dir/runtime" \
   docs/archive/scenarios/rescue-learning-cases.json "$work_dir/rescue-route-audit-untrained" \
   "$work_dir/rescue-untrained-seed42.pt" --selection penalized --duplicate-penalty 0.25
 ```

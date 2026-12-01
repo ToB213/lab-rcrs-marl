@@ -10,7 +10,7 @@
 | [シナリオ設定](scenarios/) · [実験固有の実行コード](research/tools/) | 再現用の配置・シード・方策比較 |
 | [技術調査](investigation/README.md) · [実験報告](reports/) · [成果物](reports/artifacts/) | 技術Phase 0〜4、先行パイロットと分析コード |
 
-技術基盤の動作確認に使う3例は [configs/scenarios/](../../configs/scenarios/) にある。外部資料の管理は [参照資料一覧](../../reference/README.md) を参照する。
+技術基盤の動作確認に使う2例は [configs/scenarios/](../../configs/scenarios/) にある。距離特徴量と救急到達を評価した旧スクリプトの入口は [旧パイロットの再現手順](research/LEGACY_PILOTS.md) にまとめた。外部資料の管理は [参照資料一覧](../../reference/README.md) を参照する。
 
 ## Git外に保存した実行データ
 
