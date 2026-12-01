@@ -1,0 +1,236 @@
+[
+  {
+    "civilian": 959,
+    "fire": 266,
+    "ambulance": 266,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 960,
+    "map": "test",
+    "seed": 1027,
+    "id": "test-959-960-1027"
+  },
+  {
+    "civilian": 959,
+    "fire": 266,
+    "ambulance": 266,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 960,
+    "map": "test",
+    "seed": 1028,
+    "id": "test-959-960-1028"
+  },
+  {
+    "civilian": 959,
+    "fire": 266,
+    "ambulance": 266,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 960,
+    "map": "test",
+    "seed": 1029,
+    "id": "test-959-960-1029"
+  },
+  {
+    "civilian": 959,
+    "fire": 971,
+    "ambulance": 971,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 248,
+    "map": "test",
+    "seed": 1027,
+    "id": "test-959-248-1027"
+  },
+  {
+    "civilian": 959,
+    "fire": 971,
+    "ambulance": 971,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 248,
+    "map": "test",
+    "seed": 1028,
+    "id": "test-959-248-1028"
+  },
+  {
+    "civilian": 959,
+    "fire": 971,
+    "ambulance": 971,
+    "police": [
+      279,
+      899
+    ],
+    "refuge": 248,
+    "map": "test",
+    "seed": 1029,
+    "id": "test-959-248-1029"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 193233,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-193337-193233-1023"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 193233,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-193337-193233-1024"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 193233,
+    "map": "sakae",
+    "seed": 1025,
+    "id": "sakae-193337-193233-1025"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 192260,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-193337-192260-1023"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 192260,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-193337-192260-1024"
+  },
+  {
+    "civilian": 193337,
+    "fire": 193248,
+    "ambulance": 193248,
+    "police": [
+      193353,
+      189298
+    ],
+    "refuge": 192260,
+    "map": "sakae",
+    "seed": 1025,
+    "id": "sakae-193337-192260-1025"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 199994,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-199720-199994-1023"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 199994,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-199720-199994-1024"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 199994,
+    "map": "sakae",
+    "seed": 1025,
+    "id": "sakae-199720-199994-1025"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 195084,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-199720-195084-1023"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 195084,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-199720-195084-1024"
+  },
+  {
+    "civilian": 199720,
+    "fire": 199078,
+    "ambulance": 199078,
+    "police": [
+      199754,
+      199075
+    ],
+    "refuge": 195084,
+    "map": "sakae",
+    "seed": 1025,
+    "id": "sakae-199720-195084-1025"
+  }
+]
