@@ -1,0 +1,806 @@
+{
+  "test:266": {
+    "clock": "kernel_tick",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9950,
+      "stages": {
+        "fire_ingress": {
+          "source": 266,
+          "target": 959,
+          "distance_m": 59.87,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 204,
+          "origin_blockades": 5,
+          "origin_repair_cost": 422
+        },
+        "ambulance_ingress": {
+          "source": 266,
+          "target": 959,
+          "distance_m": 59.87,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 204,
+          "origin_blockades": 5,
+          "origin_repair_cost": 422
+        },
+        "transport": {
+          "source": 959,
+          "target": 960,
+          "distance_m": 52.04,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 4,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 216,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "58a0980073584c4a86631e5ed52d03b6",
+        "fire_arrival": 36,
+        "pickup": 97,
+        "unload": 105
+      },
+      {
+        "policy": "nearest",
+        "run": "1ee6fd20623644db8933b55a7a53a449",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null
+      },
+      {
+        "policy": "wait",
+        "run": "05777f722c3c4a6ab6b868ef65947be4",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null
+      }
+    ]
+  },
+  "test:971": {
+    "clock": "kernel_tick",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9950,
+      "stages": {
+        "fire_ingress": {
+          "source": 971,
+          "target": 959,
+          "distance_m": 18.81,
+          "mandatory_roads": 1,
+          "shortest_path_blocked_roads": 1,
+          "minimum_blocked_roads": 1,
+          "repair_cost_at_minimum_blockages": 19,
+          "origin_blockades": 4,
+          "origin_repair_cost": 162
+        },
+        "ambulance_ingress": {
+          "source": 971,
+          "target": 959,
+          "distance_m": 18.81,
+          "mandatory_roads": 1,
+          "shortest_path_blocked_roads": 1,
+          "minimum_blocked_roads": 1,
+          "repair_cost_at_minimum_blockages": 19,
+          "origin_blockades": 4,
+          "origin_repair_cost": 162
+        },
+        "transport": {
+          "source": 959,
+          "target": 960,
+          "distance_m": 52.04,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 4,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 216,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "b963e3c0eed14161aa560b599978040d",
+        "fire_arrival": 10,
+        "pickup": 73,
+        "unload": 87
+      },
+      {
+        "policy": "nearest",
+        "run": "08438eb27bea4bb9a9b52b55fa7eb7ab",
+        "fire_arrival": 10,
+        "pickup": 71,
+        "unload": 74
+      },
+      {
+        "policy": "wait",
+        "run": "cc2e258095be490fbc2647c9f58f8ab0",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null
+      }
+    ]
+  },
+  "sakae:pair-1-mandatory": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 30,
+      "hp": 9990,
+      "stages": {
+        "fire_ingress": {
+          "source": 193502,
+          "target": 187008,
+          "distance_m": 224.05,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 5,
+          "minimum_blocked_roads": 2,
+          "repair_cost_at_minimum_blockages": 814,
+          "origin_blockades": 2,
+          "origin_repair_cost": 58
+        },
+        "ambulance_ingress": {
+          "source": 192977,
+          "target": 187008,
+          "distance_m": 275.91,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 909,
+          "origin_blockades": 4,
+          "origin_repair_cost": 980
+        },
+        "transport": {
+          "source": 187008,
+          "target": 187155,
+          "distance_m": 97.54,
+          "mandatory_roads": 3,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 863,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "140d59d801704737b203a23018f1ffb0",
+        "fire_arrival": 79,
+        "pickup": 132,
+        "unload": 149,
+        "final_hp": 6423,
+        "death_step": null,
+        "ambulance_ingress_graph_open": 125,
+        "ambulance_departure": 126,
+        "transport_graph_open": 146,
+        "live_unload": 149
+      },
+      {
+        "policy": "nearest",
+        "run": "ef02916c7e874d5396eec5fdd3a6a7d8",
+        "fire_arrival": 117,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 237,
+        "ambulance_ingress_graph_open": 112,
+        "ambulance_departure": null,
+        "transport_graph_open": 121,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "7375c782129f486e8f6481d83c294cf8",
+        "fire_arrival": 85,
+        "pickup": 143,
+        "unload": 146,
+        "final_hp": 6560,
+        "death_step": null,
+        "ambulance_ingress_graph_open": 136,
+        "ambulance_departure": 137,
+        "transport_graph_open": 80,
+        "live_unload": 146
+      }
+    ]
+  },
+  "sakae:pair-1-detour": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 30,
+      "hp": 9990,
+      "stages": {
+        "fire_ingress": {
+          "source": 193502,
+          "target": 187008,
+          "distance_m": 224.05,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 5,
+          "minimum_blocked_roads": 2,
+          "repair_cost_at_minimum_blockages": 814,
+          "origin_blockades": 2,
+          "origin_repair_cost": 58
+        },
+        "ambulance_ingress": {
+          "source": 192977,
+          "target": 187008,
+          "distance_m": 275.91,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 909,
+          "origin_blockades": 4,
+          "origin_repair_cost": 980
+        },
+        "transport": {
+          "source": 187008,
+          "target": 193508,
+          "distance_m": 254.98,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 892,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "b4676c33e28d45318bc15876be744877",
+        "fire_arrival": 79,
+        "pickup": 132,
+        "unload": 144,
+        "final_hp": 6650,
+        "death_step": null,
+        "ambulance_ingress_graph_open": 125,
+        "ambulance_departure": 126,
+        "transport_graph_open": 137,
+        "live_unload": 144
+      },
+      {
+        "policy": "nearest",
+        "run": "ee10910219184ad583cfd90adbfa0aa6",
+        "fire_arrival": 117,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 237,
+        "ambulance_ingress_graph_open": 112,
+        "ambulance_departure": null,
+        "transport_graph_open": 112,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "188dc18571a740bda6734f2d31442c30",
+        "fire_arrival": 88,
+        "pickup": 143,
+        "unload": 150,
+        "final_hp": 6377,
+        "death_step": null,
+        "ambulance_ingress_graph_open": 136,
+        "ambulance_departure": 137,
+        "transport_graph_open": 83,
+        "live_unload": 150
+      }
+    ]
+  },
+  "sakae:pair-2-mandatory": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9970,
+      "stages": {
+        "fire_ingress": {
+          "source": 189298,
+          "target": 193337,
+          "distance_m": 109.33,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 2,
+          "minimum_blocked_roads": 2,
+          "repair_cost_at_minimum_blockages": 290,
+          "origin_blockades": 3,
+          "origin_repair_cost": 36
+        },
+        "ambulance_ingress": {
+          "source": 193231,
+          "target": 193337,
+          "distance_m": 127.12,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 4,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 371,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        },
+        "transport": {
+          "source": 193337,
+          "target": 193233,
+          "distance_m": 205.97,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 5,
+          "minimum_blocked_roads": 5,
+          "repair_cost_at_minimum_blockages": 550,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "27d773258aaf4f0fa4468c7b717a7721",
+        "fire_arrival": 59,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": 56,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "e6c1b4532f404d7e87b10d58c0594032",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "973a615938624dbaa479313923692b64",
+        "fire_arrival": 62,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": 59,
+        "ambulance_departure": null,
+        "transport_graph_open": 94,
+        "live_unload": null
+      }
+    ]
+  },
+  "sakae:pair-2-detour": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9970,
+      "stages": {
+        "fire_ingress": {
+          "source": 189298,
+          "target": 193337,
+          "distance_m": 109.33,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 2,
+          "minimum_blocked_roads": 2,
+          "repair_cost_at_minimum_blockages": 290,
+          "origin_blockades": 3,
+          "origin_repair_cost": 36
+        },
+        "ambulance_ingress": {
+          "source": 193231,
+          "target": 193337,
+          "distance_m": 127.12,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 4,
+          "minimum_blocked_roads": 4,
+          "repair_cost_at_minimum_blockages": 371,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        },
+        "transport": {
+          "source": 193337,
+          "target": 192260,
+          "distance_m": 204.35,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 7,
+          "repair_cost_at_minimum_blockages": 913,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "302480a03a8940dca98ff0dac4cfd6ee",
+        "fire_arrival": 59,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": 56,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "5b8ebf6c3b0746fbb8b41c6b591c692f",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "7226b2a86cfa41a9b5fe5ba91d3fa10f",
+        "fire_arrival": 62,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": 59,
+        "ambulance_departure": null,
+        "transport_graph_open": 88,
+        "live_unload": null
+      }
+    ]
+  },
+  "sakae:pair-3-mandatory": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9970,
+      "stages": {
+        "fire_ingress": {
+          "source": 199158,
+          "target": 201036,
+          "distance_m": 110.2,
+          "mandatory_roads": 3,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 887,
+          "origin_blockades": 3,
+          "origin_repair_cost": 509
+        },
+        "ambulance_ingress": {
+          "source": 199158,
+          "target": 201036,
+          "distance_m": 110.2,
+          "mandatory_roads": 3,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 887,
+          "origin_blockades": 3,
+          "origin_repair_cost": 509
+        },
+        "transport": {
+          "source": 201036,
+          "target": 201346,
+          "distance_m": 348.36,
+          "mandatory_roads": 5,
+          "shortest_path_blocked_roads": 9,
+          "minimum_blocked_roads": 9,
+          "repair_cost_at_minimum_blockages": 3793,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "935a09adbca843af8eee347e8f2d4e61",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "c46232ab41eb4103802ea4bbbb71b9a0",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "98434c7f4d97484eb950e1c59ef09d71",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      }
+    ]
+  },
+  "sakae:pair-3-detour": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9970,
+      "stages": {
+        "fire_ingress": {
+          "source": 199158,
+          "target": 201036,
+          "distance_m": 110.2,
+          "mandatory_roads": 3,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 887,
+          "origin_blockades": 3,
+          "origin_repair_cost": 509
+        },
+        "ambulance_ingress": {
+          "source": 199158,
+          "target": 201036,
+          "distance_m": 110.2,
+          "mandatory_roads": 3,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 887,
+          "origin_blockades": 3,
+          "origin_repair_cost": 509
+        },
+        "transport": {
+          "source": 201036,
+          "target": 195947,
+          "distance_m": 348.56,
+          "mandatory_roads": 5,
+          "shortest_path_blocked_roads": 9,
+          "minimum_blocked_roads": 9,
+          "repair_cost_at_minimum_blockages": 1344,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "09c9e872eb1c421a9e38abef8af7150f",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "48582cd089ba467dba38447aa81495e5",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "e7af4b5b54504c3c86783a61d1423ccb",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 284,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      }
+    ]
+  },
+  "sakae:pair-4-mandatory": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9990,
+      "stages": {
+        "fire_ingress": {
+          "source": 199078,
+          "target": 199720,
+          "distance_m": 79.95,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 605,
+          "origin_blockades": 1,
+          "origin_repair_cost": 20
+        },
+        "ambulance_ingress": {
+          "source": 199078,
+          "target": 199720,
+          "distance_m": 79.95,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 605,
+          "origin_blockades": 1,
+          "origin_repair_cost": 20
+        },
+        "transport": {
+          "source": 199720,
+          "target": 199994,
+          "distance_m": 229.01,
+          "mandatory_roads": 5,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 7,
+          "repair_cost_at_minimum_blockages": 2138,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "b6871dff0f074681abe498f9749d58b2",
+        "fire_arrival": 57,
+        "pickup": 118,
+        "unload": 266,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": 55,
+        "ambulance_departure": 56,
+        "transport_graph_open": 260,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "306b1b1c100f453694d17b4e5637f988",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "0eef226807324931bf63b710db61485c",
+        "fire_arrival": 65,
+        "pickup": 126,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": 63,
+        "ambulance_departure": 64,
+        "transport_graph_open": null,
+        "live_unload": null
+      }
+    ]
+  },
+  "sakae:pair-4-detour": {
+    "clock": "control_step",
+    "initial": {
+      "tick": 3,
+      "buriedness": 60,
+      "hp": 9990,
+      "stages": {
+        "fire_ingress": {
+          "source": 199078,
+          "target": 199720,
+          "distance_m": 79.95,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 605,
+          "origin_blockades": 1,
+          "origin_repair_cost": 20
+        },
+        "ambulance_ingress": {
+          "source": 199078,
+          "target": 199720,
+          "distance_m": 79.95,
+          "mandatory_roads": 2,
+          "shortest_path_blocked_roads": 3,
+          "minimum_blocked_roads": 3,
+          "repair_cost_at_minimum_blockages": 605,
+          "origin_blockades": 1,
+          "origin_repair_cost": 20
+        },
+        "transport": {
+          "source": 199720,
+          "target": 195084,
+          "distance_m": 232.59,
+          "mandatory_roads": 4,
+          "shortest_path_blocked_roads": 7,
+          "minimum_blocked_roads": 7,
+          "repair_cost_at_minimum_blockages": 1501,
+          "origin_blockades": 0,
+          "origin_repair_cost": 0
+        }
+      }
+    },
+    "trials": [
+      {
+        "policy": "route",
+        "run": "ff5a1fc8f7cc42a48678ab2872663050",
+        "fire_arrival": 57,
+        "pickup": 118,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": 55,
+        "ambulance_departure": 56,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "nearest",
+        "run": "adfbcd89a76649a6a20ef91dfa26ef46",
+        "fire_arrival": null,
+        "pickup": null,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": null,
+        "ambulance_departure": null,
+        "transport_graph_open": null,
+        "live_unload": null
+      },
+      {
+        "policy": "lookahead",
+        "run": "544530ab91b440a4969b80bc329ad1a1",
+        "fire_arrival": 76,
+        "pickup": 137,
+        "unload": null,
+        "final_hp": 0,
+        "death_step": 236,
+        "ambulance_ingress_graph_open": 74,
+        "ambulance_departure": 75,
+        "transport_graph_open": null,
+        "live_unload": null
+      }
+    ]
+  }
+}

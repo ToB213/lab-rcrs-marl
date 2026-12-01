@@ -67,7 +67,7 @@ def describe_map(path):
         "road_graph_id_sha256": hashlib.sha256(json.dumps(topology).encode()).hexdigest(),
         "roads": len(roads),
         "buildings": len(buildings),
-        "road_extent_m": [(max(x) - min(x)) / 1000, (max(y) - min(y)) / 1000],
+        "road_extent_m": [max(x) - min(x), max(y) - min(y)],
         "components": components,
         "largest_component_roads": len(main_component),
         "buildings_adjacent_to_largest_component": sum(
