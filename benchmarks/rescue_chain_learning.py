@@ -26,11 +26,13 @@ class RescueChainMAPPO(MAPPO):
         self.state_encoder = nn.Sequential(nn.Linear(FEATURES, 32), nn.Tanh())
 
 
-def features(decision):
+def features(decision, *, candidate_mode="all"):
     roads = decision["roads"]
     centers = decision["centers"]
     locations = np.array([centers[road] for road in roads])
     valid = np.isin(roads, decision["candidates"])
+    if candidate_mode == "route-union":
+        valid &= np.isin(roads, [*decision["ingress"], *decision["transport"]])
     values = np.zeros((2, len(roads) + 1, FEATURES), dtype=np.float32)
 
     def distances(position):
@@ -71,7 +73,7 @@ def trajectory(decisions, trace, refuge):
     return transitions, 0.0
 
 
-def run_trial(env, case, graph, centers, model, *, training):
+def run_trial(env, case, graph, centers, model, *, training, stochastic, candidate_mode):
     decisions = []
 
     @torch.no_grad()
@@ -80,9 +82,9 @@ def run_trial(env, case, graph, centers, model, *, training):
         if decision["finished"] or decision["hp"] <= 0:
             return dict.fromkeys(agents)
         roads = decision["roads"]
-        candidates, masks, state = features(decision)
+        candidates, masks, state = features(decision, candidate_mode=candidate_mode)
         distribution = model.policy(candidates, masks)
-        actions = distribution.sample() if training else distribution.logits.argmax(dim=-1)
+        actions = distribution.sample() if stochastic else distribution.logits.argmax(dim=-1)
         if training:
             decisions.append(
                 (
@@ -112,11 +114,28 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--train-rounds", type=int, default=0)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--candidate-mode", choices=("all", "route-union"))
+    parser.add_argument("--sample", action="store_true", help="sample actions during evaluation")
     args = parser.parse_args()
     if args.train_rounds < 0 or args.steps < 1 or args.action_timeout < 1:
         parser.error("invalid trial limits")
     if args.checkpoint is not None and args.train_rounds:
         parser.error("choose checkpoint replay or fresh training")
+    checkpoint = (
+        torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+        if args.checkpoint is not None
+        else None
+    )
+    candidate_mode = args.candidate_mode or "all"
+    if checkpoint is not None:
+        if checkpoint["architecture"] != ARCHITECTURE:
+            parser.error("incompatible rescue chain checkpoint")
+        saved_mode = checkpoint.get("candidate_mode", "all")
+        if args.candidate_mode is not None and args.candidate_mode != saved_mode:
+            parser.error("candidate mode differs from checkpoint")
+        candidate_mode = saved_mode
+    stochastic = bool(args.train_rounds or args.sample)
+    policy = "mappo-sample" if stochastic else "mappo-argmax"
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
@@ -132,10 +151,12 @@ def main():
             "runtime": str(args.workspace.resolve()),
             "steps": args.steps,
             "action_timeout": args.action_timeout,
-            "policies": ["mappo-sample"] * args.train_rounds or ["mappo-argmax"],
+            "policies": [policy] * max(1, args.train_rounds),
+            "training_rounds": args.train_rounds,
             "shared_road_state": True,
             "learning_seed": args.seed,
             "architecture": ARCHITECTURE,
+            "candidate_mode": candidate_mode,
             "checkpoint": file_sha256(args.checkpoint) if args.checkpoint else None,
             **source_version(Path(__file__).resolve().parents[1]),
             "sha256": {
@@ -146,10 +167,7 @@ def main():
     torch.manual_seed(args.seed)
     torch.set_num_threads(1)
     model = RescueChainMAPPO()
-    if args.checkpoint:
-        checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
-        if checkpoint["architecture"] != ARCHITECTURE:
-            raise ValueError("incompatible rescue chain checkpoint")
+    if checkpoint is not None:
         model.load_state_dict(checkpoint["model"])
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4) if args.train_rounds else None
     model.train(optimizer is not None)
@@ -173,14 +191,21 @@ def main():
                 env,
                 map=args.map,
                 case_id=case.get("id", args.manifest.stem),
-                policy="mappo-sample" if optimizer is not None else "mappo-argmax",
+                policy=policy,
                 split="development",
                 round=index + 1,
                 seed=case["seed"],
                 learning_seed=args.seed,
             ) as record:
                 batch, result = run_trial(
-                    env, case, graph, centers, model, training=optimizer is not None
+                    env,
+                    case,
+                    graph,
+                    centers,
+                    model,
+                    training=optimizer is not None,
+                    stochastic=stochastic,
+                    candidate_mode=candidate_mode,
                 )
                 write_json_line(log, result)
                 record.update(summarize(result, case["refuge"], env.warmup))
@@ -191,7 +216,11 @@ def main():
                     )
         if optimizer is not None:
             torch.save(
-                {"architecture": ARCHITECTURE, "model": model.state_dict()},
+                {
+                    "architecture": ARCHITECTURE,
+                    "candidate_mode": candidate_mode,
+                    "model": model.state_dict(),
+                },
                 args.output / "rescue-chain-model.pt",
             )
 
