@@ -170,3 +170,15 @@ uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
 - `chain.jsonl`。各時刻の割当と救助工程。正常終了した試行をエピソードIDで `trials.jsonl` と結べる。
 
 `--shared-road-state` を指定すると、消防隊と救急隊の経路探索に直前の世界状態の道路情報を共通で渡します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。
+
+### MLflowへの取込
+
+三職種ベンチマーク、`rescue_learning.py`、`rescue_replay.py` の共通出力を、作業領域のローカルMLflowへ登録できます。実行ディレクトリを `$run_output` に指定します。
+
+```sh
+nix develop -c uv run --locked --python 3.13 \
+  --with mlflow-skinny==3.18.0 --with sqlalchemy --with alembic \
+  python benchmarks/import_experiment.py "$run_output" "$work_dir/tracking"
+```
+
+実行単位のMLflow IDが返ります。子実行は `rcrs_episode_id` で検索でき、`trial.json` から結果と生ログの場所を確認できます。設定・集計・出力ディレクトリにあるチェックポイントは親実行に保存します。

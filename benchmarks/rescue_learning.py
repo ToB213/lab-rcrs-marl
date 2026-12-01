@@ -11,6 +11,7 @@ from cross_map import centroids
 from rescue_coordination import adjacency, police_activity, rescue_state
 from rescue_route import route_blockers
 from rescue_suite import scenarios
+from run_records import file_sha256, source_version, trial_record, write_resolved
 from torch import nn
 
 from rcrs_marl.learning.mappo import MAPPO, Transition, update
@@ -159,6 +160,23 @@ def main():
     cases = list(scenarios(args.workspace, args.manifest, args.output, args.steps))
     map_file = args.workspace / "server/maps/test/map/map.gml"
     graph, centers = adjacency(map_file), centroids(map_file)
+    write_resolved(
+        args.output,
+        {
+            "map": "test",
+            "manifest": str(args.manifest.resolve()),
+            "cases": [row for row, _ in cases],
+            "runtime": str(args.workspace.resolve()),
+            "steps": args.steps,
+            "rounds": args.rounds,
+            "learning_seed": args.seed,
+            "save_rounds": args.save_rounds,
+            "skip_smoke": args.skip_smoke,
+            "checkpoint": "rescue-model.pt",
+            "sha256": {"map.gml": file_sha256(map_file), "manifest": file_sha256(args.manifest)},
+            **source_version(Path(__file__).resolve().parents[1]),
+        },
+    )
     model = RescueMAPPO()
     initial = {key: value.clone() for key, value in model.state_dict().items()}
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)
@@ -167,7 +185,10 @@ def main():
         torch.save({"model": model.state_dict(), "architecture": "rescue-mappo-v1"}, path)
 
     arrivals = 0
-    with (args.output / "metrics.jsonl").open("w") as log:
+    with (
+        (args.output / "metrics.jsonl").open("w") as log,
+        (args.output / "trials.jsonl").open("w") as trials,
+    ):
 
         def emit(row):
             print(json.dumps(row), flush=True)
@@ -183,7 +204,23 @@ def main():
                     if row["split"] != "train":
                         continue
                     start = time.monotonic()
-                    item, result = episode(env, row, model, graph, centers, training=True)
+                    with trial_record(
+                        trials,
+                        env,
+                        map="test",
+                        case_id=row["id"],
+                        split=row["split"],
+                        seed=row["seed"],
+                        policy="mappo-sample",
+                        round=n + 1,
+                        learning_seed=args.seed,
+                    ) as record:
+                        item, result = episode(env, row, model, graph, centers, training=True)
+                        record.update(
+                            steps=result["steps"],
+                            arrival_timestep=result["arrival_step"],
+                            episode_return=result["return"],
+                        )
                     batch.append(item)
                     arrivals += result["arrival_step"] is not None
                     emit(
@@ -214,7 +251,22 @@ def main():
             restored.load_state_dict(checkpoint["model"])
             for row, env in cases:
                 if row["split"] == "eval":
-                    _, result = episode(env, row, restored, graph, centers, training=False)
+                    with trial_record(
+                        trials,
+                        env,
+                        map="test",
+                        case_id=row["id"],
+                        split=row["split"],
+                        seed=row["seed"],
+                        policy="mappo-argmax",
+                        checkpoint=path.name,
+                    ) as record:
+                        _, result = episode(env, row, restored, graph, centers, training=False)
+                        record.update(
+                            steps=result["steps"],
+                            arrival_timestep=result["arrival_step"],
+                            episode_return=result["return"],
+                        )
                     emit({"stage": "heldout_smoke", **result})
         finally:
             for _, env in cases:

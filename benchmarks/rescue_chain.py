@@ -1,16 +1,15 @@
 """Verify road clearing, extrication and refuge transport on a prepared RCRS map."""
 
 import argparse
-import hashlib
 import json
 import math
 import os
-import subprocess
 from pathlib import Path
 
 from cross_map import centroids
 from rescue_coordination import adjacency, police_activity
 from rescue_route import assign_route, route_blockers
+from run_records import file_sha256, source_version, trial_record, write_json_line, write_resolved
 
 from rcrs_marl.environment import RCRSEnv
 from rcrs_marl.simulation.scenario import write_scenario
@@ -97,16 +96,6 @@ def episode(env, case, graph, centers, policy):
     return {"policy": policy, "run": env.episode.name, "trace": trace}
 
 
-def write_json_line(stream, record):
-    stream.write(json.dumps(record) + "\n")
-    stream.flush()
-
-
-def file_sha256(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
 def summarize(result, refuge, warmup):
     trace = result["trace"]
     first_unload = next((state for state in trace if state["civilian"] == refuge), None)
@@ -149,23 +138,7 @@ def main():
         },
     )
     graph, centers = adjacency(map_file), centroids(map_file)
-    source = Path(__file__).resolve().parents[1]
-    version = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=source,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    status = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=source,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
     config = {
-        "format_version": 1,
         "map": args.map,
         "case_id": case.get("id", args.manifest.stem),
         "split": args.split or case.get("split", "unspecified"),
@@ -177,11 +150,10 @@ def main():
         "policies": args.policies,
         "shared_road_state": args.shared_road_state,
         "trace_routes": os.environ.get("RCRS_TRACE_AMBULANCE") == "1",
-        "git_commit": version.stdout.strip() or None,
-        "git_dirty": bool(status.stdout.strip()) if status.returncode == 0 else None,
+        **source_version(Path(__file__).resolve().parents[1]),
         "sha256": {name: file_sha256(args.output / name) for name in ("map.gml", "scenario.xml")},
     }
-    (args.output / "resolved.json").write_text(json.dumps(config, indent=2) + "\n")
+    write_resolved(args.output, config)
     with (
         (args.output / "chain.jsonl").open("w") as log,
         (args.output / "trials.jsonl").open("w") as trials,
@@ -197,32 +169,19 @@ def main():
                 transport_refuge=case["refuge"],
                 shared_road_state=args.shared_road_state,
             )
-            record = {
-                "map": config["map"],
-                "case_id": config["case_id"],
-                "split": config["split"],
-                "seed": case["seed"],
-                "policy": policy,
-            }
-            try:
+            with trial_record(
+                trials,
+                env,
+                map=config["map"],
+                case_id=config["case_id"],
+                split=config["split"],
+                seed=case["seed"],
+                policy=policy,
+            ) as record:
                 result = episode(env, case, graph, centers, policy)
                 write_json_line(log, result)
-                record.update(status="completed", **summarize(result, case["refuge"], env.warmup))
+                record.update(summarize(result, case["refuge"], env.warmup))
                 print(policy, result["run"], result["trace"][-1], flush=True)
-            except (Exception, KeyboardInterrupt) as error:
-                record.update(
-                    status="interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
-                    error_type=type(error).__name__,
-                    error=str(error),
-                )
-                raise
-            finally:
-                if path := getattr(env, "episode", None):
-                    record.update(run=path.name, episode_dir=str(path))
-                try:
-                    write_json_line(trials, record)
-                finally:
-                    env.close()
 
 
 if __name__ == "__main__":
