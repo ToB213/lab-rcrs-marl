@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from rescue_chain import episode, summarize
+from rescue_chain import episode, route_candidates, summarize
 from run_records import file_sha256, source_version, trial_record, write_json_line, write_resolved
 from torch import nn
 
@@ -30,9 +30,10 @@ def features(decision, *, candidate_mode="all"):
     roads = decision["roads"]
     centers = decision["centers"]
     locations = np.array([centers[road] for road in roads])
-    valid = np.isin(roads, decision["candidates"])
-    if candidate_mode == "route-union":
-        valid &= np.isin(roads, [*decision["ingress"], *decision["transport"]])
+    legal = (
+        route_candidates(decision) if candidate_mode == "route-union" else decision["candidates"]
+    )
+    valid = np.isin(roads, legal)
     values = np.zeros((2, len(roads) + 1, FEATURES), dtype=np.float32)
 
     def distances(position):

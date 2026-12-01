@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import os
+import random
 from pathlib import Path
 
 from rescue_route import assign_route, route_blockers
@@ -45,6 +46,24 @@ def rescue_targets(decision, policy):
     else:
         targets = assign_route(agents, positions, priorities, centers, coordinated=True)
     return targets, priorities
+
+
+def route_candidates(decision):
+    """Keep valid closed roads that occur on the active or next rescue route."""
+    route_roads = set(decision["ingress"]) | set(decision["transport"])
+    return [road for road in decision["candidates"] if road in route_roads]
+
+
+def random_route_selector(seed):
+    rng = random.Random(seed)
+
+    def select(decision):
+        if decision["finished"] or decision["hp"] <= 0:
+            return dict.fromkeys(decision["agents"])
+        choices = [*route_candidates(decision), None]
+        return {agent: rng.choice(choices) for agent in decision["agents"]}
+
+    return select
 
 
 def rescue_decision(env, case, graph, centers, world, costs, tick):
@@ -160,10 +179,11 @@ def main():
     parser.add_argument(
         "--policies",
         nargs="+",
-        choices=("wait", "route", "nearest", "lookahead"),
+        choices=("wait", "route", "nearest", "lookahead", "random-route"),
         default=("wait", "route", "nearest"),
     )
     parser.add_argument("--shared-road-state", action="store_true")
+    parser.add_argument("--policy-seed", type=int, default=42)
     parser.add_argument("--split", choices=("development", "train", "evaluation"))
     args = parser.parse_args()
     case = json.loads(args.manifest.read_text())
@@ -182,6 +202,7 @@ def main():
         "action_timeout": args.action_timeout,
         "policies": args.policies,
         "shared_road_state": args.shared_road_state,
+        "policy_seed": args.policy_seed,
         "trace_routes": os.environ.get("RCRS_TRACE_AMBULANCE") == "1",
         **source_version(Path(__file__).resolve().parents[1]),
         "sha256": {name: file_sha256(args.output / name) for name in ("map.gml", "scenario.xml")},
@@ -211,7 +232,12 @@ def main():
                 seed=case["seed"],
                 policy=policy,
             ) as record:
-                result = episode(env, case, graph, centers, policy)
+                selector = (
+                    random_route_selector(args.policy_seed) if policy == "random-route" else None
+                )
+                if selector is not None:
+                    record["policy_seed"] = args.policy_seed
+                result = episode(env, case, graph, centers, policy, selector=selector)
                 write_json_line(log, result)
                 record.update(summarize(result, case["refuge"], env.warmup))
                 print(policy, result["run"], result["trace"][-1], flush=True)

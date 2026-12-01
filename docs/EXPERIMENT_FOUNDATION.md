@@ -69,3 +69,11 @@ nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_chain_lear
 ```
 
 基本報酬は生存降車で一度だけ +1。死亡と制御期限では0、初回の終端で学習軌跡を止める。評価用のシミュレーションは設定した制御期限まで記録する。パイロットは一回の更新につき同じ地図の1試行を使用する。MAPPOの学習量や割引率を含む本実験の設定は未確定。
+
+候補制約の効果を調べるときは、学習側の `--candidate-mode route-union` と、同じ閉塞候補・待機を一様に選ぶ `random-route` を比較する。災害シードはシナリオ設定、方策の乱数は `--policy-seed` で管理する。MAPPOの `--sample` では同じ初期モデルのチェックポイントを使い、乱数を揃えて学習前後を比較する。
+
+```sh
+nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
+  "$runtime" configs/scenarios/rescue-chain-inner-start.json "$random_output" \
+  --steps 300 --policies random-route --policy-seed 42 --shared-road-state
+```
