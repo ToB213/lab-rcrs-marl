@@ -1,0 +1,68 @@
+[
+  {
+    "seed": 1024,
+    "refuge": 187521,
+    "run": "dcb60da6d46c451d98f1c6493144b3a0",
+    "fire": 192977,
+    "ambulance": 193502,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  },
+  {
+    "seed": 1025,
+    "refuge": 187521,
+    "run": "3d0a2326b0dc432ca06b76b1e2b11101",
+    "fire": 193503,
+    "ambulance": 193503,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  },
+  {
+    "seed": 1026,
+    "refuge": 187521,
+    "run": "7f5355d27f444e19ba2e415a5c4698c2",
+    "fire": 192977,
+    "ambulance": 193502,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  },
+  {
+    "seed": 1024,
+    "refuge": 190009,
+    "run": "ab42971b327b49af9036f17b2e190765",
+    "fire": 192977,
+    "ambulance": 193502,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  },
+  {
+    "seed": 1025,
+    "refuge": 190009,
+    "run": "a53132ebfbce4c09939b9491d1f49e09",
+    "fire": 193503,
+    "ambulance": 193503,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  },
+  {
+    "seed": 1026,
+    "refuge": 190009,
+    "run": "b8a4bcd34d0a4134828bb16612df1b4e",
+    "fire": 192977,
+    "ambulance": 193502,
+    "civilian": 187008,
+    "buriedness": 0,
+    "hp": 10000,
+    "eligibility": "civilian_not_buried"
+  }
+]

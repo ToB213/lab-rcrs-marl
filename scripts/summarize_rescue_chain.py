@@ -32,6 +32,7 @@ def summarize_trial(row, trace, graph, case):
     def first(predicate):
         return next((state["timestep"] - start for state in trace if predicate(state)), None)
 
+    pickup = first(lambda state: state["civilian"] == initial["ambulance_id"])
     openings = {}
     observed_steps = set()
     ranges = {
@@ -39,6 +40,8 @@ def summarize_trial(row, trace, graph, case):
         "ambulance_ingress_open": (initial["ambulance"], case["civilian"]),
         "transport_open": (case["civilian"], case["refuge"]),
     }
+    if pickup is not None:
+        ranges["transport_open_after_pickup"] = ranges["transport_open"]
     with (Path(row["episode_dir"]) / "kernel.out").open() as stream:
         for line in stream:
             if not line.startswith("RCRS_STATE "):
@@ -52,7 +55,11 @@ def summarize_trial(row, trace, graph, case):
                 continue
             roads = dict(tuple(map(int, pair.split(":"))) for pair in encoded.split(","))
             for name, (source, target) in ranges.items():
-                if name not in openings and reachable(graph, roads, source, target):
+                if name in openings:
+                    continue
+                if name == "transport_open_after_pickup" and step < pickup:
+                    continue
+                if reachable(graph, roads, source, target):
                     openings[name] = step
     if observed_steps != set(range(row["steps"] + 1)):
         raise ValueError(f"incomplete road state for {row['run']}")
@@ -65,7 +72,10 @@ def summarize_trial(row, trace, graph, case):
         "ambulance_departure": first(lambda state: state["ambulance"] != initial["ambulance"]),
         "ambulance_arrival": first(lambda state: state["ambulance"] == case["civilian"]),
         "extrication": first(lambda state: state["buried"] == 0),
-        "pickup": first(lambda state: state["civilian"] == initial["ambulance_id"]),
+        "pickup": pickup,
+        "hp_at_pickup": trace[pickup]["hp"] if pickup is not None else None,
+        "hp_at_unload": trace[row["unload_step"]]["hp"] if row["unload_step"] is not None else None,
+        "transport_open_after_pickup": None,
         "unload": row["unload_step"],
         "live_unload": row["live_unload"],
         "death": first(lambda state: state["hp"] <= 0),
