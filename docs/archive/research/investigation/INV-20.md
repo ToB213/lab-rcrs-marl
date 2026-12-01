@@ -35,7 +35,8 @@ Sakaeで事前に開始判定を通った市民193337・避難所193233と、市
 候補一覧から該当するJSONオブジェクトを1件ずつ保存し、次のコマンドを候補ファイルごとに実行する。既知の対照では `--policies hold hold-together` を指定する。
 
 ```sh
-nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_allocation_ablation.py \
+nix develop -c env PYTHONPATH=benchmarks uv run --locked --python 3.13 \
+  python docs/archive/research/tools/rescue_allocation_ablation.py \
   "$runtime" "$case_json" "$case_output" --steps 300 --prefix-steps 80 --hold-steps 8 --policy-seed 42
 nix develop -c uv run --locked --python 3.13 python scripts/summarize_rescue_chain.py "$case_output"
 ```

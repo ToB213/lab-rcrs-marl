@@ -9,7 +9,7 @@ RCRS-MARLの検証中に見つかった事項を、別途ADF側で対処する�
 
 ## 瓦礫の頂点でのゼロ除算
 
-- **再現条件**。Sakae、seed 1023、[遠距離の開発ケース](../configs/scenarios/rescue-sakae-development.json)を使用する。本体の `VertexSafeClear` を無効にしてADF既定の啓開処理を使うと、最寄りGreedyと経路優先・分担のみの両方で、カーネル時刻9に土木隊609445223の行動が欠落した。 `adf.out` に `ZeroDivisionError: float division by zero`、`kernel.out` に `RCRS_DEADLINE step=9 missing=[609445223]` が出る。
+- **再現条件**。Sakae、seed 1023、[遠距離の開発ケース](archive/scenarios/rescue-sakae-development.json)を使用する。本体の `VertexSafeClear` を無効にしてADF既定の啓開処理を使うと、最寄りGreedyと経路優先・分担のみの両方で、カーネル時刻9に土木隊609445223の行動が欠落した。 `adf.out` に `ZeroDivisionError: float division by zero`、`kernel.out` に `RCRS_DEADLINE step=9 missing=[609445223]` が出る。
 - **発生箇所**。ADFの `default_extend_action_clear.py` にある `DefaultExtendActionClear._get_area_clear_action` が、隊と同じ座標にある瓦礫の頂点への方向を `_scale_clear` で正規化する。方向ベクトルの長さがゼロになる。
 - **本体側の回避策**。`VertexSafeClear` は例外時に隊と同じ座標の頂点がある瓦礫を探し、該当する場合に `AKClear` を返す。修正後の最寄りGreedyでは時刻9に瓦礫993657002への啓開コマンドが受理された。上流対応時には、頂点と同じ座標でも有効なコマンドを返すことと、通常の方向付き啓開が維持されることを回帰確認する。[回避策の実装](../src/rcrs_marl/simulation/adf_adapter.py) · [実験報告と再現手順](archive/reports/2026-11-30-rescue-sakae-near-far.md)
 
@@ -23,4 +23,4 @@ RCRS-MARLの検証中に見つかった事項を、別途ADF側で対処する�
 
 道路266の救急隊停止は、RCRSの交通シミュレータが瓦礫内部にいる隊を移動不可とした挙動だった。[道路266の調査](archive/reports/2026-11-30-ambulance-road-266.md)
 
-標準地図の市民959・避難所960・シード1029でも、道路266で退出停止を観察した。経路優先は道路266に繰り返し割り当て、カーネル時刻29・53・103・203では両土木隊が同一座標への `AKMove` を送った。制御25～299で修復コストが313のまま、消防・救急は出発区画を退出しなかった。低レベル移動の障害として記録し、原因がADF、RCRSの交通処理、瓦礫の形状のどれにあるかは未確定。[試行と初期条件](investigation/INV-16.md)
+標準地図の市民959・避難所960・シード1029でも、道路266で退出停止を観察した。経路優先は道路266に繰り返し割り当て、カーネル時刻29・53・103・203では両土木隊が同一座標への `AKMove` を送った。制御25～299で修復コストが313のまま、消防・救急は出発区画を退出しなかった。低レベル移動の障害として記録し、原因がADF、RCRSの交通処理、瓦礫の形状のどれにあるかは未確定。[試行と初期条件](archive/research/investigation/INV-16.md)

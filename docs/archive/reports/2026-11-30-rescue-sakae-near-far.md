@@ -37,7 +37,7 @@ Sakae（約1,236 × 1,305 m、道路1,182、建物626）で、土木隊2隊、�
 ```sh
 nix develop -c env RCRS_TRACE_AMBULANCE=1 uv run --locked --python 3.13 \
   python benchmarks/rescue_suite.py "$work_dir/runtime" \
-  configs/scenarios/rescue-sakae-development.json "$work_dir/rescue-sakae-near-far" \
+  docs/archive/scenarios/rescue-sakae-development.json "$work_dir/rescue-sakae-near-far" \
   --map sakae --steps 120 --action-timeout 20 --policies nearest route-split route-assigned --trace
 ```
 

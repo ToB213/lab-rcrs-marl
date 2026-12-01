@@ -28,7 +28,7 @@
 
 ```sh
 nix develop -c uv run --locked --python 3.13 python scripts/screen_rescue_scenarios.py \
-  "$runtime" configs/scenarios/rescue-screen-development.json "$output"
+  "$runtime" docs/archive/scenarios/rescue-screen-development.json "$output"
 ```
 
 `resolved.json` に候補順と起動設定、`screen.jsonl` に判定・理由・初期状態・エピソードのパスが残る。開発ケースの結果だけを使用し、最終評価地図の割当と学習は未実施。

@@ -1,6 +1,6 @@
 # INV-11 開発地図における市民と避難所へのアクセス
 
-標準地図の2配置・6試行と、Sakaeの8配置・24試行を再分析した。既存の結果に開始時点の道路状態を結合し、道路網全体の特徴と、各シナリオで各職種が通る経路の難しさを切り分けた。[標準地図の実験](../archive/reports/2026-12-01-rescue-chain-shared-road-state.md) · [Sakaeの実験](../archive/reports/2026-12-01-rescue-chain-sakae-300.md) · [試行別の集計](artifacts/rescue-access-development.json)
+標準地図の2配置・6試行と、Sakaeの8配置・24試行を再分析した。既存の結果に開始時点の道路状態を結合し、道路網全体の特徴と、各シナリオで各職種が通る経路の難しさを切り分けた。[標準地図の実験](../../reports/2026-12-01-rescue-chain-shared-road-state.md) · [Sakaeの実験](../../reports/2026-12-01-rescue-chain-sakae-300.md) · [試行別の集計](artifacts/rescue-access-development.json)
 
 ## 開始時点に測る指標
 

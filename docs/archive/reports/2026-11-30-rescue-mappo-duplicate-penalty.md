@@ -22,7 +22,7 @@
 ```sh
 for penalty in 0.25 1.0; do
   nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_replay.py \
-    "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json \
+    "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
     "$work_dir/rescue-penalty-$penalty" "$work_dir/rescue-learning-60/rescue-model.pt" \
     --selection penalized --duplicate-penalty "$penalty"
 done

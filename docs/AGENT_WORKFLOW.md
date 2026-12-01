@@ -3,7 +3,7 @@
 ## 最初に読む
 
 1. ルートの [AGENTS.md](../AGENTS.md) と [現在地](PROJECT_STATUS.md) を読む。Gitの状態と直近のコミットを確認し、既存の作業を把握する。
-2. 研究判断は [研究計画](RESEARCH_PLAN.md)、実装の要件は [仕様書](SPEC.md)、現行実装は [アーキテクチャ](ARCHITECTURE.md) から確認する。
+2. 現在の作業範囲は [現在地](PROJECT_STATUS.md)、実装の要件は [仕様書](SPEC.md)、現行実装は [アーキテクチャ](ARCHITECTURE.md) から確認する。
 3. 基盤整理の作業では [実験基盤の整理](EXPERIMENT_FOUNDATION.md) を見る。過去の調査や比較結果が必要になった時点で [アーカイブ](archive/README.md) を参照する。
 
 ## 作業から検証まで

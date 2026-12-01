@@ -24,7 +24,7 @@
 ```sh
 nix develop -c env RCRS_TRACE_AMBULANCE=1 uv run --locked --python 3.13 \
   python benchmarks/rescue_suite.py "$work_dir/runtime" \
-  configs/scenarios/rescue-sakae-help-distance.json "$work_dir/rescue-sakae-help-distance" \
+  docs/archive/scenarios/rescue-sakae-help-distance.json "$work_dir/rescue-sakae-help-distance" \
   --map sakae --steps 120 --action-timeout 20 --policies route-split route-assigned --trace
 ```
 

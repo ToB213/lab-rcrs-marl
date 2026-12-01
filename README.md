@@ -1,10 +1,10 @@
 # RCRS-MARL
 
-RoboCup Rescue Simulationで土木隊の意思決定を学習するための基盤です。Phase 1では、標準テスト地図を使った土木隊2体の環境を実行できます。仕様全体は [docs/SPEC.md](docs/SPEC.md) を参照してください。
+RoboCup Rescue Simulationのエージェント制御、救助工程の計測、方策の学習・評価に使う実験基盤です。仕様全体は [docs/SPEC.md](docs/SPEC.md) を参照してください。
 
 システム構成、1ステップのデータの流れ、ソースコードの配置は [システムアーキテクチャ](docs/ARCHITECTURE.md) を参照してください。
 
-複数の地図で学習した土木隊の協調方策が、地図ごとの調整や再学習なしで未知地図の救助を支援できるかを調べます。環境を定量化し、方策の行動と救助成果との関係も分析します。現在は環境指標と行動ログを揃える開発段階です。[研究計画](docs/RESEARCH_PLAN.md) · [研究背景](docs/RESEARCH_BACKGROUND.md) · [本実験前の基盤整理](docs/EXPERIMENT_FOUNDATION.md) · [過去の実験・技術調査](docs/archive/README.md)
+過去の研究案、予備実験と再現設定は [アーカイブ](docs/archive/README.md) を参照してください。現行の実行入口と出力形式は [実験基盤](docs/EXPERIMENT_FOUNDATION.md) にまとめています。
 
 検証中に見つかったADF側の不具合と性能課題は [ADFの調査記録](docs/ADF_ISSUES.md) にまとめています。
 
@@ -147,9 +147,9 @@ uv run --locked --python 3.13 python benchmarks/rescue_coordination.py \
 
 ```sh
 uv run --locked --python 3.13 python benchmarks/rescue_suite.py \
-  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json "$work_dir/rescue-baselines"
+  "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json "$work_dir/rescue-baselines"
 uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
-  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json "$work_dir/rescue-learning"
+  "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json "$work_dir/rescue-learning"
 ```
 
 パイロットでは、救急隊の現在地から固定目標への経路上にある閉塞のうち、手前から最大3道路と待機を候補にします。初到達で共通報酬を加点して試行を終了します。保存したモデルは学習に使わなかったケースで再読み込みを確認します。

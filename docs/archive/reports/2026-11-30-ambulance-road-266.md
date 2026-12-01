@@ -24,6 +24,6 @@ Nix開発環境で既存の学習パイロットを `--steps 60`、既定の2ラ
 
 ```sh
 nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_learning.py \
-  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json \
+  "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
   "$work_dir/rescue-learning-60" --steps 60
 ```

@@ -31,7 +31,7 @@ MAPPOは両ケースで救急隊が出発道路を出ず、カーネルログ上
 
 ```sh
 nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_replay.py \
-  "$work_dir/runtime" configs/scenarios/rescue-learning-cases.json \
+  "$work_dir/runtime" docs/archive/scenarios/rescue-learning-cases.json \
   "$work_dir/rescue-replay" "$work_dir/rescue-learning-60/rescue-model.pt"
 ```
 

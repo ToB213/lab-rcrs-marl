@@ -19,9 +19,9 @@
 
 ```sh
 nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
-  "$runtime" configs/scenarios/rescue-chain-development-refuge248.json "$case_output" \
+  "$runtime" docs/archive/scenarios/rescue-chain-development-refuge248.json "$case_output" \
   --steps 3 --action-timeout 20 --policies wait route --split development --shared-road-state
 nix develop -c uv run --locked --python 3.13 python scripts/check_rescue_starts.py "$case_output"
 ```
 
-標準地図の残り3件は設定ファイルを差し替える。Sakaeは [既存の配置一覧](../../configs/scenarios/rescue-chain-sakae-sweep.json) の該当項目を個別のJSONに保存し、`--map sakae` を追加する。新規2配置は開始条件の検証のみ。次は新規配置を通常の制御時間で実行し、実際の退出・到達・搬送を測る。最終評価の地図や条件範囲は未確定。
+標準地図の残り3件は設定ファイルを差し替える。Sakaeは [既存の配置一覧](../../scenarios/rescue-chain-sakae-sweep.json) の該当項目を個別のJSONに保存し、`--map sakae` を追加する。新規2配置は開始条件の検証のみ。次は新規配置を通常の制御時間で実行し、実際の退出・到達・搬送を測る。最終評価の地図や条件範囲は未確定。
