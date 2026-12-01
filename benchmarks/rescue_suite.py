@@ -2,16 +2,13 @@
 
 import argparse
 import json
-import shutil
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 from cross_map import centroids
 from rescue_coordination import adjacency, run
 
 from rcrs_marl.environment import RCRSEnv
-
-NS = "urn:roborescue:map:scenario"
+from rcrs_marl.simulation.scenario import write_scenario
 
 
 def scenarios(workspace, manifest, output, steps, *, map_name="test", action_timeout=3):
@@ -21,17 +18,15 @@ def scenarios(workspace, manifest, output, steps, *, map_name="test", action_tim
     for row in entries:
         path = output / "scenarios" / row["id"]
         path.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(workspace / "server/maps" / map_name / "map/map.gml", path / "map.gml")
-        root = ET.Element(f"{{{NS}}}scenario")
-        for kind, positions in (
-            ("civilian", [row["civilian"]]),
-            ("ambulanceteam", [row["ambulance"]]),
-            ("policeforce", row["police"]),
-        ):
-            for position in positions:
-                ET.SubElement(root, f"{{{NS}}}{kind}", {f"{{{NS}}}location": str(position)})
-        ET.register_namespace("scenario", NS)
-        ET.ElementTree(root).write(path / "scenario.xml", encoding="UTF-8", xml_declaration=True)
+        write_scenario(
+            workspace / "server/maps" / map_name / "map/map.gml",
+            path,
+            {
+                "civilian": [row["civilian"]],
+                "ambulanceteam": [row["ambulance"]],
+                "policeforce": row["police"],
+            },
+        )
         env = RCRSEnv(
             workspace,
             steps=steps,

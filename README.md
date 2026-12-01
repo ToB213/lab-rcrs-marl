@@ -163,4 +163,10 @@ uv run --locked --python 3.13 python benchmarks/rescue_chain.py \
   "$work_dir/runtime" configs/scenarios/rescue-chain-development.json "$work_dir/rescue-chain"
 ```
 
-3方式の時刻別状態を `chain.jsonl` に出力します。`--shared-road-state` を指定すると、消防隊と救急隊の経路探索に直前の世界状態の道路情報を共通で渡します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。
+出力先には次のファイルを保存します。`--map sakae` でSakae、`--split development` で開発用と指定できます。
+
+- `resolved.json`。地図・シナリオ・シード・観測・方策などの有効設定、Gitコミットと作業ツリーの状態、生成入力のSHA-256。
+- `trials.jsonl`。方策ごとの実行状態、エピソードID、生ログのパス、降車時刻と生存降車の有無。実行に失敗した場合は理由も保存する。
+- `chain.jsonl`。各時刻の割当と救助工程。正常終了した試行をエピソードIDで `trials.jsonl` と結べる。
+
+`--shared-road-state` を指定すると、消防隊と救急隊の経路探索に直前の世界状態の道路情報を共通で渡します。カーネルの受理コマンドは各エピソードの `kernel.log` で確認できます。

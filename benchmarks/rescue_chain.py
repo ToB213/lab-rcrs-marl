@@ -1,18 +1,19 @@
-"""Verify road clearing, extrication and refuge transport on the standard map."""
+"""Verify road clearing, extrication and refuge transport on a prepared RCRS map."""
 
 import argparse
+import hashlib
 import json
 import math
-import shutil
+import os
+import subprocess
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 from cross_map import centroids
 from rescue_coordination import adjacency, police_activity
 from rescue_route import assign_route, route_blockers
-from rescue_suite import NS
 
 from rcrs_marl.environment import RCRSEnv
+from rcrs_marl.simulation.scenario import write_scenario
 
 
 def states(env):
@@ -96,6 +97,27 @@ def episode(env, case, graph, centers, policy):
     return {"policy": policy, "run": env.episode.name, "trace": trace}
 
 
+def write_json_line(stream, record):
+    stream.write(json.dumps(record) + "\n")
+    stream.flush()
+
+
+def file_sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def summarize(result, refuge, warmup):
+    trace = result["trace"]
+    first_unload = next((state for state in trace if state["civilian"] == refuge), None)
+    return {
+        "steps": trace[-1]["timestep"] - warmup,
+        "unload_step": None if first_unload is None else first_unload["timestep"] - warmup,
+        "live_unload": first_unload is not None and first_unload["hp"] > 0,
+        "final_hp": trace[-1]["hp"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("workspace", "manifest", "output"):
@@ -110,25 +132,60 @@ def main():
         default=("wait", "route", "nearest"),
     )
     parser.add_argument("--shared-road-state", action="store_true")
+    parser.add_argument("--split", choices=("development", "train", "evaluation"))
     args = parser.parse_args()
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
-    shutil.copyfile(map_file, args.output / "map.gml")
+    write_scenario(
+        map_file,
+        args.output,
+        {
+            "civilian": [case["civilian"]],
+            "ambulanceteam": [case["ambulance"]],
+            "firebrigade": [case["fire"]],
+            "policeforce": case["police"],
+            "refuge": [case["refuge"]],
+        },
+    )
     graph, centers = adjacency(map_file), centroids(map_file)
-    root = ET.Element(f"{{{NS}}}scenario")
-    for kind, positions in (
-        ("civilian", [case["civilian"]]),
-        ("ambulanceteam", [case["ambulance"]]),
-        ("firebrigade", [case["fire"]]),
-        ("policeforce", case["police"]),
-        ("refuge", [case["refuge"]]),
+    source = Path(__file__).resolve().parents[1]
+    version = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=source,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    status = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=source,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    config = {
+        "format_version": 1,
+        "map": args.map,
+        "case_id": case.get("id", args.manifest.stem),
+        "split": args.split or case.get("split", "unspecified"),
+        "case": case,
+        "manifest": str(args.manifest.resolve()),
+        "runtime": str(args.workspace.resolve()),
+        "steps": args.steps,
+        "action_timeout": args.action_timeout,
+        "policies": args.policies,
+        "shared_road_state": args.shared_road_state,
+        "trace_routes": os.environ.get("RCRS_TRACE_AMBULANCE") == "1",
+        "git_commit": version.stdout.strip() or None,
+        "git_dirty": bool(status.stdout.strip()) if status.returncode == 0 else None,
+        "sha256": {name: file_sha256(args.output / name) for name in ("map.gml", "scenario.xml")},
+    }
+    (args.output / "resolved.json").write_text(json.dumps(config, indent=2) + "\n")
+    with (
+        (args.output / "chain.jsonl").open("w") as log,
+        (args.output / "trials.jsonl").open("w") as trials,
     ):
-        for position in positions:
-            ET.SubElement(root, f"{{{NS}}}{kind}", {f"{{{NS}}}location": str(position)})
-    ET.register_namespace("scenario", NS)
-    ET.ElementTree(root).write(args.output / "scenario.xml", encoding="UTF-8", xml_declaration=True)
-    with (args.output / "chain.jsonl").open("w") as log:
         for policy in args.policies:
             env = RCRSEnv(
                 args.workspace,
@@ -140,13 +197,32 @@ def main():
                 transport_refuge=case["refuge"],
                 shared_road_state=args.shared_road_state,
             )
+            record = {
+                "map": config["map"],
+                "case_id": config["case_id"],
+                "split": config["split"],
+                "seed": case["seed"],
+                "policy": policy,
+            }
             try:
                 result = episode(env, case, graph, centers, policy)
-                log.write(json.dumps(result) + "\n")
-                log.flush()
+                write_json_line(log, result)
+                record.update(status="completed", **summarize(result, case["refuge"], env.warmup))
                 print(policy, result["run"], result["trace"][-1], flush=True)
+            except (Exception, KeyboardInterrupt) as error:
+                record.update(
+                    status="interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
+                    error_type=type(error).__name__,
+                    error=str(error),
+                )
+                raise
             finally:
-                env.close()
+                if path := getattr(env, "episode", None):
+                    record.update(run=path.name, episode_dir=str(path))
+                try:
+                    write_json_line(trials, record)
+                finally:
+                    env.close()
 
 
 if __name__ == "__main__":
