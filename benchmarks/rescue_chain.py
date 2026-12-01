@@ -12,17 +12,8 @@ from run_records import file_sha256, source_version, trial_record, write_json_li
 
 from rcrs_marl.environment import RCRSEnv
 from rcrs_marl.simulation.map_geometry import read_map_geometry
-from rcrs_marl.simulation.rescue_log import police_activity
+from rcrs_marl.simulation.rescue_log import read_chain_tick
 from rcrs_marl.simulation.scenario import write_rescue_chain_scenario
-
-
-def states(env):
-    return {
-        int(fields[1]): list(map(int, fields[2:]))
-        for line in env.stdout.read_text().splitlines()
-        if line.startswith("RCRS_CHAIN ")
-        for fields in [line.split()]
-    }
 
 
 def rescue_targets(decision, policy):
@@ -105,22 +96,45 @@ def episode(env, case, graph, centers, policy, *, selector=None):
     indices = {road: index for index, road in enumerate(env.road_ids)}
     trace = []
     tick = env.warmup
-    world = states(env)[tick]
-    if world[4] <= 0:
-        raise RuntimeError("the rescue chain requires a buried civilian after warmup")
-    while env.agents:
+    with env.stdout.open() as stream:
+        world, costs = read_chain_tick(stream, tick)
+        if world[4] <= 0:
+            raise RuntimeError("the rescue chain requires a buried civilian after warmup")
+        while env.agents:
+            fire, ambulance_id, ambulance, civilian, buried, hp = world
+            decision = rescue_decision(env, case, graph, centers, world, costs, tick)
+            if selector is None:
+                targets, priorities = rescue_targets(decision, policy)
+            else:
+                targets = selector(decision)
+                priorities = decision["ingress"]
+            if targets.keys() != set(env.agents) or any(
+                road is not None and road not in decision["candidates"] for road in targets.values()
+            ):
+                raise ValueError("illegal rescue assignment")
+            trace.append(
+                {
+                    "timestep": tick,
+                    "fire": fire,
+                    "ambulance": ambulance,
+                    "ambulance_id": ambulance_id,
+                    "civilian": civilian,
+                    "buried": buried,
+                    "hp": hp,
+                    "targets": targets,
+                    "priorities": priorities,
+                    "origin_cost": costs[case["fire"]],
+                }
+            )
+            _, _, _, _, info = env.step(
+                {
+                    agent: indices[road] if road is not None else len(indices)
+                    for agent, road in targets.items()
+                }
+            )
+            tick = info["police_0"]["timestep"]
+            world, costs = read_chain_tick(stream, tick)
         fire, ambulance_id, ambulance, civilian, buried, hp = world
-        costs, _ = police_activity(env, tick)
-        decision = rescue_decision(env, case, graph, centers, world, costs, tick)
-        if selector is None:
-            targets, priorities = rescue_targets(decision, policy)
-        else:
-            targets = selector(decision)
-            priorities = decision["ingress"]
-        if targets.keys() != set(env.agents) or any(
-            road is not None and road not in decision["candidates"] for road in targets.values()
-        ):
-            raise ValueError("illegal rescue assignment")
         trace.append(
             {
                 "timestep": tick,
@@ -130,31 +144,8 @@ def episode(env, case, graph, centers, policy, *, selector=None):
                 "civilian": civilian,
                 "buried": buried,
                 "hp": hp,
-                "targets": targets,
-                "priorities": priorities,
-                "origin_cost": costs[case["fire"]],
             }
         )
-        _, _, _, _, info = env.step(
-            {
-                agent: indices[road] if road is not None else len(indices)
-                for agent, road in targets.items()
-            }
-        )
-        tick = info["police_0"]["timestep"]
-        world = states(env)[tick]
-    fire, ambulance_id, ambulance, civilian, buried, hp = world
-    trace.append(
-        {
-            "timestep": tick,
-            "fire": fire,
-            "ambulance": ambulance,
-            "ambulance_id": ambulance_id,
-            "civilian": civilian,
-            "buried": buried,
-            "hp": hp,
-        }
-    )
     return {"policy": policy, "run": env.episode.name, "trace": trace}
 
 

@@ -24,3 +24,23 @@ def police_activity(env, tick):
             for agent, kind, details in records
         ],
     )
+
+
+def read_chain_tick(stream, tick):
+    """Read one rescue snapshot from a viewer stream positioned before the tick."""
+    world = costs = None
+    tick_text = str(tick)
+    for line in stream:
+        fields = line.split(maxsplit=2)
+        if len(fields) != 3 or fields[1] != tick_text:
+            continue
+        kind, _, payload = fields
+        if kind == "RCRS_REPAIR":
+            costs = dict(tuple(map(int, entry.split(":"))) for entry in payload.strip().split(","))
+        elif kind == "RCRS_CHAIN":
+            world = list(map(int, payload.split()))
+        elif kind == "RCRS_STATE":
+            if world is None or costs is None:
+                break
+            return world, costs
+    raise RuntimeError(f"missing rescue chain telemetry at {tick}")
