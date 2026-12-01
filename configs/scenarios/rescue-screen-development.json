@@ -1,0 +1,67 @@
+[
+  {
+    "seed": 1028,
+    "police": [
+      279,
+      899
+    ],
+    "fire": 266,
+    "ambulance": 266,
+    "civilian": 959,
+    "refuge": 960,
+    "map": "test",
+    "id": "test-civilian959-1028"
+  },
+  {
+    "civilian": 187008,
+    "police": [
+      193502,
+      187133
+    ],
+    "fire": 193503,
+    "ambulance": 193503,
+    "refuge": 187155,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-civilian187008-1023"
+  },
+  {
+    "civilian": 187008,
+    "police": [
+      193502,
+      187133
+    ],
+    "fire": 193503,
+    "ambulance": 193503,
+    "refuge": 187155,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-civilian187008-1024"
+  },
+  {
+    "civilian": 193337,
+    "police": [
+      193353,
+      189298
+    ],
+    "fire": 193248,
+    "ambulance": 193248,
+    "refuge": 193233,
+    "map": "sakae",
+    "seed": 1023,
+    "id": "sakae-civilian193337-1023"
+  },
+  {
+    "civilian": 193337,
+    "police": [
+      193353,
+      189298
+    ],
+    "fire": 193248,
+    "ambulance": 193248,
+    "refuge": 193233,
+    "map": "sakae",
+    "seed": 1024,
+    "id": "sakae-civilian193337-1024"
+  }
+]

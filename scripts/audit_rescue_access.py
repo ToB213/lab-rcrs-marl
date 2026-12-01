@@ -40,6 +40,8 @@ def initial_state(log, tick):
 
 
 def find_route(graph, centers, source, target, *, roads=None, costs=None, excluded=None):
+    if source not in centers or target not in centers:
+        return None
     priority = (0, 0, 0.0)
     distances = {source: priority}
     previous = {source: None}

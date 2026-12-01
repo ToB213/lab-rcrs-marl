@@ -12,7 +12,7 @@ from run_records import file_sha256, source_version, trial_record, write_json_li
 from rcrs_marl.environment import RCRSEnv
 from rcrs_marl.simulation.map_geometry import read_map_geometry
 from rcrs_marl.simulation.rescue_log import police_activity
-from rcrs_marl.simulation.scenario import write_scenario
+from rcrs_marl.simulation.scenario import write_rescue_chain_scenario
 
 
 def states(env):
@@ -126,17 +126,7 @@ def main():
     case = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
-    write_scenario(
-        map_file,
-        args.output,
-        {
-            "civilian": [case["civilian"]],
-            "ambulanceteam": [case["ambulance"]],
-            "firebrigade": [case["fire"]],
-            "policeforce": case["police"],
-            "refuge": [case["refuge"]],
-        },
-    )
+    write_rescue_chain_scenario(map_file, args.output, case)
     graph, centers = read_map_geometry(map_file)
     config = {
         "map": args.map,
