@@ -1,0 +1,300 @@
+{
+  "maps": [
+    {
+      "map": "berlin",
+      "map_sha256": "9b29349fd325498d7b3a230a7a6e52c0b7679477dae6a7bd32c7475dc9dbef2e",
+      "road_graph_id_sha256": "83c3fe3dd6990fe63ccf9656d58e1e8385d556b7535a4dfa047d3cc3819ec707",
+      "roads": 3385,
+      "buildings": 1426,
+      "road_extent_m": [
+        2.1605755706052423,
+        1.6173159855284924
+      ],
+      "components": 22,
+      "largest_component_roads": 3364,
+      "buildings_adjacent_to_largest_component": 839,
+      "edges": 3563,
+      "mean_degree": 2.105169867060561,
+      "bridge_fraction": 0.29216952006735897
+    },
+    {
+      "map": "eindhoven",
+      "map_sha256": "62598c442f18ed648b47a9439b26ef2d325d3a9193f4e79fe2f867d4e45364fe",
+      "road_graph_id_sha256": "de4bc1530c25c6ba888a37f241a694be4e62a1ab1f87837cc0dc20170117ca41",
+      "roads": 5172,
+      "buildings": 1308,
+      "road_extent_m": [
+        2.0262266184512967,
+        1.7252360934056994
+      ],
+      "components": 8,
+      "largest_component_roads": 5138,
+      "buildings_adjacent_to_largest_component": 1208,
+      "edges": 5430,
+      "mean_degree": 2.0997679814385153,
+      "bridge_fraction": 0.343646408839779
+    },
+    {
+      "map": "istanbul",
+      "map_sha256": "d75d8b6a993f0f77afe3a2f353d1e1e7807a746fd16af1f1fcceebd8e8e09030",
+      "road_graph_id_sha256": "36d1279854fccccd42c34d2b74ec0c4bafdba1107fdb302f52128a31a82789fb",
+      "roads": 3337,
+      "buildings": 1244,
+      "road_extent_m": [
+        1.2825768289838273,
+        0.9540408113683608
+      ],
+      "components": 13,
+      "largest_component_roads": 3290,
+      "buildings_adjacent_to_largest_component": 1108,
+      "edges": 3433,
+      "mean_degree": 2.0575367096194186,
+      "bridge_fraction": 0.43110981648703756
+    },
+    {
+      "map": "joao",
+      "map_sha256": "7bac5a77709182800904cf40492ebb7f89fe934275d38c5ba6fc3c657aec1560",
+      "road_graph_id_sha256": "159603af1d00bba1f36a2bb129a6f8fc1995bf0dfa7bd45c2ebe0989d99437ad",
+      "roads": 3467,
+      "buildings": 879,
+      "road_extent_m": [
+        1.6213048890258128,
+        1.4194329999950777
+      ],
+      "components": 13,
+      "largest_component_roads": 3455,
+      "buildings_adjacent_to_largest_component": 862,
+      "edges": 3622,
+      "mean_degree": 2.089414479376983,
+      "bridge_fraction": 0.24765323025952513
+    },
+    {
+      "map": "kobe",
+      "map_sha256": "b75c7d4124e0733045df39ed2a7e500ad32bfb2ff70d69d05d862e39176d5ee9",
+      "road_graph_id_sha256": "dadc0d51fff085041a3f6a7b50dd30ed604c3adb79d9ed51a8e9dcd21338aa05",
+      "roads": 1602,
+      "buildings": 757,
+      "road_extent_m": [
+        0.4378385979243945,
+        0.3518675862222006
+      ],
+      "components": 18,
+      "largest_component_roads": 1585,
+      "buildings_adjacent_to_largest_component": 735,
+      "edges": 2053,
+      "mean_degree": 2.5630461922596752,
+      "bridge_fraction": 0.20944958597174865
+    },
+    {
+      "map": "montreal",
+      "map_sha256": "7c27082eb02423f94a5ddaca89713a8555791fb0b53b9150821c2714e6b65c37",
+      "road_graph_id_sha256": "38c937a9d02e93f9f3f4cca9c2de94742b540a50643eb94406a3812fb4300ff9",
+      "roads": 3059,
+      "buildings": 927,
+      "road_extent_m": [
+        2.3088236666809547,
+        1.5365076666936286
+      ],
+      "components": 21,
+      "largest_component_roads": 3038,
+      "buildings_adjacent_to_largest_component": 905,
+      "edges": 3253,
+      "mean_degree": 2.1268388362209873,
+      "bridge_fraction": 0.3768828773439902
+    },
+    {
+      "map": "ny",
+      "map_sha256": "b310ca02907c0c8b333a24b624a13db75662d3b04d67ec84270a2957536a4338",
+      "road_graph_id_sha256": "d847c464989c9b098e6d2dbe0a9f099d2d143fd2ca1d9186e803a4edd8561a1c",
+      "roads": 7739,
+      "buildings": 2900,
+      "road_extent_m": [
+        1.9029557771854935,
+        1.4907660328832826
+      ],
+      "components": 55,
+      "largest_component_roads": 7685,
+      "buildings_adjacent_to_largest_component": 2672,
+      "edges": 7749,
+      "mean_degree": 2.002584313218762,
+      "bridge_fraction": 0.37101561491805396
+    },
+    {
+      "map": "paris",
+      "map_sha256": "cfcc3317561f8b2be70b5d55f00cb1ca753ac53049e7c7fd656f4be95120cf92",
+      "road_graph_id_sha256": "23e788c414ed3e5e286b9c8043d34007ca208cbe5428af2a2a1c066f54b4da25",
+      "roads": 3025,
+      "buildings": 1618,
+      "road_extent_m": [
+        0.9348348689408601,
+        0.9571442192678498
+      ],
+      "components": 5,
+      "largest_component_roads": 3021,
+      "buildings_adjacent_to_largest_component": 986,
+      "edges": 3133,
+      "mean_degree": 2.071404958677686,
+      "bridge_fraction": 0.36163421640600063
+    },
+    {
+      "map": "sakae",
+      "map_sha256": "7b94b496c443ecc3d6de7669de9fd151c08e88e840424d8b3ec1cccbc569ea3a",
+      "road_graph_id_sha256": "479dc80ec157a623ea518efc774087541a3a6733f93f1498fa4155f04e6f9474",
+      "roads": 1182,
+      "buildings": 626,
+      "road_extent_m": [
+        1.1824279569893366,
+        1.2760682478646843
+      ],
+      "components": 1,
+      "largest_component_roads": 1182,
+      "buildings_adjacent_to_largest_component": 626,
+      "edges": 1312,
+      "mean_degree": 2.2199661590524533,
+      "bridge_fraction": 0.520579268292683
+    },
+    {
+      "map": "sf",
+      "map_sha256": "f838e4a042f2f9e39eba6ceb7ee8d2cf0fdbaeb7c8a79f2e97f3206ddf4ddcc6",
+      "road_graph_id_sha256": "9f6acd01af4f45f0c6caeee3bc9609a894b010ae18b9b0d84e26b2133fe0f8cf",
+      "roads": 2720,
+      "buildings": 815,
+      "road_extent_m": [
+        0.9530862486475686,
+        0.9868627601750246
+      ],
+      "components": 1,
+      "largest_component_roads": 2720,
+      "buildings_adjacent_to_largest_component": 815,
+      "edges": 2808,
+      "mean_degree": 2.0647058823529414,
+      "bridge_fraction": 0.3475783475783476
+    },
+    {
+      "map": "test",
+      "map_sha256": "8d0851611029c2d5049a3d606031c4aa5e833115d0a826d576289a93a6979331",
+      "road_graph_id_sha256": "a321d55bb2096f47b8dc96c399131e5cd340ce70550b0f82bf9cd8b45422d293",
+      "roads": 58,
+      "buildings": 37,
+      "road_extent_m": [
+        0.10674850050065877,
+        0.10664398637282527
+      ],
+      "components": 1,
+      "largest_component_roads": 58,
+      "buildings_adjacent_to_largest_component": 36,
+      "edges": 61,
+      "mean_degree": 2.103448275862069,
+      "bridge_fraction": 0.4918032786885246
+    },
+    {
+      "map": "vc",
+      "map_sha256": "b1d96ac84228344aabb0318fa0f71920739ee93fe538e830625852b5920a70f0",
+      "road_graph_id_sha256": "0ff2669f867872705aa5418128fcefa706100dd6ff66eb6e87644abc32c46139",
+      "roads": 1954,
+      "buildings": 1263,
+      "road_extent_m": [
+        0.4166385420299961,
+        0.4234308701045543
+      ],
+      "components": 2,
+      "largest_component_roads": 1953,
+      "buildings_adjacent_to_largest_component": 1261,
+      "edges": 2607,
+      "mean_degree": 2.668372569089048,
+      "bridge_fraction": 0.21288837744533948
+    }
+  ],
+  "comparable_pairs": [
+    {
+      "maps": [
+        "paris",
+        "sf"
+      ],
+      "road_count_ratio": 1.1121,
+      "extent_ratio": 1.0254,
+      "screening_distance": 0.0144
+    },
+    {
+      "maps": [
+        "berlin",
+        "joao"
+      ],
+      "road_count_ratio": 1.0242,
+      "extent_ratio": 1.2524,
+      "screening_distance": 0.0452
+    },
+    {
+      "maps": [
+        "kobe",
+        "vc"
+      ],
+      "road_count_ratio": 1.2197,
+      "extent_ratio": 1.0576,
+      "screening_distance": 0.0528
+    },
+    {
+      "maps": [
+        "eindhoven",
+        "ny"
+      ],
+      "road_count_ratio": 1.4963,
+      "extent_ratio": 1.1009,
+      "screening_distance": 0.0558
+    },
+    {
+      "maps": [
+        "istanbul",
+        "paris"
+      ],
+      "road_count_ratio": 1.1031,
+      "extent_ratio": 1.1948,
+      "screening_distance": 0.0698
+    },
+    {
+      "maps": [
+        "istanbul",
+        "sf"
+      ],
+      "road_count_ratio": 1.2268,
+      "extent_ratio": 1.1651,
+      "screening_distance": 0.0836
+    },
+    {
+      "maps": [
+        "berlin",
+        "montreal"
+      ],
+      "road_count_ratio": 1.1066,
+      "extent_ratio": 1.0276,
+      "screening_distance": 0.0854
+    },
+    {
+      "maps": [
+        "eindhoven",
+        "joao"
+      ],
+      "road_count_ratio": 1.4918,
+      "extent_ratio": 1.235,
+      "screening_distance": 0.0961
+    },
+    {
+      "maps": [
+        "joao",
+        "montreal"
+      ],
+      "road_count_ratio": 1.1334,
+      "extent_ratio": 1.287,
+      "screening_distance": 0.1306
+    },
+    {
+      "maps": [
+        "istanbul",
+        "joao"
+      ],
+      "road_count_ratio": 1.039,
+      "extent_ratio": 1.3481,
+      "screening_distance": 0.1841
+    }
+  ]
+}
