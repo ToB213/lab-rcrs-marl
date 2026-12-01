@@ -8,6 +8,8 @@ RoboCup Rescue Simulationで土木隊の意思決定を学習するための基�
 
 検証中に見つかったADF側の不具合と性能課題は [ADFの調査記録](docs/ADF_ISSUES.md) にまとめています。
 
+Codexで作業を再開するには [作業指針](AGENTS.md) と [現在地](docs/PROJECT_STATUS.md) を参照してください。
+
 ## 環境の準備
 
 `nix develop` を実行します。以下のコマンドはリポジトリのルートから実行してください。Java側とADF側は専用作業領域に構築します。
