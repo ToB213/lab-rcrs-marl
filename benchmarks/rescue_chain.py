@@ -6,12 +6,12 @@ import math
 import os
 from pathlib import Path
 
-from cross_map import centroids
-from rescue_coordination import adjacency, police_activity
 from rescue_route import assign_route, route_blockers
 from run_records import file_sha256, source_version, trial_record, write_json_line, write_resolved
 
 from rcrs_marl.environment import RCRSEnv
+from rcrs_marl.simulation.map_geometry import read_map_geometry
+from rcrs_marl.simulation.rescue_log import police_activity
 from rcrs_marl.simulation.scenario import write_scenario
 
 
@@ -137,7 +137,7 @@ def main():
             "refuge": [case["refuge"]],
         },
     )
-    graph, centers = adjacency(map_file), centroids(map_file)
+    graph, centers = read_map_geometry(map_file)
     config = {
         "map": args.map,
         "case_id": case.get("id", args.manifest.stem),

@@ -7,14 +7,14 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from cross_map import centroids
-from rescue_coordination import adjacency, police_activity, rescue_state
+from rescue_cases import scenarios
 from rescue_route import route_blockers
-from rescue_suite import scenarios
 from run_records import file_sha256, source_version, trial_record, write_resolved
 from torch import nn
 
 from rcrs_marl.learning.mappo import MAPPO, Transition, update
+from rcrs_marl.simulation.map_geometry import read_map_geometry
+from rcrs_marl.simulation.rescue_log import police_activity, rescue_state
 
 FEATURES = 9
 
@@ -159,7 +159,7 @@ def main():
     torch.manual_seed(args.seed)
     cases = list(scenarios(args.workspace, args.manifest, args.output, args.steps))
     map_file = args.workspace / "server/maps/test/map/map.gml"
-    graph, centers = adjacency(map_file), centroids(map_file)
+    graph, centers = read_map_geometry(map_file)
     write_resolved(
         args.output,
         {

@@ -4,38 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
-from cross_map import centroids
-from rescue_coordination import adjacency, run
+from rescue_cases import scenarios
+from rescue_coordination import run
 
-from rcrs_marl.environment import RCRSEnv
-from rcrs_marl.simulation.scenario import write_scenario
-
-
-def scenarios(workspace, manifest, output, steps, *, map_name="test", action_timeout=3):
-    entries = json.loads(manifest.read_text())
-    if len({row["id"] for row in entries}) != len(entries):
-        raise ValueError("duplicate case IDs")
-    for row in entries:
-        path = output / "scenarios" / row["id"]
-        path.mkdir(parents=True, exist_ok=True)
-        write_scenario(
-            workspace / "server/maps" / map_name / "map/map.gml",
-            path,
-            {
-                "civilian": [row["civilian"]],
-                "ambulanceteam": [row["ambulance"]],
-                "policeforce": row["police"],
-            },
-        )
-        env = RCRSEnv(
-            workspace,
-            steps=steps,
-            learning=True,
-            map_dir=path,
-            action_timeout=action_timeout,
-            ambulance_target=row["civilian"],
-        )
-        yield row, env
+from rcrs_marl.simulation.map_geometry import read_map_geometry
 
 
 def main():
@@ -56,7 +28,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     map_file = args.workspace / "server/maps" / args.map / "map/map.gml"
-    graph, centers = adjacency(map_file), centroids(map_file)
+    graph, centers = read_map_geometry(map_file)
     with (args.output / "baselines.jsonl").open("w") as log:
         for row, env in scenarios(
             args.workspace,

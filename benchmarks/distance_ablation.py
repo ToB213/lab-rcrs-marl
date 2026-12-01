@@ -6,11 +6,12 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
-from cross_map import centroids, evaluate
+from cross_map import evaluate
 
 from rcrs_marl.environment import RCRSEnv
 from rcrs_marl.learning.mappo import MAPPO, rollout, update
 from rcrs_marl.learning.road_task import RewardWeights
+from rcrs_marl.simulation.map_geometry import centroids
 
 
 def run(args):

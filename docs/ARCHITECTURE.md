@@ -58,12 +58,14 @@ Actorは道路候補を共通のネットワークで採点し、2体でパラ�
 | 場所 | 責務 |
 |---|---|
 | `src/rcrs_marl/simulation/` | PettingZoo環境のライフサイクル、エピソードごとの同期と観測取得、ADFのタスク受け渡し |
+| `src/rcrs_marl/simulation/map_geometry.py`、`rescue_log.py` | RCRS地図の重心・隣接関係と、ビューアの救急到達・土木活動ログの読み取り |
 | `src/rcrs_marl/learning/road_task.py` | 道路タスクの特徴量、行動マスク、報酬 |
 | `src/rcrs_marl/learning/mappo.py` | Actor・Critic、ロールアウト、GAEとPPO更新 |
 | `src/rcrs_marl/learning/experiment.py` | 学習・評価の実行、チェックポイントと指標の保存 |
 | `integrations/rcrs-java/` | RCRSに組み込む行動コレクターと全体状態ビューア |
 | `scripts/` | 固定版RCRSとADFの専用作業領域の準備 |
-| `benchmarks/`、`tests/` | 実機での環境・障害検証と、特徴量・マスク・報酬の単体テスト |
+| `benchmarks/` | 三職種の搬送比較、旧来の救急到達パイロット、環境・障害検証のCLI |
+| `tests/` | 特徴量、マスク、報酬、経路割当の単体テスト |
 | `docs/investigation/`、`docs/reports/` | 今後の調査根拠、設計判断、実験結果と再現手順 |
 | `docs/archive/` | 基盤整理までの技術調査・予備実験と記録 |
 | `reference/` | 外部資料の目録とローカル保管場所。読み取り専用 |

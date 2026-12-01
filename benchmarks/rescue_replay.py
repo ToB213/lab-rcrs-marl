@@ -7,11 +7,11 @@ from functools import partial
 from pathlib import Path
 
 import torch
-from cross_map import centroids
-from rescue_coordination import adjacency
+from rescue_cases import scenarios
 from rescue_learning import RescueMAPPO, episode
-from rescue_suite import scenarios
 from run_records import file_sha256, source_version, trial_record, write_resolved
+
+from rcrs_marl.simulation.map_geometry import read_map_geometry
 
 
 def distinct_roads(logits, mask):
@@ -64,7 +64,7 @@ def main():
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(checkpoint["model"])
     map_file = args.workspace / "server/maps/test/map/map.gml"
-    graph, centers = adjacency(map_file), centroids(map_file)
+    graph, centers = read_map_geometry(map_file)
     write_resolved(
         args.output,
         {

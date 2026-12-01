@@ -3,31 +3,17 @@
 import argparse
 import json
 import math
-import re
 from collections import deque
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
-from cross_map import GML, RCR, centroids
 from rescue_route import assign_route, route_blockers
 
 from rcrs_marl.environment import RCRSEnv
+from rcrs_marl.simulation.map_geometry import read_map_geometry
+from rcrs_marl.simulation.rescue_log import police_activity, rescue_state
 
 TARGET = 940
 PRIORITY = (912, 256)
-
-
-def adjacency(path):
-    graph = {}
-    for entity in ET.parse(path).getroot().iter():
-        if entity.tag not in (RCR + "road", RCR + "building"):
-            continue
-        graph[int(entity.attrib[GML + "id"])] = {
-            int(edge.attrib[RCR + "neighbour"])
-            for edge in entity.iter(GML + "directedEdge")
-            if RCR + "neighbour" in edge.attrib
-        }
-    return graph
 
 
 def reachable(graph, source, target, roads):
@@ -42,29 +28,6 @@ def reachable(graph, source, target, roads):
                 seen.add(dest)
                 frontier.append(dest)
     return False
-
-
-def rescue_state(env, tick):
-    matches = re.findall(r"^RCRS_RESCUE (\d+) (\S+) (\S+)$", env.stdout.read_text(), re.MULTILINE)
-    for time, ambulance, civilian in reversed(matches):
-        if int(time) == tick:
-            return int(ambulance.split(":")[1]), int(civilian.split(":")[1])
-    raise RuntimeError(f"missing rescue state at {tick}")
-
-
-def police_activity(env, tick):
-    output = env.stdout.read_text()
-    costs = re.search(rf"^RCRS_REPAIR {tick} (\S+)$", output, re.MULTILINE)
-    if costs is None:
-        raise RuntimeError(f"missing road repair costs at {tick}")
-    records = re.findall(rf"^RCRS_POLICE_COMMAND {tick} (\d+) (\S+) (.*)$", output, re.MULTILINE)
-    return (
-        {int(key): int(value) for key, value in (item.split(":") for item in costs[1].split(","))},
-        [
-            {"agent": int(agent), "kind": kind, "details": details}
-            for agent, kind, details in records
-        ],
-    )
 
 
 def choose_fixed(env, policy, centers, assignments, index, before, open_tasks):
@@ -214,8 +177,7 @@ def main():
     )
     args = parser.parse_args()
     map_file = args.map_dir / "map.gml"
-    graph = adjacency(map_file)
-    centers = centroids(map_file)
+    graph, centers = read_map_geometry(map_file)
     env = RCRSEnv(
         args.workspace,
         steps=args.steps,
