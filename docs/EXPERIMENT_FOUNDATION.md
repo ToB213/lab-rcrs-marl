@@ -54,3 +54,18 @@ NixのPython 3.13.18で、`uv run --locked --with mlflow-skinny --with sqlalchem
 三職種ベンチマーク、救急到達の試験学習、チェックポイントの再評価で `resolved.json` と `trials.jsonl` を共通に保存する。従来の時刻別ログ・学習指標の形式は維持する。MLflowには実行ディレクトリを親、各シミュレータ試行を子として登録する。試行状態は `rcrs_status`、エピソードIDは `rcrs_episode_id`。失敗した試行にも対応するローカル生ログの場所を記録する。コピーする成果物にはハッシュを付け、同じファイル一式の再取込では既存の完了済み登録を返す。
 
 標準地図とSakaeの短い試行、失敗試行、試験学習1ラウンドと再読込試行をローカルSQLiteに登録し、試行状態・生ログの所在とチェックポイントを照合した。独立した再評価でも既存チェックポイントを指定して共通記録を生成した。全地図学習と研究用の本比較は未実施。[取込コマンド](../README.md#mlflowへの取込)
+
+### 三職種のMAPPOパイロット
+
+手書き方策とMAPPOは `benchmarks/rescue_chain.py` の同じ観測取得と道路IDから行動番号への変換を使う。MAPPOは既知の閉塞道路と待機から選択する。道路特徴には修復コスト、各隊と救助工程の始点・終点からの距離、進入・搬送経路上の候補、埋没度、残り時間を使う。比較する場合、手書き側も `--shared-road-state` を付ける。
+
+```sh
+nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_chain_learning.py \
+  "$runtime" configs/scenarios/rescue-chain-development.json "$train_output" \
+  --steps 12 --train-rounds 2
+nix develop -c uv run --locked --python 3.13 python benchmarks/rescue_chain_learning.py \
+  "$runtime" configs/scenarios/rescue-chain-sakae-refuge-187521.json "$replay_output" \
+  --map sakae --steps 12 --checkpoint "$train_output/rescue-chain-model.pt"
+```
+
+基本報酬は生存降車で一度だけ +1。死亡と制御期限では0、初回の終端で学習軌跡を止める。評価用のシミュレーションは設定した制御期限まで記録する。パイロットは一回の更新につき同じ地図の1試行を使用する。MAPPOの学習量や割引率を含む本実験の設定は未確定。

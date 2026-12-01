@@ -24,42 +24,84 @@ def states(env):
     }
 
 
-def episode(env, case, graph, centers, policy):
+def rescue_targets(decision, policy):
+    agents = decision["agents"]
+    positions = decision["positions"]
+    if policy == "wait" or decision["finished"]:
+        return dict.fromkeys(agents), []
+    priorities = decision["ingress"]
+    if policy == "lookahead" and len(priorities) < 2:
+        priorities = list(dict.fromkeys([*priorities, *decision["transport"]]))
+    centers = decision["centers"]
+    if policy == "nearest":
+        targets = {
+            agent: min(
+                decision["candidates"],
+                key=lambda road: (math.dist(centers[road], centers[position]), road),
+                default=None,
+            )
+            for agent, position in zip(agents, positions, strict=True)
+        }
+    else:
+        targets = assign_route(agents, positions, priorities, centers, coordinated=True)
+    return targets, priorities
+
+
+def rescue_decision(env, case, graph, centers, world, costs, tick):
+    fire, ambulance_id, ambulance, civilian, buried, hp = world
+    observations = env.state()
+    roads = dict(zip(env.road_ids, observations[2:].tolist(), strict=True))
+    finished = civilian == case["refuge"]
+    carrying = civilian == ambulance_id
+    source, target = (
+        (ambulance, case["refuge"])
+        if carrying
+        else (fire if buried else ambulance, case["civilian"])
+    )
+    ingress = route_blockers(graph, centers, roads, costs, source, target) if not finished else []
+    transport = []
+    if not (carrying or finished):
+        transport = route_blockers(graph, centers, roads, costs, case["civilian"], case["refuge"])
+    return {
+        "agents": tuple(env.agents),
+        "positions": tuple(observations[:2]),
+        "roads": env.road_ids,
+        "candidates": [road for road, count in roads.items() if count > 0 and not finished],
+        "centers": centers,
+        "costs": costs,
+        "source": source,
+        "target": target,
+        "finished": finished,
+        "carrying": carrying,
+        "buried": buried,
+        "hp": hp,
+        "time_left": (env.steps - (tick - env.warmup)) / env.steps,
+        "ingress": ingress,
+        "transport": transport,
+    }
+
+
+def episode(env, case, graph, centers, policy, *, selector=None):
     env.reset(seed=case["seed"])
     indices = {road: index for index, road in enumerate(env.road_ids)}
     trace = []
     tick = env.warmup
-    if states(env)[tick][4] <= 0:
+    world = states(env)[tick]
+    if world[4] <= 0:
         raise RuntimeError("the rescue chain requires a buried civilian after warmup")
     while env.agents:
-        fire, ambulance_id, ambulance, civilian, buried, hp = states(env)[tick]
+        fire, ambulance_id, ambulance, civilian, buried, hp = world
         costs, _ = police_activity(env, tick)
-        observations = env.state()
-        roads = dict(zip(env.road_ids, observations[2:].tolist(), strict=True))
-        if civilian == case["refuge"] or policy == "wait":
-            priorities = []
+        decision = rescue_decision(env, case, graph, centers, world, costs, tick)
+        if selector is None:
+            targets, priorities = rescue_targets(decision, policy)
         else:
-            source, target = (
-                (ambulance, case["refuge"])
-                if civilian == ambulance_id
-                else (fire if buried else ambulance, case["civilian"])
-            )
-            priorities = route_blockers(graph, centers, roads, costs, source, target)
-            if policy == "lookahead" and civilian != ambulance_id and len(priorities) < 2:
-                transport = route_blockers(
-                    graph, centers, roads, costs, case["civilian"], case["refuge"]
-                )
-                priorities = list(dict.fromkeys([*priorities, *transport]))
-        targets = assign_route(env.agents, observations[:2], priorities, centers, coordinated=True)
-        if policy == "nearest" and civilian != case["refuge"]:
-            targets = {
-                agent: min(
-                    (road for road in roads if roads[road] > 0),
-                    key=lambda road: (math.dist(centers[road], centers[observations[i]]), road),
-                    default=None,
-                )
-                for i, agent in enumerate(env.agents)
-            }
+            targets = selector(decision)
+            priorities = decision["ingress"]
+        if targets.keys() != set(env.agents) or any(
+            road is not None and road not in decision["candidates"] for road in targets.values()
+        ):
+            raise ValueError("illegal rescue assignment")
         trace.append(
             {
                 "timestep": tick,
@@ -81,7 +123,8 @@ def episode(env, case, graph, centers, policy):
             }
         )
         tick = info["police_0"]["timestep"]
-    fire, ambulance_id, ambulance, civilian, buried, hp = states(env)[tick]
+        world = states(env)[tick]
+    fire, ambulance_id, ambulance, civilian, buried, hp = world
     trace.append(
         {
             "timestep": tick,
