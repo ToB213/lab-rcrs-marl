@@ -20,4 +20,4 @@
 - ADFの探索先は直線距離、行動期限は3秒。評価20試行の正常終了ログを確認。Ruffと単体テスト4件が成功。
 - 学習シード2つ、各48制御ステップの小規模比較。一般的な距離特徴量の効果や性能差の再現性は判断できない。以前のモデルを使った結果は [Phase 4の報告](2026-11-30-phase-4-cross-map.md) を参照。
 
-再現コマンドは [README](../../README.md) を参照。 [全試行の指標](artifacts/distance-ablation.jsonl) ／ [モデルのSHA-256](artifacts/distance-ablation-checkpoints.json)
+再現コマンドは [README](../../../README.md) を参照。 [全試行の指標](artifacts/distance-ablation.jsonl) ／ [モデルのSHA-256](artifacts/distance-ablation-checkpoints.json)

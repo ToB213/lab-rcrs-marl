@@ -25,4 +25,4 @@
 
 標準テスト地図1枚、初期配置3種、5ケースで各1試行。準備運転3ステップと制御30ステップで全15試行・450制御ステップが正常終了した。未到達は時刻33までに到達なしを表し、集計から落としていない。地図と政策への一般化は未検証。Ruffと単体テスト7件に合格した。
 
-[READMEの手順](../../README.md) でケースごとのシナリオとseedを指定し、`--steps 30 --policies route-independent route-assigned nearest` で実行する。[全時刻の割当・修復コスト・コマンド・到達ログ](artifacts/rescue-route-baselines.jsonl)
+[READMEの手順](../../../README.md) でケースごとのシナリオとseedを指定し、`--steps 30 --policies route-independent route-assigned nearest` で実行する。[全時刻の割当・修復コスト・コマンド・到達ログ](artifacts/rescue-route-baselines.jsonl)

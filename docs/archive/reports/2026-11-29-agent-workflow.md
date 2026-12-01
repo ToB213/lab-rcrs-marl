@@ -11,7 +11,7 @@ reference/README.mdにサンプルの生成コマンドをユーザー申告と�
 ## 変更対象
 
 - AGENTS.md
-- docs/investigation/README.md
+- docs/archive/investigation/README.md
 - reference/README.md
 - .gitignore
 - 本報告書

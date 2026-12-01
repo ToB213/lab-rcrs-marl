@@ -73,4 +73,4 @@ uvx --from git+https://github.com/adf-python/adf-core-python.git adf-core-python
 
 ## 取り扱い
 
-既存資料・参照リポジトリは読み取り専用とし、実行時依存にしない。調査結果、ログ、設計判断は [docs/investigation/](../docs/investigation/README.md) に記録する。参照コードを採用・転用する際は、取得版のライセンスと依存関係を別途確認する。
+既存資料・参照リポジトリは読み取り専用とし、実行時依存にしない。調査結果、ログ、設計判断は [技術調査のアーカイブ](../docs/archive/investigation/README.md) に記録する。参照コードを採用・転用する際は、取得版のライセンスと依存関係を別途確認する。

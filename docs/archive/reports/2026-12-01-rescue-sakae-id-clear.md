@@ -13,6 +13,6 @@ ID指定は両隊ともカーネルに受理され、啓開シミュレータで
 
 ## 再現
 
-[元の比較の手順](2026-11-30-rescue-sakae-help-distance.md)を使う。ケース定義は遠距離の `sakae-help-far` だけに絞り、`--policies route-assigned` で実行する。対照は既存の試行 `2d33ad004f374a518079701120b65ff7`。介入試行 `3a523ffc0c484677903d5331e27c73ec` では、実行前に作業用ランタイムの `adf/rcrs_marl/simulation/adf_adapter.py` のバックアップを取り、下記の差分を `patch "$adapter" < docs/reports/artifacts/sakae-id-clear-probe.patch` で適用した。差分は時刻123に両隊が期待した座標にいることを検査する。実行後はバックアップを戻す。
+[元の比較の手順](2026-11-30-rescue-sakae-help-distance.md)を使う。ケース定義は遠距離の `sakae-help-far` だけに絞り、`--policies route-assigned` で実行する。対照は既存の試行 `2d33ad004f374a518079701120b65ff7`。介入試行 `3a523ffc0c484677903d5331e27c73ec` では、実行前に作業用ランタイムの `adf/rcrs_marl/simulation/adf_adapter.py` のバックアップを取り、下記の差分を `patch "$adapter" < docs/archive/reports/artifacts/sakae-id-clear-probe.patch` で適用した。差分は時刻123に両隊が期待した座標にいることを検査する。実行後はバックアップを戻す。
 
 `kernel.out` の受理コマンド、`clear.log` の処理ログ、`ZipLogReader#getWorldModel` で取得した時刻122・123の世界状態を照合した。[検証用差分](artifacts/sakae-id-clear-probe.patch) · [比較した世界状態](artifacts/sakae-id-clear-states.txt)

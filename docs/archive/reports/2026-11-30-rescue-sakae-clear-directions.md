@@ -20,7 +20,7 @@
 
 ```sh
 nix develop -c java --class-path "$work_dir/runtime/server/jars/*:$work_dir/runtime/server/lib/*" \
-  docs/reports/artifacts/SakaeClearDirections.java "$assigned_episode"
+  docs/archive/reports/artifacts/SakaeClearDirections.java "$assigned_episode"
 ```
 
 `$assigned_episode` は遠距離の加勢ありのエピソード。次に検証するなら、対象道路187127に限って残存瓦礫へ接近し、啓開して救急隊が経路を取るかを実機で確認する。今回、動作コードと学習設定は変更していない。[照合コード](artifacts/SakaeClearDirections.java) · [隊・瓦礫別の集計](artifacts/rescue-sakae-clear-directions.csv)

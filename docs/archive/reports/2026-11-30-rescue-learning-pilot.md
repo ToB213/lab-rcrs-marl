@@ -1,6 +1,6 @@
 # 救急隊の実到達を報酬にしたMAPPOの試験学習
 
-標準地図上で5ケースを先に固定した。学習用は3、評価専用は2。救急隊の出発地点、市民の位置、土木隊の配置、災害シードを変えた。救急隊の目標はケース内で固定し、経路は知覚に応じて再計画する。[ケース定義](../../configs/scenarios/rescue-learning-cases.json)
+標準地図上で5ケースを先に固定した。学習用は3、評価専用は2。救急隊の出発地点、市民の位置、土木隊の配置、災害シードを変えた。救急隊の目標はケース内で固定し、経路は知覚に応じて再計画する。[ケース定義](../../../configs/scenarios/rescue-learning-cases.json)
 
 ## ルールベースの比較
 
@@ -26,4 +26,4 @@
 
 この試験で確認したのは報酬・更新・保存・評価の接続。評価専用ケースでは全ベースラインも未到達で、30ステップで到達率だけを測ると方策差を判定できない。次の本実験では、固定ケースの記録を残した上で、開発用ケースで観測時間と難度を校正し、評価用は新たに固定する。保存したパイロットを優位性の証拠には使わない。
 
-[READMEの実行手順](../../README.md) ／ [ベースライン記録](artifacts/rescue-learning-baselines.jsonl) ／ [試験学習と評価記録](artifacts/rescue-learning-pilot.jsonl)
+[READMEの実行手順](../../../README.md) ／ [ベースライン記録](artifacts/rescue-learning-baselines.jsonl) ／ [試験学習と評価記録](artifacts/rescue-learning-pilot.jsonl)

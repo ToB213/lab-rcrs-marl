@@ -41,4 +41,4 @@
 
 ### MLflowの最小確認
 
-NixのPython 3.13.18で、`uv run --locked --with mlflow-skinny --with sqlalchemy --with alembic --python 3.13` を使い、MLflow 3.18.0を作業領域のSQLiteに接続した。[Sakaeの300ステップ比較](reports/2026-12-01-rescue-chain-sakae-300.md)から地図、上限、24試行、生存降車4件と集計JSONを登録し、実行IDでパラメータ・指標・成果物名を読み戻せることを確認した。取り込みの試験はローカルで完結した。依存ファイルへの追加とCLI統合は未実施。
+NixのPython 3.13.18で、`uv run --locked --with mlflow-skinny --with sqlalchemy --with alembic --python 3.13` を使い、MLflow 3.18.0を作業領域のSQLiteに接続した。[Sakaeの300ステップ比較](archive/reports/2026-12-01-rescue-chain-sakae-300.md)から地図、上限、24試行、生存降車4件と集計JSONを登録し、実行IDでパラメータ・指標・成果物名を読み戻せることを確認した。取り込みの試験はローカルで完結した。依存ファイルへの追加とCLI統合は未実施。

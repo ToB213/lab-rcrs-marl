@@ -1,6 +1,6 @@
 # Phase 0 — Integration Investigation
 
-仕様の正本は [SPEC.md](../SPEC.md)（v0.1.0 Draft）。本書は第15節Phase 0と第16節の未確定事項を調査単位に分ける。資料の所在・バージョンは [reference/README.md](../../reference/README.md) を参照する。
+仕様の正本は [SPEC.md](../../SPEC.md)（v0.1.0 Draft）。本書は第15節Phase 0と第16節の未確定事項を調査単位に分ける。資料の所在・バージョンは [reference/README.md](../../../reference/README.md) を参照する。
 
 ## 調査項目
 

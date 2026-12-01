@@ -28,7 +28,7 @@
 
 [INV-04](../investigation/INV-04.md) と同様に、固定版サーバーを作業領域でビルドし、生成済みサンプルを `adf/` にコピーして `uv sync --locked --no-dev` を行う。前回の検証差分がないサンプルのコピーに、今回の [road-target.patch](../investigation/artifacts/phase-0-cycle/road-target.patch) を `patch -p1` で適用する。
 
-以下はNix開発シェル内で、サーバー展開ルートから実行する。JavaソースとPythonスクリプトは [検証ファイル](../investigation/artifacts/phase-0-cycle/) にある。
+以下はNix開発シェル内で、サーバー展開ルートから実行する。JavaソースとPythonスクリプトは [検証ファイル](../investigation/artifacts/phase-0-cycle) にある。
 
 ```sh
 mkdir -p viewer-classes

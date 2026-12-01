@@ -21,7 +21,7 @@ Actorは道路候補の共通特徴量を採点し、同じパラメータを土
 
 ## 検証と再現
 
-- [README](../../README.md) の手順で作業環境を用意し、NixのJava 21とPython 3.13、ロック済みPyTorchを使った。学習と評価の両コマンドは終了コード0。独立評価では `--seed 123` を指定した。
+- [README](../../../README.md) の手順で作業環境を用意し、NixのJava 21とPython 3.13、ロック済みPyTorchを使った。学習と評価の両コマンドは終了コード0。独立評価では `--seed 123` を指定した。
 - TensorBoardを再読込し、エピソード報酬8件とActor Loss、Critic Loss、Entropy各4件を確認した。 [学習指標](artifacts/phase-2-training.jsonl)／[評価指標](artifacts/phase-2-evaluation.jsonl)
 - `python -m unittest discover -s tests` の3テスト、Ruffの整形・静的チェック、Phase 1モードの実機1エピソードが成功した。
 - 保存モデル `model.pt` のSHA-256は `a2132bac988fa228098a3aaf5dc024b2e96f9ce212eba5d838024faaad604646`。実装コミットは `6faada1`。

@@ -17,7 +17,7 @@ CPU・メモリは `docker stats` が報告したワーカー各値を各サン�
 
 このMacの短いエピソードでは **2環境を出発点**とする。4環境は制御区間で速いが、初期化込みではほぼ同じ総時間でワーカーメモリは約2倍。8環境はこの条件で総時間が増えた。長いエピソードや別マシンでは改めて測る。
 
-再現コマンドは [README](../../README.md) を参照。 [全計測値](artifacts/phase-3-scaling.jsonl)
+再現コマンドは [README](../../../README.md) を参照。 [全計測値](artifacts/phase-3-scaling.jsonl)
 
 ## CLI検証と判定
 

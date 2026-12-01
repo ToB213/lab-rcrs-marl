@@ -26,7 +26,7 @@
 
 ```sh
 nix develop -c java --class-path "$work_dir/runtime/server/jars/*:$work_dir/runtime/server/lib/*" \
-  docs/reports/artifacts/SakaeClearAudit.java "$assigned_episode" "$split_episode"
+  docs/archive/reports/artifacts/SakaeClearAudit.java "$assigned_episode" "$split_episode"
 ```
 
 既存の試行ログを使って照合した。検証用のソースと行単位の結果を添付する。[照合コード](artifacts/SakaeClearAudit.java) · [交差面積CSV](artifacts/rescue-sakae-clear-overlap.csv)

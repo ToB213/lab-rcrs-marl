@@ -27,7 +27,7 @@ MAPPOと最寄りGreedyはいずれもseed 1025で1道路を啓開。残りは0�
 
 最初の試行ではADFの経路計算が3秒の収集期限を超えた。地図Bでは待機上限を20秒へ変更した後、ランダム方策で予備試験を完走し、同じ設定を全比較に用いた。20秒は実行時間の上限で、シミュレーション内のステップ数や報酬の係数は共通。
 
-NixのJava 21・Python 3.13を使用。Ruffと単体テスト3件に合格。再現コマンドは [README](../../README.md) を参照。 [試行別の指標](artifacts/phase-4-cross-map.jsonl) ／ [入力のSHA-256](artifacts/phase-4-inputs.json)
+NixのJava 21・Python 3.13を使用。Ruffと単体テスト3件に合格。再現コマンドは [README](../../../README.md) を参照。 [試行別の指標](artifacts/phase-4-cross-map.jsonl) ／ [入力のSHA-256](artifacts/phase-4-inputs.json)
 
 ## 直線距離へ戻した構成での再評価
 

@@ -19,4 +19,4 @@ Apple M1、ローカルはmacOSのNix環境、コンテナはDocker Desktopのar
 
 固定ポートによる分離は採用できる。現行のMacで短いエピソードを反復する場合は、毎回コンテナを作る方式の初期化コストが目立つ。コンテナを環境単位で維持し、内部のRCRS＋ADFだけを再起動する方式は次の比較候補。MAPPOのバッチ推論と4・8環境の計測はPhase 3の残作業。
 
-再現は [README](../../README.md) のコンテナ検証手順を参照。 [初回の計測](artifacts/container-pilot.jsonl) ／ [最終版の再検証](artifacts/container-pilot-final.jsonl)
+再現は [README](../../../README.md) のコンテナ検証手順を参照。 [初回の計測](artifacts/container-pilot.jsonl) ／ [最終版の再検証](artifacts/container-pilot-final.jsonl)
