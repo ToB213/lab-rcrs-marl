@@ -1,0 +1,12 @@
+{
+  "seed": 1023,
+  "civilian": 187008,
+  "police": [
+    193502,
+    187133
+  ],
+  "fire": 193503,
+  "ambulance": 193503,
+  "id": "sakae-refuge-187521",
+  "refuge": 187521
+}
