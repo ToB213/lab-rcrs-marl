@@ -1,0 +1,12 @@
+{
+  "seed": 1028,
+  "police": [
+    279,
+    899
+  ],
+  "fire": 971,
+  "ambulance": 971,
+  "civilian": 959,
+  "refuge": 248,
+  "id": "inner-start-refuge248"
+}
